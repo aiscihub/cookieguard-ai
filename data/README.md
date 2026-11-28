@@ -8,6 +8,8 @@ Two open datasets behind CookieGuard AI, rebuilt from the frozen November 2026 s
 | `known-cookie-names.json` / `.csv` | The known-name lookup table CookieGuard consults before its model | 12,481 raw names · 7,835 normalized names · 2,261 Open Cookie Database entries |
 | `cookies-2026.jsonl` / `.csv` | Consent-declared cookies observed on real websites in November 2026 | 16,571 cookies · 788 sites · 2,781 normalized names |
 | `stats.json` | Counts, feature names, and file sizes | |
+| `cumulative/` | A separate dataset, updated weekly: every cookie name observed since November 2026, one entry per name, with its own README and JSON Schema | see `cumulative/README.md` |
+| `releases/<date>/` | One folder per weekly (or earlier monthly) crawl, same row schema as `cookies-2026`, plus `crawlDate` and `trancoListId` | |
 
 **No cookie value is in these files.** Rows carry the value's length and character class only.
 The crawler held values in memory solely to scan every saved file for leaks, and every scan passed.
@@ -56,6 +58,14 @@ the order given by `featureNames` in `stats.json` (array in JSONL, one column ea
 Only sites running Cookiebot or OneTrust with a parseable declaration are represented
 (4.8% of attempted sites). The crawl visited each site once, from one US location, with a
 desktop Chrome user agent.
+
+## Cumulative cookie names
+
+`cumulative/` is a separate dataset, updated with every weekly crawl: every cookie name
+observed on real websites since November 2026, combined across the study and every release,
+one entry per name. Its README (`cumulative/README.md`) describes it in full: sources, schema
+(also as `cumulative/schema.json`), examples in Python, pandas, JavaScript and `jq`, how to read
+the votes, how it is maintained, limits, and how to cite a version.
 
 ## License and attribution
 
