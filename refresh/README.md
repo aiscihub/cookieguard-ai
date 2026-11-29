@@ -25,7 +25,7 @@ including failures and unmerged releases. Weekly collection therefore extends
 coverage with new eligible sites; it is not a fixed panel of repeatedly visited
 sites. Insufficient eligible domains stops the frame rather than recycling them.
 
-The cumulative cookie-name dataset lives in its own repository,
+The CookieGuardAI cumulative cookie names dataset lives in its own repository,
 <https://github.com/aiscihub/cookieguardai-cookie-names>. It checks this repository daily and rebuilds from
 the November 2026 study and every non-dry-run release in `data/releases/index.json` once a
 data PR merges. Nothing here needs to run for it.
