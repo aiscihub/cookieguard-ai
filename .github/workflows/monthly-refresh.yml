@@ -286,8 +286,6 @@ jobs:
       - run: node --test refresh/tests/browser.test.mjs
       - run: python -m unittest discover -s refresh/tests -v
       - run: python refresh/merge.py
-      # Rebuild the cumulative name view from every published release plus this one.
-      - run: python refresh/cumulative.py
       - run: python refresh/evaluate.py --month "$REFRESH_MONTH" --phase baseline
       - run: python refresh/train.py --month "$REFRESH_MONTH"
       - run: python refresh/evaluate.py --month "$REFRESH_MONTH" --phase candidate
@@ -304,7 +302,6 @@ jobs:
             refresh/.work/run/
             refresh/state/crawled_domains.txt
             data/releases/
-            data/cumulative/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90

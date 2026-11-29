@@ -267,7 +267,7 @@ def publish():
         if sha(ROOT / record['path']) != record['sha256']:
             raise ValueError('output-changed-after-audit')
     first = workflow['firstRealRun']
-    plans = [('data', ['data/releases/' + month, 'data/releases/index.json', 'data/cumulative',
+    plans = [('data', ['data/releases/' + month, 'data/releases/index.json',
                        'refresh/state/crawled_domains.txt'])]
     if gate['eligibleForModelPR'] and gate['allGatesPassed']:
         model_dest = ROOT / 'models/releases' / month

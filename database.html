@@ -84,8 +84,8 @@
     <div class="card dl" id="cumulative-card">
       <span class="chip blue">Updated weekly</span>
       <h3>Cumulative cookie names</h3>
-      <p>Every cookie name seen on real websites since November 2026, one entry per name: how many websites set it, how many declared it a tracker, the first and last crawl that saw it, and its usual <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code> and lifetime. <span data-cum="summary">29,988 cookies from 1,345 websites under 3,600 names, through 2026-11-23.</span></p>
-      <div class="files"><a href="data/cumulative/cookie-names.json" download>JSON</a><a href="data/cumulative/cookie-names.csv" download>CSV</a><a href="data/cumulative/README.md">README</a><a href="data/cumulative/schema.json">Schema</a></div>
+      <p>Every cookie name seen on real websites since November 2026, one entry per name: how many websites set it, how many declared it a tracker, the first and last crawl that saw it, and its usual <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code> and lifetime. <span data-cum="summary">29,988 cookies from 1,345 websites under 3,600 names, through 2026-11-23.</span> It has its own repository, with a tagged release for every crawl.</p>
+      <div class="files"><a href="https://github.com/aiscihub/cookieguard-cookie-names">Repository and card</a><a href="https://raw.githubusercontent.com/aiscihub/cookieguard-cookie-names/main/cookie-names.json">JSON</a><a href="https://raw.githubusercontent.com/aiscihub/cookieguard-cookie-names/main/cookie-names.csv">CSV</a><a href="https://raw.githubusercontent.com/aiscihub/cookieguard-cookie-names/main/schema.json">Schema</a><a href="https://github.com/aiscihub/cookieguard-cookie-names/releases">Releases</a></div>
     </div>
     <div class="card dl">
       <span class="chip blue">Observations</span>
@@ -137,7 +137,7 @@
     <tr><td>medianLifetimeSeconds · categories</td><td>Median lifetime of the persistent ones, and the declared categories with counts</td></tr>
     <tr><td>rawNames · rawNameCount · domains</td><td>The most common exact spellings and cookie domains, with counts</td></tr>
   </table></div>
-  <p class="muted" style="margin-top:8px">Full schema, examples in Python, pandas, JavaScript and <code>jq</code>, and how to read the votes: <a href="data/cumulative/README.md">README</a> · <a href="data/cumulative/schema.json">JSON Schema</a>.</p>
+  <p class="muted" style="margin-top:8px">Full schema, examples in Python, pandas, JavaScript and <code>jq</code>, and how to read the votes: <a href="https://github.com/aiscihub/cookieguard-cookie-names#schema">dataset card</a> · <a href="https://raw.githubusercontent.com/aiscihub/cookieguard-cookie-names/main/schema.json">JSON Schema</a>.</p>
   </details>
   <details><summary>Cookies observed in 2026: columns</summary>
   <div class="wrap" tabindex="0" role="region" aria-label="Observation schema" style="margin-top:8px"><table>
@@ -158,7 +158,7 @@
   <div class="section-head"><span class="label">License and citation</span><h2>Use it, cite it</h2></div>
   <div class="card">
     <p><b>CookieGuard tables and 2026 rows:</b> CC BY 4.0. Cite as <i>CookieGuard AI contributors, CookieGuard AI cookie database, November 2026, https://aiscihub.github.io/cookieguard-ai/database.html</i>.</p>
-    <p><b>Cumulative cookie names:</b> CC BY 4.0, updated weekly. Cite the version you used, as <i>CookieGuard AI contributors, CookieGuard cumulative cookie names, <span data-cum="version">through 2026-11-23</span>, https://aiscihub.github.io/cookieguard-ai/database.html</i>; the <code>version</code> field in the file gives it.</p>
+    <p><b>Cumulative cookie names:</b> CC BY 4.0, updated weekly. Cite the version you used, as <i>CookieGuard AI contributors, CookieGuard cumulative cookie names, <span data-cum="version">through 2026-11-23</span>, https://github.com/aiscihub/cookieguard-cookie-names</i>; the <code>version</code> field in the file gives it.</p>
     <p><b>2021 votes</b> derive from the CookieBlock dataset: Bollinger, Kubicek, Cotrini, Basin, "Automating Cookie Consent and GDPR Violation Detection," USENIX Security 2022; Zenodo 5838646; CC BY 4.0.</p>
     <p><b>Open Cookie Database</b> entries are redistributed under Apache-2.0 (commit <code>7786335</code>), unchanged apart from the binary label mapping. <b>Site ranks</b> are from the Tranco list (Le Pochat et al., NDSS 2019).</p>
     <p>Built by <code>data/build.py</code> in the <a href="https://github.com/aiscihub/cookieguard-ai" target="_blank" rel="noopener">repository</a> from the frozen study files, which contain no cookie values.</p>
@@ -258,7 +258,9 @@
     updateHint();
     if (q.value) render(q.value);
   }).catch(function () { hint.textContent = 'offline'; status.textContent = 'The table could not be loaded. Download the files above instead.'; });
-  fetch('data/cumulative/cookie-names.json').then(function (r) { if (!r.ok) throw new Error('unavailable'); return r.json(); }).then(function (c) {
+  // The cumulative dataset lives in its own repository; raw.githubusercontent.com allows cross-origin reads.
+  var CUMULATIVE = 'https://raw.githubusercontent.com/aiscihub/cookieguard-cookie-names/main/';
+  fetch(CUMULATIVE + 'cookie-names.json').then(function (r) { if (!r.ok) throw new Error('unavailable'); return r.json(); }).then(function (c) {
     seen = {};
     c.names.forEach(function (e) { seen[e.name] = e; });
     updateHint();
@@ -266,7 +268,7 @@
   }).catch(function () {});
   q.addEventListener('input', function () { render(q.value); });
   document.querySelectorAll('.examples button').forEach(function (b) { b.addEventListener('click', function () { q.value = b.getAttribute('data-q'); render(q.value); q.focus(); }); });
-  var summary = fetch('data/cumulative/summary.json').then(function (r) { if (!r.ok) throw new Error('unavailable'); return r.json(); }).catch(function () { return null; });
+  var summary = fetch(CUMULATIVE + 'summary.json').then(function (r) { if (!r.ok) throw new Error('unavailable'); return r.json(); }).catch(function () { return null; });
   fetch('data/releases/index.json').then(function (r) {
     if (!r.ok) throw new Error('unavailable');
     return r.json();
