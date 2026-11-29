@@ -70,8 +70,7 @@ def main():
     ignored = {folder / name for folder in (run, release) for name in ("privacy-audit.json", "grep-proof.txt")}
     files = (set(run.rglob("*")) | set(release.rglob("*")) | set((ROOT / "refresh/reference").rglob("*")) |
              {pool, pool.with_name("training-pool-2021.attribution.json"), ROOT / "refresh/training-source.json",
-              ROOT / "refresh/state/crawled_domains.txt", release.parent / "index.json", ROOT / "data/releases/index.json"} |
-             set((ROOT / "data/cumulative").rglob("*")))
+              ROOT / "refresh/state/crawled_domains.txt", release.parent / "index.json", ROOT / "data/releases/index.json"})
     files = sorted(f for f in files if f.is_file() and f not in ignored)
     checks = [{"path": str(f.relative_to(ROOT)), "sha256": sha(f), "passed": check_file(f)} for f in files]
     # rg exit 1 means zero matches. Use --files-with-matches so a failure cannot print a secret.

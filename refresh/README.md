@@ -25,11 +25,10 @@ including failures and unmerged releases. Weekly collection therefore extends
 coverage with new eligible sites; it is not a fixed panel of repeatedly visited
 sites. Insufficient eligible domains stops the frame rather than recycling them.
 
-After `merge.py`, `cumulative.py` rebuilds `data/cumulative/` from the November 2026
-study and every non-dry-run release in `data/releases/index.json`, including the new one.
-The privacy audit scans it, and the data PR carries it with the release. Because frames
-never repeat a site, rows from different releases are added without de-duplication.
-`tests/test_cumulative.py` fails if the committed view does not match the published releases.
+The CookieGuardAI cumulative cookie names dataset lives in its own repository,
+<https://github.com/aiscihub/cookieguardai-cookie-names>. It checks this repository daily and rebuilds from
+the November 2026 study and every non-dry-run release in `data/releases/index.json` once a
+data PR merges. Nothing here needs to run for it.
 
 Training and previous-candidate selection use only completed prior periods.
 A historical monthly period overlapping the current week is excluded until that
@@ -80,7 +79,6 @@ upload on November 14, 2026: the gzip and its attribution sidecar are the releas
 | `crawl.mjs`, `cmp.mjs`, `robots.mjs` | Bounded browser visits, consent APIs, declaration matching, 38 features |
 | `privacy.mjs` | Incremental in-memory cross-scan of all batches, fixed credential checks, fail-closed receipts |
 | `merge.py`, `health.py` | Verify receipts and hashes; count visited sites, robots failures, and CMP families; export datasets and update exclusions |
-| `cumulative.py` | Combine the study and every published release into `data/cumulative/`, one entry per normalized name, for the database search; never used for lookup or training |
 | `evaluate.py`, `score_rules.mjs` | Freeze production/reference scores before training; compare candidate with paired site bootstraps |
 | `train.py`, `lookup.py` | Historical-only C2 training, name-grouped threshold validation, N1 table, ONNX parity |
 | `candidate.mjs`, `browser_canary.py`, `canaries.py` | Test-only candidate loading and isolated real Browser Use canaries |
