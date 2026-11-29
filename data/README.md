@@ -60,7 +60,7 @@ desktop Chrome user agent.
 
 ## Cumulative cookie names
 
-A separate dataset, in its own repository: <https://github.com/aiscihub/cookieguard-cookie-names>. Every cookie
+A separate dataset, in its own repository: <https://github.com/aiscihub/cookieguardai-cookie-names>. Every cookie
 name observed on real websites since November 2026, combined across the study and every
 release here, one entry per name. It is rebuilt from `releases/` after every weekly crawl and
 never feeds the lookup table or the model. Its README is the dataset card: sources, schema,
