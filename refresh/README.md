@@ -198,7 +198,10 @@ counts (Cookiebot, OneTrust, none), including a detected family whose declaratio
 The exact row schema follows `data/cookies-2026.jsonl`, adding `crawlDate` and `trancoListId`.
 Cookie contents only enter the feature engine and in-memory privacy scanner. Exports contain
 numeric features, `valueLength`, and `valueCharacterSet`. No contents field is permitted.
-CSV escapes spreadsheet formula prefixes; JSONL retains exact metadata.
+A cookie name that itself looks like a credential (PostHog names its cookie
+`ph_<project key>_posthog`) is exported as its normalized name, for example `ph_phc_#_posthog`,
+in both `name` and `normalizedName`. The row and its features are kept; the raw spelling is not.
+Such a declared cookie used to fail its whole shard. CSV escapes spreadsheet formula prefixes; JSONL retains exact metadata.
 
 The cross-scan follows the frozen crawler: observed strings at least eight characters long
 are checked across earlier and current batches. Independent cookie-name/domain matches and
