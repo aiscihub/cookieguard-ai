@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
 import { getDomain } from 'tldts';
-import { args, die, normalizeName, readJSON, ROOT, sha, writeAtomic, writeJSON } from './common.mjs';
+import { args, die, exportName, normalizeName, readJSON, ROOT, sha, writeAtomic, writeJSON } from './common.mjs';
 import { acceptApi, cleanDomain, declaration, matchDeclaration, valueShape } from './cmp.mjs';
 import { PrivacyGuard, PrivacyRejection, structural } from './privacy.mjs';
 import { checkRobots, requestErrorStatus } from './robots.mjs';
@@ -93,7 +93,9 @@ export async function oneSite(browser, item, frame, guard) {
     guard.observe(cookies);
     counts.observedCookies = cookies.length;
     for (const cookie of cookies) {
-      const identity = cookie.name + '\0' + cleanDomain(cookie.domain) + '\0' + cookie.path;
+      // Deduplicate on the exported name: merge rejects two rows with one identity.
+      const name = exportName(cookie.name);
+      const identity = name + '\0' + cleanDomain(cookie.domain) + '\0' + cookie.path;
       if (seen.has(identity)) { counts.duplicateObservations++; continue; }
       seen.add(identity);
       const matched = matchDeclaration(cookie, found.declared);
@@ -104,7 +106,7 @@ export async function oneSite(browser, item, frame, guard) {
       rows.push({
         crawl: frame.month.length === 10 ? 'weekly' : 'monthly', rank: item.rank, cmp: found.family,
         declaredCategory: matched.category, declaredGroup: matched.group,
-        name: cookie.name, normalizedName: normalizeName(cookie.name), domain: cleanDomain(cookie.domain),
+        name, normalizedName: normalizeName(cookie.name), domain: cleanDomain(cookie.domain),
         path: cookie.path, label: matched.label, secure: cookie.secure, httpOnly: cookie.httpOnly,
         sameSite: cookie.sameSite || 'unspecified', hostOnly: mapped.hostOnly, session: !(cookie.expires > 0),
         lifetimeSeconds: cookie.expires > 0 ? Math.max(0, cookie.expires - now) : null,
