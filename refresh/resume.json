@@ -1,0 +1,11 @@
+{
+  "frameSha256": "339443e74bcb26b4c2748c898ac4694d3b2ccaa2d1ab3037c5ad5599724c1e92",
+  "month": "2026-11-30",
+  "planSha256": "54ad8a3e44bc666d4993a9bba16a454395890208fc40cdc1006c696f97ec299b",
+  "reservationBranch": "refresh/reservations/2026-11-30",
+  "resumeCommit": "add3fe12457f52c8df9a67680820ac0047fb8153",
+  "schemaVersion": 1,
+  "sourceCommit": "af38010327011edb30baf24c9b2bc0d5ee533a91",
+  "sourceRun": "46411683892",
+  "visitedPrefixOverrides": {}
+}
