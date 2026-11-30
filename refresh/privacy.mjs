@@ -46,6 +46,14 @@ export function buildMatcher(secrets) {
     return matches;
   } };
 }
+// Crawler-written timestamps: the crawler's own clock, never cookie contents. Only an exact
+// date or ISO instant is exempt, so these fields cannot carry any other string.
+const clockFields = {
+  crawlDate: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/,
+  finishedAt: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/,
+  month: /^\d{4}-\d{2}(?:-\d{2})?$/,
+};
+export const crawlerTimestamp = (field, text) => Object.hasOwn(clockFields, field) && clockFields[field].test(text);
 export function crossScan(node, secrets, field = '', matcher = buildMatcher(secrets)) {
   let bad = 0, metadataCoincidences = 0;
   if (Array.isArray(node)) {
@@ -63,8 +71,10 @@ export function crossScan(node, secrets, field = '', matcher = buildMatcher(secr
     const matches = matcher.count(node);
     if (matches) {
       // Same exception as the frozen crawler: numeric features and independent
-      // cookie names/domains can coincidentally equal a cookie's contents.
-      if (typeof node === 'number' || /^(name|normalizedName|domain)$/.test(field)) metadataCoincidences += matches;
+      // cookie names/domains can coincidentally equal a cookie's contents. A site
+      // that stores today's date as a cookie likewise matches the crawl timestamp.
+      if (typeof node === 'number' || /^(name|normalizedName|domain)$/.test(field) ||
+          crawlerTimestamp(field, node)) metadataCoincidences += matches;
       else bad += matches;
     }
   }
@@ -91,6 +101,6 @@ export class PrivacyGuard {
     return { passed: true, structuralPassed: true, crossScanPassed: true, batchChecks: this.checks,
       observedStrings: this.secrets.size, minimumScannedLength: 8,
       shortContentsProtection: 'fixed numeric features and allowlisted metadata; no contents field serialized',
-      metadataCoincidencePolicy: 'numeric fields, cookie names and domains are independently observed metadata' };
+      metadataCoincidencePolicy: 'numeric fields, cookie names, domains and exact-format crawl dates are independently observed metadata' };
   }
 }
