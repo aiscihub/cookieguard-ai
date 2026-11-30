@@ -202,7 +202,9 @@ CSV escapes spreadsheet formula prefixes; JSONL retains exact metadata.
 
 The cross-scan follows the frozen crawler: observed strings at least eight characters long
 are checked across earlier and current batches. Independent cookie-name/domain matches and
-numeric coincidences are accounted for. Short contents are protected by schema rather than
+numeric coincidences are accounted for. So are crawler timestamps (`crawlDate`, `finishedAt`,
+and the weekly `month`), but only when the whole field is an exact date or ISO instant: some
+sites store today's date as a cookie, which used to fail whole shards. Short contents are protected by schema rather than
 substring matching. Any violation removes that shard's data and emits only a fixed failure
 receipt. Unknown arbitrary strings cannot be proven absent by signature grep alone. The
 supplied grep is supplementary to the live receipts and fixed-schema checks; no match text
