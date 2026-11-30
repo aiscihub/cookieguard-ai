@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { credential } from './privacy.mjs';
 
 // These are process controls, never included in a release's payload.
 process.env.COOKIEGUARD_USAGE_METRICS = '0';
@@ -41,6 +42,9 @@ export function normalizeName(input) {
     return mixed || hex ? '#' : piece;
   }).join('').replace(/\d+/g, '0');
 }
+// Some cookie names embed a credential-shaped token (PostHog names carry the project key).
+// Export those in normalized form: the row and its features stay, the raw spelling does not.
+export const exportName = name => credential.test(name) ? normalizeName(name) : name;
 export function die() {
   // Do not print exceptions: network/browser errors can embed cookies or URLs.
   process.stderr.write('Refresh stopped; inspect the sanitized status receipt.\n');
