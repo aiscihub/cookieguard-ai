@@ -50,7 +50,7 @@ export function capabilities() {
         tested: ['Official MCP SDK client on Linux (Node.js 24) and macOS (Node.js 26)'],
         documentation: `${REPO}/tree/main/packages/mcp` },
       { id: 'agent-skill', kind: 'agent-skill', package: 'skills/cookieguard-browser-auth-security', version: 'main',
-        install: 'Copy skills/cookieguard-browser-auth-security into your agent skills directory, or add the repository as a Claude Code plugin marketplace.',
+        install: 'Copy skills/cookieguard-browser-auth-security into your agent skills directory.',
         entryPoint: 'skills/cookieguard-browser-auth-security/SKILL.md', requires: ['An agent that supports Agent Skills (SKILL.md)'],
         tested: ['Claude Code 2.1'], documentation: `${REPO}/tree/main/skills/cookieguard-browser-auth-security` },
     ],

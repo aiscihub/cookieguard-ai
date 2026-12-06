@@ -377,7 +377,7 @@ still installs and works. `packages/mcp/server.json` is 0.3.0, ready for `mcp-pu
 
 ## 0.4.0 publication — 2026-11-13
 
-See the [coordinated 0.4.0 release record](../../docs/RELEASE_0.4.0.md) for the source commit, hosted checks,
+See the [coordinated 0.4.0 release record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md) for the source commit, hosted checks,
 registry upload timestamps, artifact checksums, fresh-consumer verification, and
 the cutoff for possible synthetic MCP usage events. Earlier release evidence above
 is retained unchanged.

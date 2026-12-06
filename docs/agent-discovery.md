@@ -1,8 +1,8 @@
 # Agent discovery
 
-How AI coding agents, MCP clients, and CI systems can find CookieGuard, decide whether it
-fits a task, and invoke it. Version 0.2.0 of the npm packages publishes the CLI and MCP
-interfaces below; the files are served from this repository.
+How coding agents, MCP clients, and CI systems can find CookieGuard and choose the
+appropriate integration. The CLI and MCP discovery interfaces were introduced in
+version 0.2.0. Current package versions are listed in the capability document.
 
 ## Machine-readable interfaces
 
@@ -14,7 +14,6 @@ interfaces below; the files are served from this repository.
 | JSON errors | `cookieguard-ci ... --json` prints `{status: "incomplete", exitCode: 2, error}` on stdout | 0.2.0 |
 | MCP tools | `cookieguard_capabilities`, `cookieguard_audit` (`url` or `evidenceFile`), `cookieguard_explain`; 0.1.0 tools kept | 0.2.0 |
 | Agent Skill | [`skills/cookieguard-browser-auth-security`](../skills/cookieguard-browser-auth-security) (Agent Skills `SKILL.md`) | repository |
-| Claude Code plugin marketplace | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | repository |
 | `llms.txt` | [`llms.txt`](../llms.txt), served at `https://aiscihub.github.io/cookieguard-ai/llms.txt` | live |
 
 `npm run build:schemas` regenerates the schemas, the capability document, and the skill's
@@ -32,11 +31,11 @@ sessions (`claude-sonnet-5-5`) on 24 tasks that never name the tool:
 | C: Agent Skill installed | 23/24 | 22/24 | 5/24 | 0/24 |
 | D: MCP server configured | 8/8 | 8/8 | 6/8 | 0/8 |
 
-Being public on PyPI, npm, GitHub, and the MCP Registry did not make CookieGuard
-discoverable: few agents searched, and their searches returned other tools. Installing the
-skill or configuring the server did. Agents also guessed names that do not resolve:
-PyPI `cookieguard` does not exist, and npm `cookieguard` is an unrelated package. In C,
-install and audit rates were limited by the test machine's sandbox and Python version.
+At the time of this benchmark, being public on PyPI, npm, GitHub, and the MCP
+Registry did not make CookieGuard discoverable. Installing the skill or configuring
+the server did. Installation and audit rates in condition C were limited by the test
+machine's sandbox and Python version. The Python package is now published as
+`cookieguard`; the npm package named `cookieguard` is unrelated.
 
 ## End-to-end demonstrations
 
@@ -71,11 +70,9 @@ Agent discovery end-to-end passed; the session-token canary never appeared in ev
 
 ## Installing the skill
 
-- **Claude Code:** `/plugin install cookieguard --marketplace aiscihub/cookieguard-ai`, or
-  `claude plugin marketplace add aiscihub/cookieguard-ai` then
-  `claude plugin install cookieguard@aiscihub`. Validated with `claude plugin validate .`
-  (Claude Code 2.1.318). A copy in a project's `.claude/skills/cookieguard-browser-auth-security` also works and
-  is what the [discovery benchmark](../benchmarks/discovery/README.md) uses.
+- **Claude Code:** copy the skill to `.claude/skills/` in your project or
+  `~/.claude/skills/`. This directory-based installation is what the
+  [discovery benchmark](../benchmarks/discovery/README.md) uses.
 - **Codex:** copy `skills/cookieguard-browser-auth-security` to `.agents/skills/` in a repository or to
   `~/.agents/skills/`, or ask `$skill-installer` to install it from
   `https://github.com/aiscihub/cookieguard-ai/tree/main/skills/cookieguard-browser-auth-security`. Not tested here:
@@ -95,34 +92,20 @@ is installed, or through a directory that the agent searches.
 
 ## Registries and directories
 
-| Channel | State | Needs approval to change |
-| --- | --- | --- |
-| Official MCP Registry | `io.github.aiscihub/cookieguard` 0.4.0 is active and latest (2026-11-13); see the [release record](RELEASE_0.4.0.md) | Publishing a new version |
-| npm (`cookieguard-ci`, `@aiscihub/cookieguard-core`, `-playwright`, `-mcp`) | 0.4.0 published under `latest` (2026-11-13) | Publishing a new version |
-| PyPI (`cookieguard-browser-use`) | 0.4.0 published (2026-11-13) as the compatibility package for `cookieguard` | Publishing a new version |
-| PyPI (`cookieguard`) | 0.4.0 published (2026-11-13): the Python package, with `cookieguard.browser_use` | Publishing a new version |
-| MCPRush | Listed as `cookieguard-mcp` (0.2.0, security grade A, 5 tools); its card is in the README and the MCP README (2026-11-07) | Changes to the listing |
-| Glama | Listed as `aiscihub/cookieguard-ai` (license A, maintenance B, quality not yet scored); its card is next to MCPRush's (2026-11-07) | Changes to the listing |
-| `punkpeye/awesome-mcp-servers` | Security entry submitted in [PR #18843](https://github.com/punkpeye/awesome-mcp-servers/pull/18843) (2026-11-07), awaiting review | Changes to the pull request |
-| Anthropic's Claude Code plugin directory | Not submitted; the marketplace file validates | Submission |
-| Agensi skill marketplace | ZIP built by `npm run package:skill` and checked by a pre-submission scan; not submitted | Submission |
-| OpenAI curated skills (`openai/skills`) | Not submitted | External pull request |
-| skills.sh / `npx skills` and other skill indexes | Not submitted or tested | Submission |
-| GitHub topics such as `agent-skills`, `mcp-server`, `claude-code-plugin` | Not changed | Repository settings |
+- The official MCP Registry entry is `io.github.aiscihub/cookieguard`.
+- npm: `cookieguard-ci`, `@aiscihub/cookieguard-core`,
+  `@aiscihub/cookieguard-playwright`, and `@aiscihub/cookieguard-mcp`.
+- PyPI: `cookieguard`, with `cookieguard-browser-use` as the compatibility package.
 
-## Recommended next steps (each needs approval)
-
-1. Submit the plugin to Anthropic's directory and the skill to `openai/skills`. The
-   server is now on MCPRush and Glama, and submitted to `awesome-mcp-servers`.
-2. Add GitHub topics for Agent Skills, MCP, and Claude Code plugins.
-3. Re-run BU1-BU4 and AG1-AG4 in condition C with the fixed harness. The skill now tells
-   agents to use Python 3.11+; in the partial re-run all 4 agents did, but pip could not
-   reach PyPI from the sandbox.
+The [0.4.0 publication record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md)
+contains the dated registry verification. The MCP guide includes the directory
+listings; see [the Agent Skill](../skills/cookieguard-browser-auth-security/README.md)
+for installation and distribution. Publishing new versions or changing external
+listings requires maintainer approval.
 
 ## Releasing
 
-Core, CLI, Playwright, and MCP share one version and exact internal dependencies: publish
-core first, then CLI and Playwright, then MCP, then the MCP Registry entry from
-`packages/mcp/server.json`. Mark any future main-only operation `unreleased` in
+Follow the [release checklists](../CONTRIBUTING.md#pull-requests-and-releases).
+Mark any future main-only operation `unreleased` in
 `packages/cli/src/capabilities.js` until it ships, and run `npm run build:schemas`.
 Browser Use keeps vendoring the published engine it pins (`vendor_engine.mjs --published`).

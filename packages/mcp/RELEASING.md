@@ -1,7 +1,7 @@
 # MCP release checklist
 
 Version 0.4.0 is published with all four npm packages and both Python
-distributions. See the [coordinated release record](../../docs/RELEASE_0.4.0.md)
+distributions. See the [coordinated release record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md)
 for registry verification, MCP Registry status, and the metrics rollout cutoff.
 It adds [default-on invocation reporting](../../docs/USAGE_METRICS.md), with
 `COOKIEGUARD_USAGE_METRICS=0`, `DO_NOT_TRACK=1`, and trusted API opt-outs. Use the
@@ -38,7 +38,7 @@ failures. Do not rerun tests merely to commit unchanged, verified code.
 
 **Maintainer approval is required before merging or tagging.**
 
-## 2. Publish the npm beta
+## 2. Publish to npm
 
 Before release, verify package-name availability and the maintainer's npm scope
 permissions. Prepare the publishing method using npm Trusted Publishing where

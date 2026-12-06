@@ -1,8 +1,20 @@
 # Changelog
 
+## Unreleased — repository maintenance
+
+- Consolidate the active documentation. Historical beta validation, original
+  project notes, release verification, and the usage-metrics proposal remain
+  available in the [archived documentation](https://github.com/aiscihub/cookieguard-ai/tree/989c3c33f97f9fe731672a34fae75002b11979b1/docs).
+- Retire the optional Claude Code plugin marketplace manifest. The standalone
+  Agent Skill and its ZIP packaging remain supported.
+- Remove the superseded version 2 extension, its old setup script and screenshots,
+  and local IDE metadata. The [version 2 release](https://github.com/aiscihub/cookieguard-ai/tree/v2.0.0)
+  preserves the previous implementation; the standalone extension and research
+  artifacts remain in the repository.
+
 ## CookieGuard 0.4.0 — usage reporting — 2026-11-13
 
-[Published on npm and PyPI](docs/RELEASE_0.4.0.md) from tag `cookieguard-v0.4.0`
+[Published on npm and PyPI](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md) from tag `cookieguard-v0.4.0`
 at commit `f9027658` after PR #52 passed hosted CI. The four npm packages
 (`@aiscihub/cookieguard-core`, `cookieguard-ci`, `@aiscihub/cookieguard-playwright`,
 and `@aiscihub/cookieguard-mcp`) and both Python distributions (`cookieguard` and
@@ -289,4 +301,4 @@ header scans cannot log in or prove cookie acceptance; ambiguous/partitioned sco
 are conservative; no public-suffix inference or server session-expiry checks.
 Fresh npm registry installs passed the CLI and Playwright exit 0/1/2 scenarios;
 registry integrities match the tested tarballs. See
-[validation evidence](docs/CI_VALIDATION.md) for observed results and limitations.
+[validation evidence](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/CI_VALIDATION.md) for observed results and limitations.

@@ -64,7 +64,7 @@ and [`@aiscihub/cookieguard-playwright`](https://www.npmjs.com/package/@aiscihub
 The latest published version is `0.4.0` under the default `latest` dist-tag
 (0.1.0 was the public beta), maintained by
 [`aiscihub`](https://www.npmjs.com/~aiscihub), together with the MCP package. See
-the [0.4.0 publication record](RELEASE_0.4.0.md). The pinned historical Action
+the [0.4.0 publication record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md). The pinned historical Action
 example is unchanged.
 
 Verified on GitHub-hosted Linux with Chromium in the
@@ -137,7 +137,7 @@ This path is verified from a clean source checkout without development or
 optional dependencies. The build uses Node's built-in modules to copy the engine
 and licenses and verify exports; it needs no compiler or browser runtime.
 Published npm packages already contain the built engine and need no build step.
-The [consumer verification](CI_VALIDATION.md#independent-consumer-repository)
+The [consumer verification](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/CI_VALIDATION.md#independent-consumer-repository)
 also packs this production build, checks that its tarballs match the published
 release, and tests an offline installation outside the source checkout.
 
@@ -288,7 +288,7 @@ installs only production dependencies in its own checkout, so run contributor
 tests before invoking `./action` locally. See [Action usage](../action/README.md).
 The same release is available as `aiscihub/cookieguard-ai/action@ci-v0.1.0`.
 Hosted Linux/Chromium tests and the Action's 0/1/2 outcomes and artifact uploads
-have passed; see the [validation evidence](CI_VALIDATION.md).
+have passed; see the [validation evidence](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/CI_VALIDATION.md).
 
 ## Supported checks
 
@@ -314,8 +314,8 @@ server explicitly declared it. Deletion headers are excluded from active checks.
 
 ## Architecture and original Chrome extension
 
-The small npm workspace contains `packages/core`, `packages/cli`, and
-`packages/playwright`. Build copies the existing engine from
+The npm workspace contains `packages/core`, `packages/cli`,
+`packages/playwright`, and `packages/mcp`. Build copies the existing engine from
 `extension-standalone/engine.js`; feature extraction and rule classification
 retain one source of truth. Its only source modification is a guarded Node
 export. The popup, model, research results, and legacy Python backend stay intact.
@@ -327,7 +327,7 @@ classification preserves the existing model and feature order; it is always
 triage, never identity proof, and errors never silently fall back. See
 [core API and ONNX usage](../packages/core/README.md),
 [architecture/audit](CI_ARCHITECTURE.md), and
-[the original README](ORIGINAL_README.md).
+[the original README](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/ORIGINAL_README.md).
 
 To install the original standalone Chrome extension:
 
@@ -340,12 +340,13 @@ To install the original standalone Chrome extension:
 ![Original CookieGuard extension](../resource/screenshot_3.0.png)
 
 The [historical website report](https://aiscihub.github.io/cookieguard-ai/report.html),
-[project summary](../PROJECT_SUMMARY.md), original evaluation files in `models/`,
-and [legacy test instructions](../test/README.md) are preserved.
+original evaluation files in `models/`, and [legacy regression fixtures](../test/README.md)
+are preserved. The superseded backend-dependent extension and its setup script
+are available from the [version 2 release](https://github.com/aiscihub/cookieguard-ai/tree/v2.0.0).
 
 ## Evaluation and limitations
 
-**CI policy validation:** [the validation record](CI_VALIDATION.md) records
+**CI policy validation:** [the validation record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/CI_VALIDATION.md) records
 local and hosted results and exact commands. The controlled benchmark is
 reproducible with `npm run benchmark`.
 It verifies known configurations, not real-world authentication detection.
@@ -353,7 +354,7 @@ There is no independently labeled real-world validation dataset for this release
 
 **Historical model research:** the original model was evaluated on synthetic
 data. Its accuracy and precision figures remain in the
-[archived research README](ORIGINAL_README.md)
+[archived research README](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/ORIGINAL_README.md)
 and [model artifacts](../models). Those figures describe the research dataset;
 they are separate from CI's policy-validation results and do not establish
 real-world detection accuracy.
@@ -411,4 +412,4 @@ npm run release:check
   dev dependencies with `npm ci` before running tests.
 
 See [CONTRIBUTING.md](../CONTRIBUTING.md), [release notes](../CHANGELOG.md), and
-[release procedure](CI_RELEASE.md). License: [MIT](../LICENSE).
+[release procedure](../CONTRIBUTING.md#pull-requests-and-releases). License: [MIT](../LICENSE).

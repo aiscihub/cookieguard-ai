@@ -21,8 +21,11 @@ test('the CookieGuard skill follows the Agent Skills specification and links res
   const { version: released } = JSON.parse(await readFile('packages/cli/package.json', 'utf8'));
   for (const [, version] of text.matchAll(/@aiscihub\/cookieguard-[a-z]+@(\S+?)[`\s]/g)) assert.equal(version, released);
   for (const [, version] of text.matchAll(/cookieguard-ci@(\S+?)[`\s]/g)) assert.equal(version, released);
-  const marketplace = JSON.parse(await readFile('.claude-plugin/marketplace.json', 'utf8'));
-  assert.equal(marketplace.plugins[0].source, './skills/cookieguard-browser-auth-security');
+  const { integrations } = JSON.parse(await readFile('cookieguard.capabilities.json', 'utf8'));
+  const skill = integrations.find(integration => integration.id === 'agent-skill');
+  assert.equal(skill.package, 'skills/cookieguard-browser-auth-security');
+  assert.equal(skill.entryPoint, `${skill.package}/SKILL.md`);
+  assert.equal(await readFile(skill.entryPoint, 'utf8'), text);
 });
 
 test('the checker rejects specification violations', async () => {

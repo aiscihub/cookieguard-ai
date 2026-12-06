@@ -20,7 +20,7 @@ over enable settings; see [reporting controls](#reporting-controls).
 ## Current status
 
 Version **0.4.0 is published on npm and PyPI**; see the
-[release and verification record](RELEASE_0.4.0.md). Both Node.js and Python bundle
+[release and verification record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md). Both Node.js and Python bundle
 the public ingestion token for [CookieGuard's PostHog project](https://us.posthog.com/project/735326/home):
 project ID **735326**, region **US Cloud** (`us`). Accepted audit invocations
 attempt reporting to that project unless disabled. Installing the 0.4.0 release is required before consumers can report.
@@ -40,7 +40,7 @@ Live transport verification on November 13, 2026 ran two synthetic CLI audits
 through the actual package hook and unchanged production sender in the earlier
 0.2.0 source checkout. These were CLI pilot probes, not 0.4.0 release validation. Both audits
 passed and received HTTP 200; the final response was `{"status":"Ok"}`.
-The [verification record](USAGE_METRICS_VERIFICATION.json) contains timestamps
+The [verification record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/USAGE_METRICS_VERIFICATION.json) contains timestamps
 and the two synthetic invocation IDs, without the project token or cookie data.
 The owner subsequently supplied a PostHog activity screenshot displaying both
 exact invocation IDs, confirming end-to-end delivery and stored-event visibility
@@ -52,12 +52,12 @@ did not inherit the parent process's reporting opt-outs. Some synthetic MCP
 invocations from local and hosted validation may therefore have reached PostHog.
 Their invocation IDs were not logged, and receipt has not been verified. The
 validation launchers now pass explicit child-process opt-outs. Use the rollout
-cutoff in the [0.4.0 release record](RELEASE_0.4.0.md#metrics-cutoff) to exclude this
+cutoff in the [0.4.0 release record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md#metrics-cutoff) to exclude this
 validation period from adoption charts; the package version alone cannot separate
 these tests from consumer invocations.
 
 This guide supersedes the collector recommendation in the
-[original investigation](USAGE_METRICS_PLAN.md). No PostHog project or private
+[original investigation](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/USAGE_METRICS_PLAN.md). No PostHog project or private
 dashboard is created by installing CookieGuard or running the configuration script.
 
 ## Reporting controls
@@ -233,7 +233,7 @@ The legacy browser extension has no usage-reporting hook.
    7 days, and the last 30 days to a private dashboard.
 3. Add separate breakdowns by `integration`, `package`, and `package_version`.
    Filter to one package when comparing its versions, and annotate the rollout
-   date and reporting default. Apply the [rollout cutoff](RELEASE_0.4.0.md#metrics-cutoff)
+   date and reporting default. Apply the [rollout cutoff](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md#metrics-cutoff)
    and exclude the two known pilot invocation IDs above.
 
 These controls are described in [PostHog Trends](https://posthog.com/docs/product-analytics/trends/overview).
