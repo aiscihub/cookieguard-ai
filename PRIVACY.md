@@ -3,7 +3,7 @@
 CookieGuard AI is designed with a privacy-first architecture.  
 All analysis is performed locally on the user's device.
 
-## CookieGuard CI (0.1.0 public beta)
+## CookieGuard CI
 
 CI reads cookie values only transiently to compute the original engine's numeric
 features. Values, raw Set-Cookie headers, credentials, arbitrary error messages,
@@ -28,7 +28,7 @@ The 0.4.0 [PostHog pilot](docs/USAGE_METRICS.md) enables reporting by default
 and attempts one event per accepted audit invocation. Its bundled public token
 targets CookieGuard's US Cloud project `735326`. Downloading, installing, or
 importing a package creates no event. Direct core evaluation does not report
-automatically. Version 0.4.0 is [published on npm and PyPI](docs/RELEASE_0.4.0.md);
+automatically. Version 0.4.0 is [published on npm and PyPI](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md);
 existing 0.3.0 installations and past downloads are unchanged until an upgrade.
 
 The event contains the package, package version, integration, schema version,

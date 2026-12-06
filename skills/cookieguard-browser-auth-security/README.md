@@ -28,8 +28,8 @@ registries when the agent follows the skill: `cookieguard` from PyPI, and
 
 ## Install the skill
 
-- **Claude Code:** `/plugin install cookieguard --marketplace aiscihub/cookieguard-ai`, or copy
-  this folder to `.claude/skills/` in your project or to `~/.claude/skills/`.
+- **Claude Code:** copy this folder to `.claude/skills/` in your project or to
+  `~/.claude/skills/`.
 - **Codex:** copy this folder to `.agents/skills/` in your repository or to `~/.agents/skills/`.
 - **Other agents** that support Agent Skills: copy the folder into their skills directory.
 

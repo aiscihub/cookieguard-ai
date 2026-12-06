@@ -61,7 +61,7 @@ logs, or reports.
 ### Install
 
 Needs **Python 3.11+, Node.js 24+, and Chrome or Chromium**. Install the
-[published 0.4.0 release](docs/RELEASE_0.4.0.md):
+[published 0.4.0 release](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md):
 
 ```bash
 pip install cookieguard==0.4.0
@@ -202,7 +202,7 @@ origins and policy; the client can only choose which URL or evidence file to aud
 > [!NOTE]
 > [`@aiscihub/cookieguard-mcp`](https://www.npmjs.com/package/@aiscihub/cookieguard-mcp)
 > 0.4.0 is published on npm and active in the official MCP Registry as
-> `io.github.aiscihub/cookieguard`. See the [release record](docs/RELEASE_0.4.0.md).
+> `io.github.aiscihub/cookieguard`. See the [release record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md).
 > It needs Node.js 24+.
 
 [![CookieGuard MCP server](https://mcprush.com/badge/cookieguard-mcp/card.svg)](https://mcprush.com/to/cookieguard-mcp?ref=badge) [![CookieGuard AI MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/aiscihub/cookieguard-ai/badges/card.svg)](https://glama.ai/mcp/servers/aiscihub/cookieguard-ai)
@@ -257,16 +257,15 @@ enforce results in your tests or CI when you need a gate.
 
 The [CookieGuard Agent Skill](skills/cookieguard-browser-auth-security/SKILL.md) tells coding agents when a task
 calls for these checks (Browser Use or Playwright logins, CI gates, MCP clients), which
-integration to pick, and how to read the result without exposing cookie values. In
-Claude Code:
+integration to pick, and how to read the result without exposing cookie values.
+Copy the [`skills/cookieguard-browser-auth-security`](skills/cookieguard-browser-auth-security)
+folder into your agent's skills directory:
 
-```text
-/plugin install cookieguard --marketplace aiscihub/cookieguard-ai
-```
+- **Claude Code:** `.claude/skills/` in your project or `~/.claude/skills/`.
+- **Codex:** `.agents/skills/` in your repository or `~/.agents/skills/`.
+- **Other agents:** their Agent Skills directory.
 
-For Codex, copy [`skills/cookieguard-browser-auth-security`](skills/cookieguard-browser-auth-security) to `.agents/skills/` in your
-repository or to `~/.agents/skills/`. Other agents that read `SKILL.md` can use the same
-folder, and `npm run package:skill` builds a ZIP of it for skill marketplaces.
+`npm run package:skill` builds a ZIP for distribution. No plugin marketplace is required.
 
 Automated tools can read [`cookieguard.capabilities.json`](cookieguard.capabilities.json):
 a versioned, machine-readable description of every check, input, output schema, exit
@@ -294,7 +293,7 @@ The popup shows **AI Engine Ready** or **Rule-Based Mode**.
 ![CookieGuard AI browser extension](resource/screenshot_3.0.png)
 
 Extension JSON exports can include cookie values; review them before sharing.
-[Extension and research background](docs/ORIGINAL_README.md) · [Privacy](PRIVACY.md)
+[Extension and research background](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/ORIGINAL_README.md) · [Privacy](PRIVACY.md)
 
 </details>
 
@@ -398,8 +397,9 @@ Windows, Browser Use cloud browsers, and other Browser Use versions are not test
 | --- | --- |
 | Browser Use | [Overview](integrations/python/README.md) · [Install](integrations/python/docs/install.md) · [Policy](integrations/python/docs/policy.md) · [How it works](integrations/python/docs/how-it-works.md) · [Results](integrations/python/docs/results.md) · [Limits & privacy](integrations/python/docs/limits-and-privacy.md) · [Demo & tests](integrations/python/docs/demo-and-tests.md) · [Validation](integrations/python/VALIDATION.md) |
 | MCP server | [Guide](packages/mcp/README.md) · [Validation](packages/mcp/VALIDATION.md) · [Release checklist](packages/mcp/RELEASING.md) · [Example config](examples/mcp/cookieguard.example.json) |
-| CI tools | [CI guide](docs/CI_GUIDE.md) · [Playwright demo](docs/CI_GUIDE.md#watch-the-playwright-demo) · [Validation](docs/CI_VALIDATION.md) · [Architecture](docs/CI_ARCHITECTURE.md) |
-| Extension & research | [Original README](docs/ORIGINAL_README.md) · [Project summary](PROJECT_SUMMARY.md) · [Historical report](https://aiscihub.github.io/cookieguard-ai/report.html) |
+| CI tools | [CI guide](docs/CI_GUIDE.md) · [Playwright demo](docs/CI_GUIDE.md#watch-the-playwright-demo) · [Architecture](docs/CI_ARCHITECTURE.md) · [Historical validation](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/CI_VALIDATION.md) |
+| Agent Skill | [Installation](skills/cookieguard-browser-auth-security/README.md#install-the-skill) · [Agent discovery](docs/agent-discovery.md) |
+| Extension & research | [Extension guide](https://aiscihub.github.io/cookieguard-ai/extension.html) · [Original research](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/ORIGINAL_README.md) · [Historical report](https://aiscihub.github.io/cookieguard-ai/report.html) |
 | Project | [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Troubleshooting](docs/CI_GUIDE.md#contributing-and-troubleshooting) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) |
 
 ## Project

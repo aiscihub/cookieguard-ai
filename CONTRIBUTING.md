@@ -61,7 +61,16 @@ limitations; never describe synthetic accuracy as real-world performance.
 Describe the concrete problem, resulting behavior, and actual checks run. Keep
 source changes focused. Use the repository's private reporting process for
 security issues (SECURITY.md); public issues must use sanitized reproductions.
-See `docs/CI_RELEASE.md` for package verification and the explicit release gates.
+For a release, review the evidence from `npm run release:check`, including the
+packaged-consumer tests, dependency advisories, licenses, and privacy checks.
+Keep all four npm package versions and internal dependencies coordinated. Follow
+the [MCP release checklist](packages/mcp/RELEASING.md) and
+[Python release checklist](integrations/python/RELEASING.md). With maintainer
+approval, publish the reviewed npm tarballs individually in dependency order
+(core, CLI, Playwright, MCP), verify fresh registry installs, and record the
+release tag and verification in the [changelog](CHANGELOG.md).
+The original beta procedure is preserved in the
+[historical release guide](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/CI_RELEASE.md).
 Do not publish packages, tags, or announcements as part of routine development.
 
 A maintainer can add the `auto-merge` label to a ready PR targeting `main` to

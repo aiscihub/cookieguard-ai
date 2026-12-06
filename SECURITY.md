@@ -2,7 +2,7 @@
 
 CookieGuard AI is a research and educational tool focused on authentication cookie risk analysis.
 
-CookieGuard CI `0.1.0` is available as a public beta for developer policy checks.
+CookieGuard CI provides developer policy checks for authentication cookies.
 A clean report is limited to the observed cookies and configured policy; it is
 not a security certification. Strict failures require
 developer-identified authentication names or scoped server-session validation.
@@ -17,7 +17,7 @@ or impose a network sandbox on the caller's browser.
 Never attach real tokens, headers, storage exports, or traces to a vulnerability
 report. Use synthetic reproduction values. CI errors deliberately omit original
 exception text. See [the architecture](docs/CI_ARCHITECTURE.md) and
-[validation limits](docs/CI_VALIDATION.md). The legacy extension's manual JSON
+[validation limits](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/CI_VALIDATION.md). The legacy extension's manual JSON
 export includes values; handle it as sensitive data, as explained in PRIVACY.md.
 
 ## Supported Versions

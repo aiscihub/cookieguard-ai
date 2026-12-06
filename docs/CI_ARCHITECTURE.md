@@ -1,10 +1,10 @@
 # CookieGuard CI architecture
 
-## Audit of the original project
+## Shared engine and research artifacts
 
-The starting point is commit `c497718`. The standalone extension is the source of
-truth for the existing JavaScript classifier. No training data, model weights,
-evaluation files, Python code, or popup behavior are changed by this work.
+The standalone extension is the source of truth for the JavaScript classifier
+used by the current packages. The original model, training data, evaluation files,
+and Python research backend remain in the repository.
 
 | Component | Reuse / boundary |
 | --- | --- |
@@ -34,6 +34,10 @@ garbage collection does not provide cryptographic memory erasure.
 - `action/`: composite action using the local CLI, JSON artifact, and escaped
   Step Summary. Inputs enter the runner via environment variables, not shell
   interpolation. The action does not need a GitHub token.
+- `@aiscihub/cookieguard-mcp`: local stdio server for policy checks using the
+  shared core and CLI.
+- `integrations/python/`: Python package and Browser Use adapter, using a
+  vendored release of the same engine.
 
 JavaScript ESM with maintained public declarations avoids a compilation framework.
 Node 24 LTS is the supported baseline. Build copies only the canonical engine and
@@ -111,9 +115,10 @@ inference without treating synthetic results as real-world accuracy.
 
 The header scanner cannot establish actual authentication or browser acceptance.
 The Playwright collector is a passive observer, not a network sandbox. There is
-no public suffix inference or automatic CSRF assessment. No real-world labeled
-validation set is available for this release. See `CI_VALIDATION.md` for measured
-results and remaining release checks.
+no public suffix inference or automatic CSRF assessment. The initial beta
+validation was based on controlled fixtures, not independently labeled real-world
+authentication data. See the [historical validation record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/CI_VALIDATION.md)
+and [current release checks](../CONTRIBUTING.md) for verification requirements.
 
 References: [Node release schedule](https://github.com/nodejs/Release),
 [Playwright response headers](https://playwright.dev/docs/api/class-response#response-headers-array),

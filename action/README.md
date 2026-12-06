@@ -54,4 +54,4 @@ pins its immutable source commit, `12a09fe322b135ac2a5aec45cae1f880b717575f`.
 See [the workflow](../.github/workflows/cookieguard-ci.yml) for a complete example
 including all three expected exit outcomes. Local tests verify reports, summaries,
 outputs, and sentinel non-disclosure. Hosted Linux setup, upload, and enforcement
-have passed; see [validation evidence](../docs/CI_VALIDATION.md).
+have passed; see [validation evidence](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/CI_VALIDATION.md).

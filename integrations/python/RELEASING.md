@@ -11,7 +11,7 @@ and publishes both distributions from this folder, always at the same version:
 ## 0.4.0 publication — 2026-11-13
 
 Both distributions are published on PyPI; see the
-[coordinated release record](../../docs/RELEASE_0.4.0.md). The compatibility
+[coordinated release record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md). The compatibility
 package requires exactly `cookieguard==0.4.0`. The vendored npm engine remains
 0.3.0. The release adds [default-on usage reporting](../../docs/USAGE_METRICS.md)
 with documented environment/API opt-outs; no cookie data or audit results are
