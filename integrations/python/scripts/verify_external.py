@@ -34,7 +34,7 @@ CANARY_PREFIX = 'CGBU_CANARY_'
 
 def sh(*args: str, cwd: Path, env: dict[str, str] | None = None, timeout: int = 900) -> subprocess.CompletedProcess:
 	# Installed-package demos are verification runs too, outside pytest's fixtures.
-	child_env = {**(os.environ if env is None else env), 'COOKIEGUARD_USAGE_METRICS': '0', 'DO_NOT_TRACK': '1'}
+	child_env = {**(os.environ if env is None else env), 'DO_NOT_TRACK': '1'}
 	completed = subprocess.run(list(args), cwd=cwd, env=child_env, capture_output=True, text=True, timeout=timeout)
 	if CANARY_PREFIX in completed.stdout + completed.stderr:
 		raise SystemExit('Synthetic secret detected in command output; output withheld.')
@@ -65,13 +65,14 @@ def main() -> int:
 		'cookieguard/_node/node_modules/@aiscihub/cookieguard-core/vendor/engine.cjs',
 		'cookieguard/_node/node_modules/@aiscihub/cookieguard-core/LICENSE',
 		'cookieguard/_node/node_modules/@aiscihub/cookieguard-playwright/src/index.js',
-		'cookieguard/py.typed', 'cookieguard/browser_use/demo/app.py',
-		'cookieguard/_usage.py', 'cookieguard/_usage_config.py']
+		'cookieguard/py.typed', 'cookieguard/browser_use/demo/app.py']
 	missing = [name for name in required if name not in names]
 	if missing or not any(name.endswith('licenses/LICENSE') for name in names):
 		raise SystemExit(f'Wheel is missing required files: {missing}')
 	if any('/tests/' in name or '.venv' in name or name.endswith('.pyc') for name in names):
 		raise SystemExit('Wheel contains files that should not be distributed.')
+	if any(name.startswith('cookieguard/_usage') or '/src/usage-' in name or '/src/usage.' in name for name in names):
+		raise SystemExit('Wheel contains retired reporting files.')
 	print(f'Built {wheel.name} ({len(names)} files) and {sdist.name}; engine, manifest, and licenses present.')
 
 	with tempfile.TemporaryDirectory(prefix='cookieguard-consumer-') as temporary:

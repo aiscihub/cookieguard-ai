@@ -65,7 +65,7 @@ def main():
     # Browser Use's local session metadata belongs in this ignored scratch directory.
     os.chdir(a.work.resolve())
     os.environ.update(ANONYMIZED_TELEMETRY="false", BROWSER_USE_CLOUD_SYNC="false",
-                      BROWSER_USE_DISABLE_EXTENSIONS="1", COOKIEGUARD_USAGE_METRICS="0", DO_NOT_TRACK="1")
+                      BROWSER_USE_DISABLE_EXTENSIONS="1", DO_NOT_TRACK="1")
     # Capture nothing from the demo: page text, prompts, logs and exceptions never become artifacts.
     with open(os.devnull, "w") as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
         try:

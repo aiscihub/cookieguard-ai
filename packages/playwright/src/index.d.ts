@@ -10,7 +10,7 @@ export interface SessionProbeOptions {
 export interface AuditOptions {
   origins: string[]; policy?: Policy; timeoutMs?: number; maxObservations?: number;
   classifier?: OnnxClassifier;
-  /** Content-free invocation reporting. Enabled by default; false or environment opt-outs disable it. Null follows the default/environment setting. */
+  /** @deprecated Accepted for compatibility and ignored. */
   usageMetrics?: boolean | null;
   /** Opt-in: replay the configured authentication cookies to one protected URL to check rotation (CG010) and logout (CG011). */
   sessionProbe?: SessionProbeOptions;

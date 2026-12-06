@@ -14,7 +14,6 @@ from cookieguard.browser_use import (
 	CookieGuardError,
 	CookiePolicyError,
 	Finding,
-	flush_usage_metrics,
 )
 
 __version__ = '0.4.0'
@@ -26,6 +25,5 @@ __all__ = [
 	'CookiePolicyError',
 	'DEFAULT_ACTION_NAME',
 	'Finding',
-	'flush_usage_metrics',
 	'__version__',
 ]

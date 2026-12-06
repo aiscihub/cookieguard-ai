@@ -6,7 +6,6 @@ import { parseArgs } from 'node:util';
 import { credential } from './privacy.mjs';
 
 // These are process controls, never included in a release's payload.
-process.env.COOKIEGUARD_USAGE_METRICS = '0';
 process.env.DO_NOT_TRACK = '1';
 process.env.ORT_DISABLE_TELEMETRY = '1';
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');

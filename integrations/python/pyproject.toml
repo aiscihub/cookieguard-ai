@@ -69,10 +69,6 @@ pattern = '''(?P<prefix>\]\()VALIDATION\.md(?P<anchor>#[^)\s]*)?'''
 replacement = '\g<prefix>https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/integrations/python/VALIDATION.md\g<anchor>'
 
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
-pattern = 'https://github\.com/aiscihub/cookieguard-ai/blob/main/docs/USAGE_METRICS\.md'
-replacement = 'https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/docs/USAGE_METRICS.md'
-
-[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
 pattern = ', not yet on PyPI\.'
 replacement = '.'
 

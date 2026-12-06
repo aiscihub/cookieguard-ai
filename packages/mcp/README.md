@@ -207,17 +207,9 @@ authentication-cookie failures. Defaults and rules are described in the
 - Configured origins, policy, the evidence directory path (when set), summary counts,
   and findings are visible to the client and may be sent to its model provider. Do not put secrets in config or
   tool arguments. The server creates no audit log or report file.
-- The 0.4.0 [usage-reporting pilot](https://github.com/aiscihub/cookieguard-ai/blob/main/docs/USAGE_METRICS.md)
-  defaults on and attempts one fixed event per admitted audit.
-  A startup setting `"usageMetrics": false`,
-  `COOKIEGUARD_USAGE_METRICS=0`, or `DO_NOT_TRACK=1` disables it. Tool arguments
-  cannot change reporting; `"usageMetrics": null` or omission follows the
-  environment/default. BUSY rejections, discovery tools, downloads, and imports
-  do not count. Events contain fixed package/version/integration fields, a fresh
-  random invocation ID, and fixed privacy controls, without tool arguments,
-  origins, results, or stable identity. The bundled public token targets
-  CookieGuard's US Cloud project `735326`. Delivery is best effort and never
-  affects audits. Existing npm 0.3.0 installations remain unchanged until upgraded.
+- The current source includes no package analytics. For previously published
+  0.4.0 packages, `DO_NOT_TRACK=1` disables historical reporting; see the
+  [release privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).
 - A pass covers only these configured checks. MCP exposes a tool; it cannot force
   an agent to call it or enforce its result. Enforce results in your test runner
   or CI when you need a release gate. Baseline regression comparison is not

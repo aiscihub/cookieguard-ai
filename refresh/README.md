@@ -92,7 +92,7 @@ upload on November 14, 2026: the gzip and its attribution sidecar are the releas
 Use Node 24 and Python 3.12. Install dependencies in the new worktree only:
 
 ```sh
-export COOKIEGUARD_USAGE_METRICS=0 DO_NOT_TRACK=1 ORT_DISABLE_TELEMETRY=1
+export DO_NOT_TRACK=1 ORT_DISABLE_TELEMETRY=1
 npm ci --no-audit --no-fund
 npm ci --prefix refresh --no-audit --no-fund
 npx --no-install playwright install chromium

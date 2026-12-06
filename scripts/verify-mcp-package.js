@@ -1,4 +1,3 @@
-import '../tests/fixtures/disable-usage.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';

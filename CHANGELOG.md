@@ -2,6 +2,9 @@
 
 ## Unreleased — repository maintenance
 
+- Remove package analytics, their configuration, dedicated tests, and reporting
+  helper APIs. Previously valid `usageMetrics` and `usage_metrics` inputs remain
+  accepted but ignored. Published releases are unchanged.
 - Consolidate the active documentation. Historical beta validation, original
   project notes, release verification, and the usage-metrics proposal remain
   available in the [archived documentation](https://github.com/aiscihub/cookieguard-ai/tree/989c3c33f97f9fe731672a34fae75002b11979b1/docs).
@@ -12,7 +15,7 @@
   preserves the previous implementation; the standalone extension and research
   artifacts remain in the repository.
 
-## CookieGuard 0.4.0 — usage reporting — 2026-11-13
+## CookieGuard 0.4.0 — 2026-11-13
 
 [Published on npm and PyPI](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md) from tag `cookieguard-v0.4.0`
 at commit `f9027658` after PR #52 passed hosted CI. The four npm packages
@@ -21,23 +24,9 @@ and `@aiscihub/cookieguard-mcp`) and both Python distributions (`cookieguard` an
 `cookieguard-browser-use`) move to 0.4.0 with exact internal dependencies. The
 Python integration retains its sandboxed, published npm engine 0.3.0.
 
-- **Usage reporting defaults on.** Accepted audits in CLI, Playwright, MCP,
-  GitHub Action, and Python Browser Use attempt one minimal `cookieguard_invoked`
-  event to CookieGuard's PostHog US Cloud project `735326`. Events contain fixed
-  package/version/integration metadata and privacy controls with a fresh random
-  invocation ID; no cookie data, URLs, audit results, or persistent identity.
-  Downloads, installs, imports, and direct core evaluation do not report.
-  Delivery is best effort and does not change audits. Set
-  `COOKIEGUARD_USAGE_METRICS=0`, `DO_NOT_TRACK=1`, or the API's explicit `false`
-  setting to disable reporting. An omitted setting, Python `None`, or JavaScript
-  `null` follows the environment/default. See the [usage guide](docs/USAGE_METRICS.md)
-  for the exact payload, controls, and limits. Existing npm and Python 0.3.0
-  installations remain unchanged until upgraded.
-- **Explicit core reporting helper.** `@aiscihub/cookieguard-core/usage` exports
-  `reportUsage()` and bounded `flushUsage()`; Python exports bounded
-  `flush_usage_metrics()`. The Python compatibility package shares the canonical
-  `cookieguard` hook without double counting. Environment opt-outs override API
-  enablement. Cookie and session policy behavior is unchanged.
+The published 0.4.0 packages included an invocation-reporting pilot, since
+retired in the source tree. See the [historical privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md)
+for those immutable releases.
 
 ## cookieguard 0.3.0 (Python) — 2026-11-08
 

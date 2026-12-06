@@ -113,9 +113,9 @@ result.assert_policy()                          # raises CookiePolicyError on FA
 audit tool, or reported success.
 [Install guide](integrations/python/docs/install.md) · [Real-model example](integrations/python/examples/agent_login.py)
 
-Version 0.4.0 enables minimal [usage reporting](docs/USAGE_METRICS.md) for accepted
-audits by default. Set `COOKIEGUARD_USAGE_METRICS=0`, `DO_NOT_TRACK=1`, or
-`usage_metrics=False` to disable it. Cookie data and audit results are never sent.
+This source no longer includes package analytics. Previously published 0.4.0
+packages are unchanged; set `DO_NOT_TRACK=1` when using them. See the
+[0.4.0 privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).
 
 ## How it works
 
@@ -321,12 +321,8 @@ page content. Pass credentials through Browser Use `sensitive_data`, and set
 `ANONYMIZED_TELEMETRY=false` to turn off Browser Use telemetry.
 [Limits & privacy](integrations/python/docs/limits-and-privacy.md)
 
-CookieGuard 0.4.0 adds separate [usage reporting](docs/USAGE_METRICS.md), enabled
-by default for accepted audit invocations. It attempts one minimal PostHog event,
-without cookie data, URLs, audit results, or persistent identity. Disable it before
-starting the process with `COOKIEGUARD_USAGE_METRICS=0` or `DO_NOT_TRACK=1`, or use
-the API's explicit `false` setting. Downloads and imports do not report. Existing
-npm and Python 0.3.0 installations remain unchanged until upgraded.
+The current repository does not include package analytics. See [Privacy](PRIVACY.md)
+for the distinction between current source and previously released packages.
 
 </details>
 

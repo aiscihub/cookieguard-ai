@@ -17,8 +17,8 @@ export function validateConfig(input) {
     }))];
     const timeoutMs = input.timeoutMs ?? 10000;
     if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 10000) throw new Error();
-    const usageMetrics = input.usageMetrics ?? null;
-    if (typeof usageMetrics !== 'boolean' && usageMetrics !== null) throw new Error();
+    // Accept the retired option for compatibility with existing 0.4.0 configs.
+    if (input.usageMetrics !== undefined && input.usageMetrics !== null && typeof input.usageMetrics !== 'boolean') throw new Error();
     // Optional directory of sanitized CookieGuard reports written by the developer's
     // own tests. Resolved once at startup; tool calls can only name files inside it.
     let evidenceDir = null;
@@ -28,7 +28,7 @@ export function validateConfig(input) {
       if (!statSync(evidenceDir).isDirectory()) throw new Error();
     }
     // Copy caller-owned arrays/objects so subsequent mutations cannot change policy.
-    return structuredClone({ allowedOrigins, policy: validatePolicy(input.policy), timeoutMs, evidenceDir, usageMetrics });
+    return structuredClone({ allowedOrigins, policy: validatePolicy(input.policy), timeoutMs, evidenceDir });
   } catch { throw new AuditError('CONFIG'); }
 }
 

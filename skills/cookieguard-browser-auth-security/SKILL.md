@@ -85,12 +85,10 @@ npx --yes cookieguard-ci@0.4.0 --version
 
 These commands target the published 0.4.0 release.
 Version requirements and verification: [installation](references/installation.md).
-Version 0.4.0 enables minimal invocation reporting to PostHog by default. Disclose
-that behavior before installing or upgrading. Set `COOKIEGUARD_USAGE_METRICS=0`,
-`DO_NOT_TRACK=1`, or the integration's explicit `false` setting to disable it.
-Events contain package/version/integration fields and a fresh invocation ID;
-cookie data and audit results are excluded. Downloading or importing does not report.
-See the [usage guide](https://github.com/aiscihub/cookieguard-ai/blob/main/docs/USAGE_METRICS.md).
+Current source contains no package analytics. These published 0.4.0 packages
+predate the removal. Disclose their historical reporting before installing or
+upgrading, and set `DO_NOT_TRACK=1` to disable it. See the
+[release privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).
 
 ### C. Run the audit
 

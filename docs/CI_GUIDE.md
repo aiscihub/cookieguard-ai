@@ -7,9 +7,8 @@
 Catch insecure authentication-cookie configurations before they reach production.
 CookieGuard CI checks server declarations and browser observations, explains the
 evidence, and fails CI only for confirmed policy violations. Everything runs
-locally. No account, API key, or cloud classifier is required. Version 0.4.0 adds
-default-on [usage reporting](USAGE_METRICS.md); set `COOKIEGUARD_USAGE_METRICS=0`
-or `DO_NOT_TRACK=1` to disable it.
+locally. No account, API key, cloud classifier, or package analytics is required.
+See [Privacy](../PRIVACY.md) for previously published versions.
 
 **Authenticated workflows need [Playwright](#quick-start-playwright).** The CLI
 and GitHub Action inspect HTTP response headers; they do **not** log in, execute
@@ -371,14 +370,8 @@ browser for this initial release.
 CI never serializes cookie values, raw Set-Cookie headers, request credentials,
 legacy analysis contexts, or arbitrary exception messages. Values are used only
 in memory for model features. Reports contain selected metadata and fixed
-explanations. Classification and policy evaluation stay local. The 0.4.0
-[usage-reporting pilot](USAGE_METRICS.md) defaults on and attempts one fixed event
-per accepted audit invocation. The bundled token targets CookieGuard's US Cloud
-project `735326`. Existing npm 0.3.0 installations remain unchanged until upgraded. Use `COOKIEGUARD_USAGE_METRICS=0`,
-`DO_NOT_TRACK=1`, or an explicit API `false` to disable it. Downloads and imports
-do not report. Events exclude cookie data and audit results, use a fresh random
-invocation ID, and cannot measure unique users. Delivery is best effort and does
-not affect audits.
+explanations. Classification and policy evaluation stay local. This source includes no
+package analytics; see [Privacy](../PRIVACY.md) for older published artifacts.
 The optional Node ONNX adapter disables ONNX runtime telemetry before loading it.
 If your application initializes ONNX first, set `ORT_DISABLE_TELEMETRY=1` before
 starting the process.

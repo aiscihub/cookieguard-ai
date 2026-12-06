@@ -36,7 +36,6 @@ concurrency:
   group: monthly-refresh
   cancel-in-progress: false
 env:
-  COOKIEGUARD_USAGE_METRICS: '0'
   DO_NOT_TRACK: '1'
   ORT_DISABLE_TELEMETRY: '1'
   ANONYMIZED_TELEMETRY: 'false'
