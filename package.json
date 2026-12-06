@@ -37,6 +37,6 @@
     "typescript": "7.0.2"
   },
   "overrides": {
-    "eslint": { "minimatch": "11.0.4" }
+    "eslint": { "minimatch": "11.0.10" }
   }
 }
