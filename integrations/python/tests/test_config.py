@@ -63,6 +63,11 @@ def test_header_evidence_requirement_defaults_to_header_capture():
 	assert audit(capture_headers=False).require_header_evidence is False
 
 
+@pytest.mark.parametrize('setting', [True, False, None])
+def test_retired_reporting_option_is_accepted(setting):
+	assert audit(usage_metrics=setting).policy == audit().policy
+
+
 def test_errors_never_echo_input():
 	secret = canary()
 	for options in ({'allowed_origins': [f'http://127.0.0.1:3000/{secret}']},

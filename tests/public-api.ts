@@ -1,6 +1,5 @@
 import { normalizeCookie, parseSetCookie, evaluateCookiePolicy, formatJson, explain, readEvidence, ruleCatalog, type Policy } from '@aiscihub/cookieguard-core';
 import { createOnnxClassifier } from '@aiscihub/cookieguard-core/onnx';
-import { reportUsage, flushUsage } from '@aiscihub/cookieguard-core/usage';
 import { scanUrl, runCli, capabilities } from 'cookieguard-ci';
 import { startCookieAudit, auditPage } from '@aiscihub/cookieguard-playwright';
 import type { BrowserContext, Page } from 'playwright-core';
@@ -20,7 +19,5 @@ declare const context: BrowserContext;
 declare const page: Page;
 void startCookieAudit(context, { origins: ['http://localhost:3000'], policy, usageMetrics: true }).evaluate();
 void auditPage(page, { policy, usageMetrics: null });
-reportUsage({ package: '@aiscihub/cookieguard-core', version: '0.4.0', integration: 'core', enabled: false });
-void flushUsage(250);
 const mcpOptions: CookieGuardMcpOptions = { allowedOrigins: ['http://localhost:3000'], policy, timeoutMs: 1000, evidenceDir: '/tmp/evidence', usageMetrics: false };
 void createCookieGuardServer(mcpOptions).close();

@@ -39,9 +39,7 @@ npx --yes cookieguard-ci@0.4.0 explain CG001       # rule explanation, no networ
 ## Network access
 
 Installation contacts `pypi.org` and `files.pythonhosted.org`, or `registry.npmjs.org`.
-Audits inspect the application origins you configure. Version 0.4.0 also attempts
-one minimal PostHog event per accepted audit by default. Disable it with
-`COOKIEGUARD_USAGE_METRICS=0`, `DO_NOT_TRACK=1`, or the integration's explicit
-`false` setting. Events exclude cookie data, URLs, audit results, and persistent
-identity. Delivery is best effort and cannot change audit results. See the
-[usage guide](https://github.com/aiscihub/cookieguard-ai/blob/main/docs/USAGE_METRICS.md).
+Audits inspect the application origins you configure. Current source contains
+no package analytics. For the published 0.4.0 versions above, set `DO_NOT_TRACK=1`
+to disable historical reporting. See the
+[release privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).

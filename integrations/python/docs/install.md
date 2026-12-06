@@ -26,9 +26,9 @@ pip install cookieguard==0.4.0
 Code that uses `cookieguard-browser-use` or `import cookieguard_browser_use` keeps working:
 that package now installs `cookieguard` and re-exports it.
 
-Version 0.4.0 enables minimal invocation reporting by default. Disable it with
-`COOKIEGUARD_USAGE_METRICS=0`, `DO_NOT_TRACK=1`, or `usage_metrics=False`; see
-[limits and privacy](limits-and-privacy.md). Installing or importing does not report.
+This source no longer includes package analytics. Previously published 0.4.0
+packages are unchanged; set `DO_NOT_TRACK=1` when using them. See the
+[0.4.0 privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).
 
 Node.js 24+ and Chrome or Chromium are still required; pip does not install them.
 See [tested environments and dependencies](limits-and-privacy.md#tested-environments-and-dependencies).

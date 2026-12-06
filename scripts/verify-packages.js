@@ -1,4 +1,3 @@
-import '../tests/fixtures/disable-usage.mjs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { mkdir, mkdtemp, writeFile, readFile, rm, stat } from 'node:fs/promises';
@@ -12,6 +11,8 @@ import { assertNoSentinels } from './lib/leakage.js';
 const exec = promisify(execFile);
 const RELEASE = JSON.parse(await readFile(new URL('../packages/cli/package.json', import.meta.url), 'utf8')).version;
 const fromRegistry = process.argv[2] === '--registry';
+// Registry verification may exercise artifacts published before analytics was removed.
+process.env.DO_NOT_TRACK = '1';
 if (process.argv.length > (fromRegistry ? 3 : 2)) throw new Error('Usage: node scripts/verify-packages.js [--registry]');
 const names = ['@aiscihub/cookieguard-core', 'cookieguard-ci', '@aiscihub/cookieguard-playwright'];
 const destination = resolve('artifacts/packages');
@@ -27,9 +28,8 @@ for (const name of fromRegistry ? [] : names) {
   const paths = result.files.map(file => file.path);
   assert.ok(paths.includes('LICENSE') && paths.includes('src/index.d.ts') && paths.includes('README.md'));
   if (name === '@aiscihub/cookieguard-core') {
-    for (const path of ['vendor/engine.cjs', 'src/usage.js', 'src/usage-worker.js', 'src/usage-config.js', 'src/usage.d.ts']) {
-      assert.ok(paths.includes(path), `Core package is missing ${path}`);
-    }
+    assert.ok(paths.includes('vendor/engine.cjs'));
+    assert.ok(paths.every(path => !/^src\/usage[.-]/.test(path)), 'Retired reporting files must not be packaged');
   }
   assert.ok(paths.every(path => !/\.(onnx|node|wasm|dylib|so|dll)$/.test(path)));
   const tarball = join(destination, result.filename);
@@ -61,8 +61,6 @@ try {
     import { startCookieAudit } from '@aiscihub/cookieguard-playwright';
     import { createOnnxClassifier } from '@aiscihub/cookieguard-core/onnx';
     if (typeof startCookieAudit !== 'function' || typeof createOnnxClassifier !== 'function') process.exit(2);
-    const { reportUsage, flushUsage } = await import('@aiscihub/cookieguard-core/usage');
-    if (typeof reportUsage !== 'function' || typeof flushUsage !== 'function') process.exit(2);
     const report = evaluateCookiePolicy([normalizeCookie({name:'theme',value:'dark'})]);
     if (exitCode(report) !== 0) process.exit(2);
   `], { cwd: temporary });

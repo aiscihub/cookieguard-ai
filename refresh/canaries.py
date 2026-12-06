@@ -18,7 +18,7 @@ def main():
     # Children get no API credentials, even if the developer's shell has them.
     allowed = ["PATH", "HOME", "TMPDIR", "SYSTEMROOT", "WINDIR", "PLAYWRIGHT_BROWSERS_PATH"]
     env = {k: os.environ[k] for k in allowed if k in os.environ}
-    env.update(COOKIEGUARD_USAGE_METRICS="0", DO_NOT_TRACK="1", ORT_DISABLE_TELEMETRY="1",
+    env.update(DO_NOT_TRACK="1", ORT_DISABLE_TELEMETRY="1",
                ANONYMIZED_TELEMETRY="false", BROWSER_USE_CLOUD_SYNC="false", BROWSER_USE_DISABLE_EXTENSIONS="1",
                COOKIEGUARD_REFRESH_MODEL=str(candidate),
                COOKIEGUARD_REFRESH_PRELOAD=(ROOT / "refresh/preload_candidate.mjs").as_uri(),

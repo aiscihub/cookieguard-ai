@@ -52,7 +52,7 @@ export function childEnv(who, extra = {}) {
     npm_config_update_notifier: 'false', npm_config_fund: 'false', npm_config_audit: 'false',
     ...extra,
     // Synthetic benchmark invocations must never enter package-usage metrics.
-    COOKIEGUARD_USAGE_METRICS: '0', DO_NOT_TRACK: '1',
+    DO_NOT_TRACK: '1',
   };
 }
 
@@ -148,7 +148,7 @@ export async function prepare({ id, version, condition, repeat = 1, workspace, r
     mcpConfig = join(toolsDir, 'mcp.json');
     await writeFile(mcpConfig, JSON.stringify({ mcpServers: { cookieguard: { command: process.execPath,
       args: [join(toolsDir, MCP_BIN), '--config', serverConfig],
-      env: { COOKIEGUARD_USAGE_METRICS: '0', DO_NOT_TRACK: '1' } } } }, null, 2));
+      env: { DO_NOT_TRACK: '1' } } } }, null, 2));
   }
   await mkdir(run, { recursive: true });
   // In CI the harness runs as root on a checkout owned by the runner user.

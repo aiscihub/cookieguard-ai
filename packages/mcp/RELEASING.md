@@ -2,11 +2,9 @@
 
 Version 0.4.0 is published with all four npm packages and both Python
 distributions. See the [coordinated release record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md)
-for registry verification, MCP Registry status, and the metrics rollout cutoff.
-It adds [default-on invocation reporting](../../docs/USAGE_METRICS.md), with
-`COOKIEGUARD_USAGE_METRICS=0`, `DO_NOT_TRACK=1`, and trusted API opt-outs. Use the
-same reviewed, tested artifacts for publication and verify registry installs;
-keep reporting disabled during release validation.
+for registry verification and MCP Registry status. Use the same reviewed,
+tested artifacts for publication and verify registry installs. Keep
+`DO_NOT_TRACK=1` when validating earlier published packages.
 
 `@aiscihub/cookieguard-mcp` 0.3.0 was [published to npm](https://www.npmjs.com/package/@aiscihub/cookieguard-mcp)
 on 2026-11-08 under the `latest` dist-tag, together with `@aiscihub/cookieguard-core`,

@@ -67,16 +67,10 @@ result.assert_policy()                          # raises CookiePolicyError on FA
 success. `CookieGuardAudit` is also an async context manager; `close()` stops
 collection without a result. One instance audits one workflow.
 
-The 0.4.0 [usage-reporting pilot](https://github.com/aiscihub/cookieguard-ai/blob/main/docs/USAGE_METRICS.md)
-defaults on and attempts one fixed event per accepted `start()`.
-`usage_metrics=False`, `COOKIEGUARD_USAGE_METRICS=0`, or `DO_NOT_TRACK=1` disables
-it; `usage_metrics=None` or omission follows the environment/default. Events use
-fixed package/version/integration fields, a fresh random invocation ID, and fixed
-privacy controls, without cookie data or audit results. The bundled public token
-targets CookieGuard's US Cloud project `735326`. Delivery is best effort and does
-not change audit results. Downloads, imports, and construction do not report.
-Existing Python 0.3.0 installations remain unchanged until upgraded.
-See [privacy boundaries](docs/limits-and-privacy.md) for provider transport and Browser Use settings.
+This source no longer includes package analytics. Previously published 0.4.0
+packages are unchanged; set `DO_NOT_TRACK=1` when using them. See the
+[0.4.0 privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).
+See [privacy boundaries](docs/limits-and-privacy.md) for Browser Use and model provider settings.
 
 Needs Python 3.11+, Node.js 24+, and Chrome or Chromium: **[Install](docs/install.md)**.
 

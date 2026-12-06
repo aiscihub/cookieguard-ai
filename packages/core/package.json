@@ -11,8 +11,7 @@
   "engines": { "node": ">=24" },
   "exports": {
     ".": { "types": "./src/index.d.ts", "import": "./src/index.js" },
-    "./onnx": { "types": "./src/onnx.d.ts", "import": "./src/onnx.js" },
-    "./usage": { "types": "./src/usage.d.ts", "import": "./src/usage.js" }
+    "./onnx": { "types": "./src/onnx.d.ts", "import": "./src/onnx.js" }
   },
   "files": ["src", "vendor", "LICENSE", "README.md"],
   "peerDependencies": { "onnxruntime-node": "1.30.0" },

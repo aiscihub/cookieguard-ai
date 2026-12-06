@@ -90,13 +90,6 @@ Pass `classifier` from `createOnnxClassifier` for optional original-model triage
 Values are transient, results are labeled `onnx`, and failures mark collection
 incomplete without fallback. Dispose of the model after the collector.
 
-The 0.4.0 [usage-reporting pilot](https://github.com/aiscihub/cookieguard-ai/blob/main/docs/USAGE_METRICS.md)
-defaults on. The first `collect()`/`evaluate()` attempts one invocation event;
-repeated calls do not report again. `usageMetrics: false`,
-`COOKIEGUARD_USAGE_METRICS=0`, or `DO_NOT_TRACK=1` disables reporting.
-`usageMetrics: null` or an omitted setting follows the environment/default.
-Events contain fixed package/version/integration fields, a fresh random invocation
-ID, and fixed privacy controls, without audit data. The bundled public token
-targets CookieGuard's US Cloud project `735326`. Delivery is best effort and
-does not change audit results. Downloads and imports do not report. Existing npm
-0.3.0 installations remain unchanged until upgraded.
+This source no longer includes package analytics. Previously published 0.4.0
+packages are unchanged; set `DO_NOT_TRACK=1` when using them. See the
+[0.4.0 privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).

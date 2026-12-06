@@ -146,7 +146,7 @@
         "server-declaration",
         "browser-observation"
       ],
-      "network": "Browser workflow traffic. Package-usage reporting to PostHog is enabled by default, can be disabled, and sends no audit data."
+      "network": "Browser workflow traffic."
     },
     {
       "id": "audit-http-headers",
@@ -166,7 +166,7 @@
       "evidence": [
         "server-declaration"
       ],
-      "network": "GET without cookies or authorization headers; bodies are discarded. Package-usage reporting to PostHog is enabled by default, can be disabled, and sends no audit data."
+      "network": "GET without cookies or authorization headers; bodies are discarded."
     },
     {
       "id": "audit-evidence-file",
@@ -186,7 +186,7 @@
       "evidence": [
         "supplied-evidence"
       ],
-      "network": "Package-usage reporting to PostHog is enabled by default and sends no audit data. No network when reporting is disabled."
+      "network": "None."
     },
     {
       "id": "agent-provisional-check",
@@ -265,7 +265,7 @@
         "browser-observation",
         "supplied-evidence"
       ],
-      "network": "Login workflow and an optional session probe. Package-usage reporting to PostHog is enabled by default, can be disabled, and sends no audit data."
+      "network": "Login workflow and an optional session probe."
     },
     {
       "id": "explain",
@@ -518,8 +518,8 @@
   },
   "privacy": [
     "Cookie values are never written to results, reports, logs, or MCP responses.",
-    "The engine runs locally; no account or remote service is required for analysis. Package-usage reporting to PostHog is enabled by default.",
-    "Usage events contain package/version/integration and a fresh event ID, never audit inputs or results. COOKIEGUARD_USAGE_METRICS=0 or DO_NOT_TRACK=1 disables them.",
+    "The engine runs locally; no account or remote service is required for analysis. Current source contains no package analytics.",
+    "Previously published 0.4.0 artifacts predate this change. DO_NOT_TRACK=1 disables their reporting; see https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md.",
     "HTTP scans send no cookies or authorization headers and discard response bodies.",
     "CookieGuard never asks for or stores credentials. It replays session tokens only when a session probe is configured, only to that probe URL on an allowed origin, and only from the local process.",
     "Web Storage values are classified locally and discarded; only the area, a sanitized key, and the token kind are reported.",

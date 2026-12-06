@@ -13,7 +13,7 @@ export interface CookieGuardMcpOptions {
    * tests. Enables cookieguard_audit {"evidenceFile"}. Resolved once at startup.
    */
   evidenceDir?: string;
-  /** Trusted startup setting for content-free invocation reporting. Enabled by default; false or environment opt-outs disable it. */
+  /** @deprecated Accepted for compatibility and ignored. */
   usageMetrics?: boolean | null;
 }
 export const VERSION: string;

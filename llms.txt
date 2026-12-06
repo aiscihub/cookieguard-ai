@@ -1,6 +1,6 @@
 # CookieGuard
 
-> Evidence-based audits of authentication-cookie configuration (HttpOnly, Secure, SameSite, Domain scope, lifetime, __Host-/__Secure- prefixes) for web applications you own or are authorized to test. Results are PASS, FAIL, or INCOMPLETE with exit codes 0/1/2, rule IDs CG001-CG009, and fixes. Cookie values are never output. Audits run locally. Version 0.4.0 enables minimal package-invocation metrics by default; set COOKIEGUARD_USAGE_METRICS=0 or DO_NOT_TRACK=1 to disable them. No cookie data or audit results are sent.
+> Evidence-based audits of authentication-cookie configuration (HttpOnly, Secure, SameSite, Domain scope, lifetime, __Host-/__Secure- prefixes) for web applications you own or are authorized to test. Results are PASS, FAIL, or INCOMPLETE with exit codes 0/1/2, rule IDs CG001-CG009, and fixes. Cookie values are never output. Audits run locally. Current source contains no package analytics. For previously published 0.4.0 packages, DO_NOT_TRACK=1 disables historical reporting.
 
 Use it to add a session-cookie check to a Browser Use agent login, a Playwright end-to-end test, a CI job, or an MCP client. It audits configuration only: it does not test XSS, CSRF, exploitability, or server-side session handling.
 
@@ -21,7 +21,7 @@ Use it to add a session-cookie check to a Browser Use agent login, a Playwright 
 
 ## Optional
 
-- [Usage metrics and opt-outs](https://github.com/aiscihub/cookieguard-ai/blob/main/docs/USAGE_METRICS.md)
+- [Privacy](https://github.com/aiscihub/cookieguard-ai/blob/main/PRIVACY.md)
 
 - [Agent discovery and publication status](https://github.com/aiscihub/cookieguard-ai/blob/main/docs/agent-discovery.md)
 - [Changelog](https://github.com/aiscihub/cookieguard-ai/blob/main/CHANGELOG.md)

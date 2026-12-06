@@ -1,4 +1,3 @@
-import './fixtures/disable-usage.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
@@ -23,6 +22,13 @@ test('collector scopes store cookies, keeps path cookies, and detaches on collec
   assert.equal(report.cookies[0].observation.storeStatus, 'present');
   assert.equal(context.listenerCount('response'), 0);
   assert.equal(formatJson(report).includes(TOKEN), false);
+});
+test('legacy reporting settings do not change the audit result', async () => {
+  for (const usageMetrics of [true, false, null]) {
+    const collector = startCookieAudit(new Context([cookie]), { origins: ['https://app.test'], usageMetrics });
+    const report = await collector.evaluate({ authCookies: ['session_id'] });
+    assert.equal(exitCode(report), 0);
+  }
 });
 test('header failures and browser exceptions become incomplete without raw errors', async () => {
   for (const failure of ['header', 'store']) {

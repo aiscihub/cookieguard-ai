@@ -49,11 +49,6 @@ or native inference dependency. Loopback is allowed by default; exact
 `--allow-origin` authorization is needed for a developer-controlled nonlocal
 test endpoint. See the repository README for flags and boundaries.
 
-The 0.4.0 [usage-reporting pilot](https://github.com/aiscihub/cookieguard-ai/blob/main/docs/USAGE_METRICS.md)
-defaults on. An accepted `scan` or `gate` attempts one fixed invocation event without audit
-content; downloading, importing, help, and discovery commands do not report.
-`COOKIEGUARD_USAGE_METRICS=0` or `DO_NOT_TRACK=1` forces it off. The bundled public
-token targets CookieGuard's US Cloud project `735326`. Events use a fresh random
-invocation ID and fixed package/version/integration fields and privacy controls.
-Delivery is best effort and does not change audit results. Existing npm 0.3.0
-installations remain unchanged until upgraded.
+This source no longer includes package analytics. Previously published 0.4.0
+packages are unchanged; set `DO_NOT_TRACK=1` when using them. See the
+[0.4.0 privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).

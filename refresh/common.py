@@ -10,7 +10,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 
 ROOT = Path(__file__).resolve().parent.parent
-os.environ.update(COOKIEGUARD_USAGE_METRICS="0", DO_NOT_TRACK="1", ORT_DISABLE_TELEMETRY="1")
+os.environ.update(DO_NOT_TRACK="1", ORT_DISABLE_TELEMETRY="1")
 FORBIDDEN = re.compile(r"^(value|cookieValue|rawValue|authorization|password|api[_-]?key|access[_-]?token|refresh[_-]?token)$", re.I)
 CREDENTIAL = re.compile(r"(ph[ctx]_[A-Za-z0-9_-]{20,}|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{20,}|sk-(?:proj-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)")
 ROW_FIELDS = [
