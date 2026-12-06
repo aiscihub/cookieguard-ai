@@ -25,6 +25,11 @@ including failures and unmerged releases. Weekly collection therefore extends
 coverage with new eligible sites; it is not a fixed panel of repeatedly visited
 sites. Insufficient eligible domains stops the frame rather than recycling them.
 
+The CookieGuardAI cumulative cookie names dataset lives in its own repository,
+<https://github.com/aiscihub/cookieguardai-cookie-names>. It checks this repository daily and rebuilds from
+the November 2026 study and every non-dry-run release in `data/releases/index.json` once a
+data PR merges. Nothing here needs to run for it.
+
 Training and previous-candidate selection use only completed prior periods.
 A historical monthly period overlapping the current week is excluded until that
 month has ended; current and future weekly releases are also excluded. This
@@ -193,11 +198,16 @@ counts (Cookiebot, OneTrust, none), including a detected family whose declaratio
 The exact row schema follows `data/cookies-2026.jsonl`, adding `crawlDate` and `trancoListId`.
 Cookie contents only enter the feature engine and in-memory privacy scanner. Exports contain
 numeric features, `valueLength`, and `valueCharacterSet`. No contents field is permitted.
-CSV escapes spreadsheet formula prefixes; JSONL retains exact metadata.
+A cookie name that itself looks like a credential (PostHog names its cookie
+`ph_<project key>_posthog`) is exported as its normalized name, for example `ph_phc_#_posthog`,
+in both `name` and `normalizedName`. The row and its features are kept; the raw spelling is not.
+Such a declared cookie used to fail its whole shard. CSV escapes spreadsheet formula prefixes; JSONL retains exact metadata.
 
 The cross-scan follows the frozen crawler: observed strings at least eight characters long
 are checked across earlier and current batches. Independent cookie-name/domain matches and
-numeric coincidences are accounted for. Short contents are protected by schema rather than
+numeric coincidences are accounted for. So are crawler timestamps (`crawlDate`, `finishedAt`,
+and the weekly `month`), but only when the whole field is an exact date or ISO instant: some
+sites store today's date as a cookie, which used to fail whole shards. Short contents are protected by schema rather than
 substring matching. Any violation removes that shard's data and emits only a fixed failure
 receipt. Unknown arbitrary strings cannot be proven absent by signature grep alone. The
 supplied grep is supplementary to the live receipts and fixed-schema checks; no match text

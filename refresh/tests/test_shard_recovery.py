@@ -95,6 +95,21 @@ def fake_publish(root, run, manifest):
             branch.assert_not_called()
             remote.assert_not_called()
 
+class ExportedNameTests(unittest.TestCase):
+    def test_credential_shaped_name_is_merged_only_in_normalized_form(self):
+        from common import validate_row
+        raw = 'ph_' + 'ph' + 'c_' + 'aB3dE5' * 7 + '_posthog'
+        row = {'crawl': 'weekly', 'rank': 1, 'cmp': 'onetrust', 'declaredCategory': 'necessary',
+               'declaredGroup': 'C0001', 'name': 'ph_phc_#_posthog', 'normalizedName': normalize_name(raw),
+               'domain': 'fixture.example', 'path': '/', 'label': 'not-tracker', 'secure': True,
+               'httpOnly': False, 'sameSite': 'Lax', 'hostOnly': True, 'session': False,
+               'lifetimeSeconds': 10.0, 'valueLength': 10, 'valueCharacterSet': 'other',
+               'declarationMatch': 'onetrust-json', 'features': [0] * 38,
+               'crawlDate': '2026-11-30T00:00:00Z', 'trancoListId': 'FIXTURE'}
+        validate_row(row)
+        with self.assertRaises(ValueError):
+            validate_row({**row, 'name': raw})
+
 class ShardTests(unittest.TestCase):
     def temp_root(self):
         temp = tempfile.TemporaryDirectory(prefix='shard-test-', dir=ROOT / 'refresh/.work')

@@ -8,6 +8,7 @@ Two open datasets behind CookieGuard AI, rebuilt from the frozen November 2026 s
 | `known-cookie-names.json` / `.csv` | The known-name lookup table CookieGuard consults before its model | 12,481 raw names · 7,835 normalized names · 2,261 Open Cookie Database entries |
 | `cookies-2026.jsonl` / `.csv` | Consent-declared cookies observed on real websites in November 2026 | 16,571 cookies · 788 sites · 2,781 normalized names |
 | `stats.json` | Counts, feature names, and file sizes | |
+| `releases/<date>/` | One folder per weekly (or earlier monthly) crawl, same row schema as `cookies-2026`, plus `crawlDate` and `trancoListId` | |
 
 **No cookie value is in these files.** Rows carry the value's length and character class only.
 The crawler held values in memory solely to scan every saved file for leaks, and every scan passed.
@@ -56,6 +57,14 @@ the order given by `featureNames` in `stats.json` (array in JSONL, one column ea
 Only sites running Cookiebot or OneTrust with a parseable declaration are represented
 (4.8% of attempted sites). The crawl visited each site once, from one US location, with a
 desktop Chrome user agent.
+
+## Cumulative cookie names
+
+A separate dataset, *CookieGuardAI cumulative cookie names*, in its own repository: <https://github.com/aiscihub/cookieguardai-cookie-names>. Every cookie
+name observed on real websites since November 2026, combined across the study and every
+release here, one entry per name. It is rebuilt from `releases/` after every weekly crawl and
+never feeds the lookup table or the model. Its README is the dataset card: sources, schema,
+examples, how to read the votes, limits, and how to cite a version.
 
 ## License and attribution
 

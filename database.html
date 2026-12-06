@@ -2,101 +2,61 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Cookie database | CookieGuard AI</title>
-<meta name="description" content="Open data: 12,481 labeled cookie names and 16,571 cookies from 788 real websites, collected in November 2026. Search it, download it, CC BY 4.0.">
+<meta name="description" content="Open data: 12,481 labeled cookie names and every cookie observed on real websites since November 2026, updated weekly. Search it, download it, CC BY 4.0.">
 <meta property="og:title" content="The CookieGuard cookie database">
 <meta property="og:description" content="12,481 labeled cookie names and 16,571 cookies from 788 real websites. Open data, no cookie values.">
 <meta property="og:image" content="https://aiscihub.github.io/cookieguard-ai/resource/social-preview.png">
 <link rel="icon" type="image/png" sizes="48x48" href="extension-standalone/icons/icon48.png">
 <link rel="icon" type="image/png" sizes="128x128" href="extension-standalone/icons/icon128.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="resource/site/alexandria.css">
-<style>
-.hero { padding: 56px 0 24px; }
-.hero h1 { margin: 14px 0 12px; max-width: 760px; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0 0; }
-.stat { padding: 18px 20px; }
-.stat .n { font-family: var(--headline); font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.stat .t { margin-top: 4px; font-size: 13px; color: var(--on-surface-variant); }
-@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-
-.search { padding: 40px 0 16px; }
-.searchbox { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 18px; border-radius: var(--r-xl); background: var(--surface-lowest); box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 0 0 1px var(--ghost); max-width: 720px; }
-.searchbox svg { width: 20px; height: 20px; color: var(--on-surface-variant); flex-shrink: 0; }
-.searchbox input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 500 16px var(--body); color: var(--on-surface); padding: 10px 0; }
-.searchbox input::placeholder { color: var(--outline); }
-.searchbox .hint { font-family: var(--label); font-size: 11px; color: var(--secondary); padding: 0 10px; white-space: nowrap; }
-.examples { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--on-surface-variant); }
-.examples button { font: 500 12px var(--mono); padding: 4px 10px; border-radius: var(--r-pill); border: 0; background: var(--surface-container); color: var(--primary); cursor: pointer; }
-.examples button:hover { background: var(--surface-high); }
-.results { margin-top: 20px; max-width: 720px; display: flex; flex-direction: column; gap: 8px; }
-.hit { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 14px 18px; border-radius: var(--r-xl); background: var(--surface-lowest); box-shadow: 0 1px 2px rgba(0,0,0,.04); align-items: center; }
-.hit .name { font-family: var(--mono); font-size: 14px; font-weight: 500; word-break: break-all; }
-.hit .meta { grid-column: 1 / -1; font-size: 12.5px; color: var(--on-surface-variant); display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.hit .meta b { font-weight: 600; color: var(--on-surface); }
-.hit.first { box-shadow: 0 0 0 2px var(--primary-fixed), 0 1px 2px rgba(0,0,0,.04); }
-.empty { padding: 18px; border-radius: var(--r-xl); background: var(--surface-low); color: var(--on-surface-variant); font-size: 14px; max-width: 720px; }
-.status { font-family: var(--label); font-size: 12px; color: var(--secondary); margin-top: 10px; }
-
-.downloads { padding: 32px 0 48px; }
-.dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.dl { padding: 24px 26px; display: flex; flex-direction: column; gap: 10px; }
-.dl h3 { margin-top: 4px; }
-.dl p { color: var(--on-surface-variant); font-size: 14px; }
-.dl .files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.dl .files a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--r-xl); background: var(--surface-high); font-family: var(--label); font-size: 13px; font-weight: 600; }
-.dl .files a:hover { text-decoration: none; background: var(--surface-highest); }
-.dl .files a span { font-weight: 500; color: var(--secondary); font-size: 11px; }
-@media (max-width: 760px) { .dl-grid { grid-template-columns: 1fr; } }
-
-.about { padding: 40px 0; background: var(--surface-low); }
-.about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.about-grid h3 { margin-bottom: 8px; }
-.about-grid p { font-size: 14px; color: var(--on-surface-variant); }
-@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
-
-.walk iframe { display: block; width: 100%; aspect-ratio: 1200 / 660; border: 0; border-radius: var(--r-xl); background: #F9F9F8; }
-.schema table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-.schema th { text-align: left; font-family: var(--label); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--on-surface-variant); padding: 10px 12px; background: var(--surface-low); }
-.schema td { padding: 10px 12px; vertical-align: top; }
-.schema tr:nth-child(even) td { background: var(--surface-low); }
-.schema td:first-child { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
-.schema .wrap { border-radius: var(--r-xl); overflow-x: auto; background: var(--surface-lowest); }
-.schema table { min-width: 560px; }
-@media (max-width: 600px) { .walk iframe { display: none; } }
-.schema details { margin-top: 10px; }
-.schema summary { cursor: pointer; font-family: var(--label); font-weight: 600; font-size: 13px; color: var(--primary); padding: 8px 0; }
-.license { padding: 40px 0 56px; }
-.license .card { padding: 24px 26px; font-size: 14px; }
-.license p + p { margin-top: 10px; }
-.license code { background: var(--surface-container); padding: 1px 6px; border-radius: var(--r-sm); font-size: 12.5px; }
-</style>
+<meta name="theme-color" content="#f9f9f8">
+<script src="resource/site/site.js"></script>
+<link rel="stylesheet" href="resource/site/fonts.css">
+<link rel="stylesheet" href="resource/site/editorial.css">
+<link rel="stylesheet" href="resource/site/database.css">
 </head>
-<body>
-<header class="site-header"><div class="container bar">
-  <a href="./" class="brand"><img src="extension-standalone/icons/icon128.png" alt=""> CookieGuard AI</a>
-  <nav class="site-nav">
-    <a href="extension.html">Extension</a>
-    <a href="agents.html#get-started">Dev tools</a>
-    <a href="agents.html">Browser agents</a>
-    <a href="database.html" aria-current="page" class="keep">Database</a>
-    <a href="report.html">Research</a>
-    <a href="https://github.com/aiscihub/cookieguard-ai" target="_blank" rel="noopener" class="keep">GitHub</a>
-  </nav>
-</div></header>
+<body class="database-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="./" class="brand" aria-label="CookieGuard AI — Home">
+      <img src="extension-standalone/icons/icon128.png" width="32" height="32" alt="">
+      <span class="brand-text"><span>CookieGuard AI</span><span class="brand-role">Browser privacy &amp; security</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="./" data-navigation="home">Home</a>
+      <a href="extension.html" data-navigation="extension">Extension</a>
+      <a href="agents.html#get-started" data-navigation="dev">Dev tools</a>
+      <a href="agents.html" data-navigation="agents">Browser agents</a>
+      <a href="database.html" data-navigation="database" aria-current="page">Database</a>
+      <a href="report.html" data-navigation="research">Research</a>
+    </nav>
+    <a class="source-link" href="https://github.com/aiscihub/cookieguard-ai" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-9 9M19 14v5H5V5h5"/></svg></a>
+  </div>
+</header>
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <div class="mobile-nav-inner">
+    <a href="./" data-navigation="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>Home</span></a>
+    <a href="extension.html" data-navigation="extension" aria-label="Extension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="M8 14h8M8 17h6"/></svg><span>Extension</span></a>
+    <a href="agents.html#get-started" data-navigation="dev" aria-label="Dev tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg><span>Dev tools</span></a>
+    <a href="agents.html" data-navigation="agents" aria-label="Browser agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M8 11h.01M16 11h.01M9 16h6M2 13v3M22 13v3"/></svg><span>Agents</span></a>
+    <a href="database.html" data-navigation="database" aria-current="page" aria-label="Database"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Data</span></a>
+    <a href="report.html" data-navigation="research" aria-label="Research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h6"/></svg><span>Research</span></a>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
 
 <section class="hero"><div class="container">
-  <span class="badge"><span class="dot"></span> Open data · CC BY 4.0 · No cookie values</span>
+  <span class="badge"><span class="dot" aria-hidden="true"></span> Open data · CC BY 4.0 · No cookie values</span>
   <h1>The cookie database. <em>Every name we have labeled.</em></h1>
-  <p class="lede">The lookup table CookieGuard checks before its model guesses, and the cookies we observed on real websites in November 2026 to test it. Search it here, or download it.</p>
+  <p class="lede">The lookup table CookieGuard checks before its model guesses, and every cookie we have observed on real websites since November 2026, combined across weekly crawls. Search it here, or download it.</p>
   <div class="stats" id="stats">
-    <div class="card stat"><div class="n" data-stat="names">12,481</div><div class="t">labeled cookie names</div></div>
-    <div class="card stat"><div class="n" data-stat="rows">16,571</div><div class="t">cookies observed in 2026</div></div>
-    <div class="card stat"><div class="n" data-stat="sites">788</div><div class="t">real websites</div></div>
-    <div class="card stat"><div class="n">0</div><div class="t">cookie values stored</div></div>
+    <div class="stat"><div class="n" data-stat="names">12,481</div><div class="t">labeled cookie names</div></div>
+    <div class="stat"><div class="n" data-stat="rows">29,988</div><div class="t">cookies observed since November 2026</div></div>
+    <div class="stat"><div class="n" data-stat="sites">1,345</div><div class="t">real websites</div></div>
+    <div class="stat"><div class="n">0</div><div class="t">cookie values stored</div></div>
   </div>
 </div></section>
 
@@ -109,11 +69,11 @@
   </div>
   <div class="examples">Try: <button data-q="_ga">_ga</button><button data-q="PHPSESSID">PHPSESSID</button><button data-q="__cf_bm">__cf_bm</button><button data-q="_ga_ABC123XYZ">_ga_ABC123XYZ</button><button data-q="MUID">MUID</button><button data-q="csrftoken">csrftoken</button></div>
   <div class="results" id="results"></div>
-  <div class="status" id="status"></div>
+  <div class="status" id="status" role="status"></div>
 </div></section>
 
 <section class="downloads"><div class="container">
-  <div class="section-head"><span class="label">Download</span><h2>Two files, both open</h2></div>
+  <div class="section-head"><span class="label">Download</span><h2>Three datasets, all open</h2></div>
   <div class="dl-grid">
     <div class="card dl">
       <span class="chip blue">Lookup table</span>
@@ -121,9 +81,15 @@
       <p>12,481 exact names and 7,835 normalized names from 246,505 labeled cookies, each with its majority label and the votes behind it, plus 2,261 Open Cookie Database entries. The order CookieGuard consults them in is in the file.</p>
       <div class="files"><a href="data/known-cookie-names.json" download>JSON <span>2.6 MB</span></a><a href="data/known-cookie-names.csv" download>CSV <span>1.3 MB</span></a></div>
     </div>
+    <div class="card dl" id="cumulative-card">
+      <span class="chip blue">Updated weekly</span>
+      <h3>CookieGuardAI cumulative cookie names</h3>
+      <p>Every cookie name seen on real websites since November 2026, one entry per name: how many websites set it, how many declared it a tracker, the first and last crawl that saw it, and its usual <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code> and lifetime. <span data-cum="summary">29,988 cookies from 1,345 websites under 3,600 names, through 2026-11-23.</span> It has its own repository, with a tagged release for every crawl.</p>
+      <div class="files"><a href="https://github.com/aiscihub/cookieguardai-cookie-names">Repository and card</a><a href="https://raw.githubusercontent.com/aiscihub/cookieguardai-cookie-names/main/cookie-names.json">JSON</a><a href="https://raw.githubusercontent.com/aiscihub/cookieguardai-cookie-names/main/cookie-names.csv">CSV</a><a href="https://raw.githubusercontent.com/aiscihub/cookieguardai-cookie-names/main/schema.json">Schema</a><a href="https://github.com/aiscihub/cookieguardai-cookie-names/releases">Releases</a></div>
+    </div>
     <div class="card dl">
       <span class="chip blue">Observations</span>
-      <h3>Cookies observed in 2026</h3>
+      <h3>Cookies observed in November 2026</h3>
       <p>16,571 cookies set by 788 real websites after "Accept all", each matched to the site's own declared category. Flags, lifetime, scope, value shape, the 38 model inputs, and which crawl it came from. Never the value.</p>
       <div class="files"><a href="data/cookies-2026.csv" download>CSV <span>4.3 MB</span></a><a href="data/cookies-2026.jsonl" download>JSONL <span>9.1 MB</span></a><a href="data/README.md">README</a></div>
     </div>
@@ -132,7 +98,7 @@
 
 <section class="downloads"><div class="container">
   <div class="section-head"><span class="label">Dataset history</span><h2>Timestamped releases</h2></div>
-  <p class="muted">Monthly observations are evaluated before joining a later training pool. Model releases require a separate review.</p>
+  <p class="muted">Each crawl visits websites no earlier crawl visited, and the search above combines all of them. CookieGuard's lookup table changes only through a reviewed model release.</p>
   <div class="dl-grid" id="dataset-releases"><p class="muted">Loading releases…</p></div>
 </div></section>
 
@@ -151,7 +117,7 @@
 
 <section class="schema"><div class="container">
   <div class="section-head"><span class="label">Schema</span><h2>What each row holds</h2></div>
-  <div class="wrap"><table>
+  <div class="wrap" tabindex="0" role="region" aria-label="Known names schema"><table>
     <tr><th>Known names</th><th>Meaning</th></tr>
     <tr><td>name</td><td>The cookie name, exact and case-sensitive in <code>cookieguard.raw</code>; normalized in <code>cookieguard.normalized</code> (lowercase; a long mixed or hex piece becomes <code>#</code>; digits become <code>0</code>)</td></tr>
     <tr><td>label</td><td><code>tracker</code> or <code>not-tracker</code>, the majority of the votes</td></tr>
@@ -159,8 +125,22 @@
     <tr><td>rows2021 · rows2026</td><td>How many votes came from the 2021 dataset and from our 2026 tuning crawl</td></tr>
     <tr><td>ocd[].match · platform · category · ocdIds</td><td>Open Cookie Database entries: exact or prefix match, the vendor, the source category, the source record IDs</td></tr>
   </table></div>
+  <details><summary>Cumulative cookie names: fields</summary>
+  <div class="wrap" tabindex="0" role="region" aria-label="Cumulative schema" style="margin-top:8px"><table>
+    <tr><th>Field</th><th>Meaning</th></tr>
+    <tr><td>name</td><td>The normalized cookie name, the same rule as the lookup table</td></tr>
+    <tr><td>label</td><td><code>tracker</code>, <code>not-tracker</code>, or <code>tie</code>: the majority of the two vote counts</td></tr>
+    <tr><td>trackerVotes · notTrackerVotes · observations</td><td>One vote per observed cookie, labeled by its website's own banner; the two counts add up to <code>observations</code></td></tr>
+    <tr><td>sites · perSource · firstSeen · lastSeen</td><td>Websites that set it, cookies per crawl, and the first and last crawl that saw it</td></tr>
+    <tr><td>inLookup</td><td>Whether CookieGuard's lookup table already matches it; if not, CookieGuard's model decides</td></tr>
+    <tr><td>secure · httpOnly · session · sameSite</td><td>How many of the observed cookies had each flag, and counts per <code>SameSite</code> value</td></tr>
+    <tr><td>medianLifetimeSeconds · categories</td><td>Median lifetime of the persistent ones, and the declared categories with counts</td></tr>
+    <tr><td>rawNames · rawNameCount · domains</td><td>The most common exact spellings and cookie domains, with counts</td></tr>
+  </table></div>
+  <p class="muted" style="margin-top:8px">Full schema, examples in Python, pandas, JavaScript and <code>jq</code>, and how to read the votes: <a href="https://github.com/aiscihub/cookieguardai-cookie-names#schema">dataset card</a> · <a href="https://raw.githubusercontent.com/aiscihub/cookieguardai-cookie-names/main/schema.json">JSON Schema</a>.</p>
+  </details>
   <details><summary>Cookies observed in 2026: columns</summary>
-  <div class="wrap" style="margin-top:8px"><table>
+  <div class="wrap" tabindex="0" role="region" aria-label="Observation schema" style="margin-top:8px"><table>
     <tr><th>Column</th><th>Meaning</th></tr>
     <tr><td>crawl</td><td><code>tune</code> (ranks 1–3,300), <code>unseen-test</code> (3,401–12,560), <code>mix-test</code> (12,561–20,000)</td></tr>
     <tr><td>rank</td><td>Tranco rank of the site visited (list 947N2, November 9, 2026)</td></tr>
@@ -178,22 +158,32 @@
   <div class="section-head"><span class="label">License and citation</span><h2>Use it, cite it</h2></div>
   <div class="card">
     <p><b>CookieGuard tables and 2026 rows:</b> CC BY 4.0. Cite as <i>CookieGuard AI contributors, CookieGuard AI cookie database, November 2026, https://aiscihub.github.io/cookieguard-ai/database.html</i>.</p>
+    <p><b>CookieGuardAI cumulative cookie names:</b> CC BY 4.0, updated weekly. Cite the version you used, as <i>CookieGuardAI contributors, CookieGuardAI cumulative cookie names, <span data-cum="version">through 2026-11-23</span>, https://github.com/aiscihub/cookieguardai-cookie-names</i>; the <code>version</code> field in the file gives it.</p>
     <p><b>2021 votes</b> derive from the CookieBlock dataset: Bollinger, Kubicek, Cotrini, Basin, "Automating Cookie Consent and GDPR Violation Detection," USENIX Security 2022; Zenodo 5838646; CC BY 4.0.</p>
     <p><b>Open Cookie Database</b> entries are redistributed under Apache-2.0 (commit <code>7786335</code>), unchanged apart from the binary label mapping. <b>Site ranks</b> are from the Tranco list (Le Pochat et al., NDSS 2019).</p>
     <p>Built by <code>data/build.py</code> in the <a href="https://github.com/aiscihub/cookieguard-ai" target="_blank" rel="noopener">repository</a> from the frozen study files, which contain no cookie values.</p>
   </div>
 </div></section>
 
+</main>
+
 <footer><div class="container">
   <div class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> 100% Local · Zero telemetry · Open data</div>
   <div class="fine">CookieGuard AI is open source under the MIT license. The database is CC BY 4.0.</div>
   <div class="links"><a href="./">Home</a><a href="extension.html">Extension</a><a href="agents.html">Browser agents</a><a href="report.html">Research</a><a href="https://github.com/aiscihub/cookieguard-ai/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></div>
-</div></footer>
+  <div class="theme-row">
+    <div class="theme-toggle" role="group" aria-label="Color theme">
+      <button type="button" data-theme="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</div>
+</footer>
 
 <script>
 (function () {
   var q = document.getElementById('q'), out = document.getElementById('results'), status = document.getElementById('status'), hint = document.getElementById('hint');
-  var db = null, rawIdx = null, normIdx = null, ocdExact = null, ocdPrefix = null;
+  var db = null, rawIdx = null, normIdx = null, ocdExact = null, ocdPrefix = null, seen = null, seenSources = {};
   function normalize(value) {
     return String(value).trim().toLowerCase().split(/([_.-])/).map(function (piece) {
       if (/^[_.-]$/.test(piece)) return piece;
@@ -208,20 +198,56 @@
     out.innerHTML = ''; status.textContent = '';
     if (!db) return;
     name = name.trim(); if (!name) return;
-    var hits = [], raw = rawIdx[name], norm = normIdx[normalize(name)], oe = ocdExact[name];
+    var hits = [], raw = rawIdx[name], norm = normIdx[normalize(name)], oe = ocdExact[name], obs = seen && seen[normalize(name)];
     if (raw) hits.push({ how: 'exact name', e: raw, html: votes(raw) });
     if (norm) hits.push({ how: 'normalized to <b>' + esc(normalize(name)) + '</b>', e: norm, html: votes(norm) });
     if (oe) hits.push({ how: 'Open Cookie Database, exact', e: oe, html: '<span>' + esc(oe.platform.join(', ')) + '</span><span>' + esc(oe.category.join(', ')) + '</span>' });
     for (var i = 0; i < ocdPrefix.length; i++) if (name.indexOf(ocdPrefix[i].name) === 0) { var p = ocdPrefix[i]; hits.push({ how: 'Open Cookie Database, prefix <b>' + esc(p.name) + '</b>', e: p, html: '<span>' + esc(p.platform.join(', ')) + '</span><span>' + esc(p.category.join(', ')) + '</span>' }); break; }
+    if (!hits.length && obs) {
+      out.innerHTML = observed(obs, true);
+      status.textContent = 'Not in CookieGuard\'s lookup table yet, so its model decides. Websites declared it as shown.';
+      return;
+    }
     if (!hits.length) {
-      var partial = Object.keys(rawIdx).filter(function (k) { return k.toLowerCase().indexOf(name.toLowerCase()) >= 0; }).slice(0, 8);
-      if (!partial.length) { out.innerHTML = '<div class="empty">Not in the table. CookieGuard would hand this name to the model, which reads how the cookie looks, never its name alone.</div>'; return; }
+      var needle = name.toLowerCase(), partial = Object.keys(rawIdx).filter(function (k) { return k.toLowerCase().indexOf(needle) >= 0; }).slice(0, 8);
+      var partialSeen = seen ? Object.keys(seen).filter(function (k) { return k.indexOf(needle) >= 0 && !normIdx[k]; }).slice(0, 4) : [];
+      if (!partial.length && !partialSeen.length) { out.innerHTML = '<div class="empty">Not in the table and not yet seen on a website. CookieGuard would hand this name to the model, which reads how the cookie looks, never its name alone.</div>'; return; }
       status.textContent = 'No exact match. Names containing "' + name + '":';
       partial.forEach(function (k) { var e = rawIdx[k]; out.insertAdjacentHTML('beforeend', '<div class="hit"><span class="name">' + esc(k) + '</span>' + chip(e.label) + '<div class="meta">' + votes(e) + '</div></div>'); });
+      partialSeen.forEach(function (k) { out.insertAdjacentHTML('beforeend', observed(seen[k], false)); });
       return;
     }
     hits.forEach(function (h, i) { out.insertAdjacentHTML('beforeend', '<div class="hit' + (i === 0 ? ' first' : '') + '"><span class="name">' + esc(h.e.name) + '</span>' + chip(h.e.label) + '<div class="meta"><span>' + h.how + '</span>' + h.html + '</div></div>'); });
-    status.textContent = i18nFirst(hits.length);
+    if (obs) out.insertAdjacentHTML('beforeend', observed(obs, false));
+    status.textContent = i18nFirst(hits.length) + (obs ? ' Below it: what websites declared.' : '');
+  }
+  function pct(n, d) { return d ? Math.round(100 * n / d) + '%' : '–'; }
+  function lifetime(s) {
+    if (s === null || s === undefined) return 'session only';
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min';
+    if (s < 172800) return Math.round(s / 3600) + ' h';
+    if (s < 5184000) return Math.round(s / 86400) + ' days';
+    return Math.round(s / 2629800) + ' months';
+  }
+  function updateHint() { if (db) hint.textContent = db.counts.cookieguardRaw.toLocaleString() + ' names' + (seen ? ' · ' + Object.keys(seen).length.toLocaleString() + ' seen' : ''); }
+  function sourceName(id) { return seenSources[id] || id; }
+  function observed(e, first) {
+    var label = e.label === 'tie' ? '<span class="chip">split</span>' : chip(e.label);
+    var cats = Object.keys(e.categories).sort(function (a, b) { return e.categories[b] - e.categories[a]; }).slice(0, 3)
+      .map(function (k) { return esc(k) + ' ' + e.categories[k].toLocaleString(); }).join(', ');
+    var crawls = Object.keys(e.perSource).length, ss = e.sameSite || {};
+    var main = Object.keys(ss).sort(function (a, b) { return ss[b] - ss[a]; })[0];
+    var raw = e.rawNames.map(function (r) { return r[0]; });
+    var spell = raw.length && (raw.length > 1 || raw[0] !== e.name) ? '<span>as ' + raw.slice(0, 3).map(esc).join(', ') + (e.rawNameCount > 3 ? ' and ' + (e.rawNameCount - 3).toLocaleString() + ' more' : '') + '</span>' : '';
+    return '<div class="hit' + (first ? ' first' : '') + '"><span class="name">' + esc(e.name) + '</span>' + label
+      + '<div class="meta"><span>seen on websites</span><span><b>' + e.observations.toLocaleString() + '</b> cookie' + (e.observations === 1 ? '' : 's') + ' on <b>' + e.sites.toLocaleString() + '</b> site' + (e.sites === 1 ? '' : 's') + '</span>'
+      + '<span>declared ' + e.trackerVotes.toLocaleString() + ' tracker / ' + e.notTrackerVotes.toLocaleString() + ' not</span>'
+      + '<span>' + crawls + ' crawl' + (crawls === 1 ? '' : 's') + (e.firstSeen === e.lastSeen ? ' · ' + esc(sourceName(e.firstSeen)) : ' · first ' + esc(sourceName(e.firstSeen)) + ' · last ' + esc(sourceName(e.lastSeen))) + '</span>'
+      + '<span>' + esc(cats) + '</span>'
+      + '<span>Secure ' + pct(e.secure, e.observations) + ' · HttpOnly ' + pct(e.httpOnly, e.observations) + (main ? ' · SameSite ' + esc(main) + ' ' + pct(ss[main], e.observations) : '') + '</span>'
+      + '<span>lifetime ' + (e.session === e.observations ? 'session only' : lifetime(e.medianLifetimeSeconds) + ' (median)') + '</span>'
+      + (e.domains.length ? '<span>set by ' + e.domains.map(function (d) { return esc(d[0]); }).join(', ') + '</span>' : '') + spell
+      + '</div></div>';
   }
   function i18nFirst(n) { return n === 1 ? 'One match. CookieGuard uses it.' : n + ' matches, in lookup order. CookieGuard uses the first.'; }
   fetch('data/known-cookie-names.json').then(function (r) { return r.json(); }).then(function (d) {
@@ -229,24 +255,45 @@
     d.cookieguard.raw.forEach(function (e) { rawIdx[e.name] = e; });
     d.cookieguard.normalized.forEach(function (e) { normIdx[e.name] = e; });
     d.ocd.forEach(function (e) { if (e.match === 'exact') ocdExact[e.name] = e; else ocdPrefix.push(e); });
-    hint.textContent = d.counts.cookieguardRaw.toLocaleString() + ' names';
+    updateHint();
     if (q.value) render(q.value);
   }).catch(function () { hint.textContent = 'offline'; status.textContent = 'The table could not be loaded. Download the files above instead.'; });
+  // The cumulative dataset lives in its own repository; raw.githubusercontent.com allows cross-origin reads.
+  var CUMULATIVE = 'https://raw.githubusercontent.com/aiscihub/cookieguardai-cookie-names/main/';
+  fetch(CUMULATIVE + 'cookie-names.json').then(function (r) { if (!r.ok) throw new Error('unavailable'); return r.json(); }).then(function (c) {
+    seen = {};
+    c.names.forEach(function (e) { seen[e.name] = e; });
+    updateHint();
+    if (q.value) render(q.value);
+  }).catch(function () {});
   q.addEventListener('input', function () { render(q.value); });
   document.querySelectorAll('.examples button').forEach(function (b) { b.addEventListener('click', function () { q.value = b.getAttribute('data-q'); render(q.value); q.focus(); }); });
+  var summary = fetch(CUMULATIVE + 'summary.json').then(function (r) { if (!r.ok) throw new Error('unavailable'); return r.json(); }).catch(function () { return null; });
   fetch('data/releases/index.json').then(function (r) {
     if (!r.ok) throw new Error('unavailable');
     return r.json();
-  }).then(function (index) {
+  }).then(function (index) { return summary.then(function (s) { return [index, s]; }); }).then(function (both) {
+    var index = both[0], s = both[1], added = {};
     var host = document.getElementById('dataset-releases');
     host.replaceChildren();
+    if (s) {
+      s.sources.forEach(function (x) { added[x.id] = x; seenSources[x.id] = x.kind === 'study' ? 'November 2026 study' : x.id; });
+      var cum = document.querySelector('[data-cum=summary]');
+      document.querySelectorAll('[data-cum=version]').forEach(function (el) { el.textContent = s.version; });
+      if (cum) cum.textContent = s.counts.rows.toLocaleString() + ' cookies from ' + s.counts.sites.toLocaleString() + ' websites under '
+        + s.counts.names.toLocaleString() + ' names, ' + s.version + '.';
+      var rows = document.querySelector('[data-stat=rows]'), sites = document.querySelector('[data-stat=sites]');
+      rows.textContent = s.counts.rows.toLocaleString(); sites.textContent = s.counts.sites.toLocaleString();
+      if (q.value) render(q.value);
+    }
     index.releases.filter(function (r) { return !r.dryRun; }).sort(function (a, b) {
       return b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id);
     }).forEach(function (release) {
       var card = document.createElement('div'); card.className = 'card dl';
       var title = document.createElement('h3'); title.textContent = release.title; card.appendChild(title);
       var counts = document.createElement('p');
-      counts.textContent = release.rows.toLocaleString() + ' cookies · ' + release.sites.toLocaleString() + ' sites';
+      counts.textContent = release.rows.toLocaleString() + ' cookies · ' + release.sites.toLocaleString() + ' sites'
+        + (added[release.id] ? ' · ' + added[release.id].newNames.toLocaleString() + ' new names' : '');
       card.appendChild(counts);
       var links = document.createElement('div'); links.className = 'files';
       [['CSV', release.csv || release.path + 'cookies.csv'], ['JSONL', release.jsonl || release.path + 'cookies.jsonl'],
@@ -259,8 +306,6 @@
   }).catch(function () { document.getElementById('dataset-releases').textContent = 'Release history is unavailable. The study downloads above remain available.'; });
   fetch('data/stats.json').then(function (r) { return r.json(); }).then(function (s) {
     document.querySelector('[data-stat=names]').textContent = s.knownNames.raw.toLocaleString();
-    document.querySelector('[data-stat=rows]').textContent = s.cookies2026.rows.toLocaleString();
-    document.querySelector('[data-stat=sites]').textContent = s.cookies2026.sites.toLocaleString();
   }).catch(function () {});
 })();
 </script>

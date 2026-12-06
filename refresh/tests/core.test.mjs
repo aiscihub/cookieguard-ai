@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { rootAllowed } from '../robots.mjs';
-import { PrivacyGuard, structural, buildMatcher, crossScan } from '../privacy.mjs';
-import { normalizeName } from '../common.mjs';
+import { PrivacyGuard, PrivacyRejection, structural, buildMatcher, crossScan } from '../privacy.mjs';
+import { exportName, normalizeName } from '../common.mjs';
 import { selectFrame, parseRanking } from '../frame.mjs';
 import { parseCookiebot, parseOneTrust, matchDeclaration, valueShape } from '../cmp.mjs';
 
@@ -33,6 +33,32 @@ test('privacy catches a later cookie string in an earlier batch without saving i
   assert.equal(structural({ valueLength: 1, valueCharacterSet: 'other' }), true);
   assert.equal(structural({ name: 'phc_' + 'q'.repeat(30) }), false);
   assert.doesNotThrow(() => guard.check({ name: fixture }));
+});
+test('a cookie holding today\'s date matches only exact-format crawl timestamps', () => {
+  // Cookies such as TODAYS=<today's date> stopped weekly shards before this exemption.
+  const guard = new PrivacyGuard();
+  guard.observe([{ value: '2026-11-30' }, { value: '2026-11-30T11:43' }]);
+  const row = { path: '/', crawlDate: '2026-11-30T11:43:58.123Z' };
+  const result = guard.check({ rows: [row, { ...row, crawlDate: '2026-11-30T00:00:00Z' }],
+    month: '2026-11-30', finishedAt: '2026-11-30T12:01:24.385Z' });
+  assert.equal(result.bad, 0);
+  assert.ok(result.metadataCoincidences >= 4);
+  // The same string elsewhere, or a timestamp field carrying anything else, is still rejected.
+  for (const data of [{ rows: [{ ...row, path: '/2026-11-30' }] }, { rows: [{ crawlDate: '2026-11-30 extra' }] },
+    { month: '2026-11-30T11:43' }, { finishedAt: 'x2026-11-30T11:43:58Z' }, { createdAt: '2026-11-30T11:43:58.123Z' }]) {
+    assert.throws(() => guard.check(data), PrivacyRejection);
+  }
+});
+test('a credential-shaped cookie name is exported normalized, without its raw spelling', () => {
+  // PostHog names its cookie after the project key; a declared one used to fail the shard.
+  const key = ['ph', 'c_'].join('') + 'aB3dE5'.repeat(7), raw = 'ph_' + key + '_posthog';
+  assert.equal(structural({ name: raw }), false);
+  assert.equal(exportName(raw), 'ph_phc_#_posthog');
+  assert.equal(normalizeName(exportName(raw)), normalizeName(raw));
+  assert.equal(structural({ name: exportName(raw), normalizedName: normalizeName(raw) }), true);
+  assert.equal(exportName('_ga_12M2XZC8V4'), '_ga_12M2XZC8V4');
+  // A token that normalization cannot hide still fails closed.
+  assert.equal(structural({ name: exportName('ph_' + ['ph', 'c_'].join('') + 'q'.repeat(30)) }), false);
 });
 test('multi-pattern scanner handles suffix overlaps, nested keys, and unicode', () => {
   const patterns = new Set(['abcdefgh', 'bcdefghi', 'cdefghij', '😀fixture']);
