@@ -1,5 +1,9 @@
 # MCP release checklist
 
+The 0.5.0 release removes package analytics. Publish the coordinated, reviewed
+core, CLI, Playwright, and MCP tarballs in dependency order, then register the
+matching MCP metadata. Build Python with the published 0.5.0 engine.
+
 Version 0.4.0 is published with all four npm packages and both Python
 distributions. See the [coordinated release record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md)
 for registry verification and MCP Registry status. Use the same reviewed,
@@ -64,7 +68,7 @@ After a successful upload, users can configure:
   "mcpServers": {
     "cookieguard": {
       "command": "npx",
-      "args": ["--yes", "@aiscihub/cookieguard-mcp@0.4.0", "--config", "/absolute/path/cookieguard.json"]
+      "args": ["--yes", "@aiscihub/cookieguard-mcp@0.5.0", "--config", "/absolute/path/cookieguard.json"]
     }
   }
 }

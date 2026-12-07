@@ -8,6 +8,12 @@ and publishes both distributions from this folder, always at the same version:
 | `cookieguard` | The package: core (`cookieguard`) and integrations (`cookieguard.browser_use`) |
 | `cookieguard-browser-use` | Compatibility package in `compat/cookieguard-browser-use`; depends on `cookieguard==<version>` and re-exports it |
 
+## 0.5.0 release
+
+Publish the reviewed npm core, CLI, Playwright, and MCP packages first. The Python
+0.5.0 wheel vendors the published 0.5.0 core and Playwright adapter. The upgrade
+checks include 0.4.0 and verify that retired reporting modules are removed.
+
 ## 0.4.0 publication — 2026-11-13
 
 Both distributions are published on PyPI; see the
@@ -31,7 +37,7 @@ releases. Its four uploaded artifacts match the PyPI files by SHA-256 and size.
 4. Run the workflow from the tag with `target: pypi`. The build job runs
    `verify_external.py` (clean consumer, tests, demo, sdist), `twine check`,
    `verify_metadata.py` (links pinned to the tag), the version-lockstep check, and
-   `verify_upgrade.py` (fresh install, and upgrades from 0.3.0, 0.2.0, and both 0.1.0 releases). Approve
+   `verify_upgrade.py` (fresh install, and upgrades from 0.4.0, 0.3.0, 0.2.0, and both 0.1.0 releases). Approve
    the `pypi` deployment.
 5. Verify the uploads against the workflow artifact, install from PyPI in clean venvs on
    Python 3.11-3.13, and record the publication in [VALIDATION.md](VALIDATION.md).

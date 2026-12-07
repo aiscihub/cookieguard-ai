@@ -4,8 +4,7 @@ Let an MCP client check HTTP cookie configuration against your local policy.
 CookieGuard returns **PASS / FAIL / INCOMPLETE**, rule IDs, explanations, and fixes.
 Cookie values never appear in tool results.
 
-Version **0.4.0** adds default-on invocation reporting. Earlier releases are
-available on npm and in the official MCP Registry as
+Version **0.5.0** removes package analytics. The MCP Registry name is
 `io.github.aiscihub/cookieguard`. Requires **Node.js 24+**. Version 0.3.0 updated the
 engine (explanations for CG010–CG012, and session and Web Storage evidence in
 `cookieguard_audit` evidence files); its tools are unchanged. Version 0.2.0 added
@@ -96,7 +95,7 @@ For clients that use an `mcpServers` JSON object:
       "command": "npx",
       "args": [
         "--yes",
-        "@aiscihub/cookieguard-mcp@0.4.0",
+        "@aiscihub/cookieguard-mcp@0.5.0",
         "--config",
         "/absolute/path/cookieguard.json"
       ]

@@ -37,10 +37,9 @@ registries when the agent follows the skill: `cookieguard` from PyPI, and
 
 The skill makes no network calls of its own. When followed, it installs packages from
 `pypi.org`, `files.pythonhosted.org`, or `registry.npmjs.org`, and audits only the
-application origins you configure (loopback by default). Current source
-contains no package analytics. For the published 0.4.0 packages used in the
-examples, set `DO_NOT_TRACK=1` and see the
-[release privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).
+application origins you configure (loopback by default). Version 0.5.0
+contains no package analytics. See the
+[privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/main/PRIVACY.md).
 Links point to `github.com/aiscihub/cookieguard-ai`.
 
 ## Privacy

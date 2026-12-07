@@ -69,7 +69,7 @@
                 <span>Cookie values never reach the model, logs or reports</span>
                 <span>Your code enforces the result, never the AI</span>
             </div>
-            <div class="install mono"><span class="c">$</span> pip install cookieguard-browser-use</div>
+            <div class="install mono"><span class="c">$</span> pip install cookieguard==0.5.0</div>
         </div>
 
         <div class="demo-frame">
@@ -131,7 +131,7 @@ result.assert_policy()   <span class="c"># raises on FAIL or INCOMPLETE</span></
                 <h3>Coding agents and MCP clients <span class="tag">MCP server</span></h3>
                 <p>Let Claude Code, Codex or any MCP client scan the <code>Set-Cookie</code> headers your app sets, explain a rule, or audit a sanitized report. Runs locally over stdio. Your config fixes the allowed origins and the policy; the client only picks what to audit.</p>
 <pre><code>"cookieguard": { "command": "npx",
-  "args": ["--yes", "@aiscihub/cookieguard-mcp@0.2.0",
+  "args": ["--yes", "@aiscihub/cookieguard-mcp@0.5.0",
            "--config", "/absolute/path/cookieguard.json"] }</code></pre>
                 <div class="links"><a href="https://github.com/aiscihub/cookieguard-ai/blob/main/packages/mcp/README.md" target="_blank" rel="noopener">MCP guide →</a><a href="https://github.com/aiscihub/cookieguard-ai/blob/main/skills/cookieguard/SKILL.md" target="_blank" rel="noopener">Agent Skill</a></div>
             </div>
@@ -139,7 +139,7 @@ result.assert_policy()   <span class="c"># raises on FAIL or INCOMPLETE</span></
                 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5 5.5-6"/></svg></div>
                 <h3>Tests and CI <span class="tag">Playwright · CLI · Action</span></h3>
                 <p>Check cookies created during login in your existing Playwright tests, scan a running test app from the CLI, or add the GitHub Action for a build summary and a sanitized report. Exit code 0 passes, 1 is a confirmed failure, 2 is incomplete evidence.</p>
-<pre><code>npx cookieguard-ci@0.2.0 scan http://localhost:3000 --auth-cookie session_id</code></pre>
+<pre><code>npx cookieguard-ci@0.5.0 scan http://localhost:3000 --auth-cookie session_id</code></pre>
                 <div class="links"><a href="https://github.com/aiscihub/cookieguard-ai/blob/main/docs/CI_GUIDE.md" target="_blank" rel="noopener">CI guide →</a><a href="https://www.npmjs.com/package/cookieguard-ci" target="_blank" rel="noopener">npm</a></div>
             </div>
             <div class="feature-card">
@@ -299,8 +299,8 @@ npm start        <span class="c"># open http://127.0.0.1:8767</span></code></pre
             <div class="start-card">
                 <h4>Browser Use agents</h4>
                 <div class="sub">Python 3.11+, Node.js 24+, Chrome or Chromium</div>
-<pre><code>pip install cookieguard-browser-use
-python -m cookieguard_browser_use.demo
+<pre><code>pip install cookieguard==0.5.0
+python -m cookieguard.browser_use.demo
 <span class="c"># insecure app: FAIL CG001 (exit 1)
 # secure app:   PASS (exit 0)</span></code></pre>
                 <div class="more"><a href="https://github.com/aiscihub/cookieguard-ai/blob/main/integrations/python/docs/install.md" target="_blank" rel="noopener">Install guide →</a></div>
@@ -317,10 +317,10 @@ npm run demo:mcp
             <div class="start-card">
                 <h4>Tests and CI</h4>
                 <div class="sub">Node.js 24+. Scan a running test app</div>
-<pre><code>npx cookieguard-ci@0.2.0 scan \
+<pre><code>npx cookieguard-ci@0.5.0 scan \
   http://localhost:3000 \
   --auth-cookie session_id
-npx cookieguard-ci@0.2.0 explain CG001</code></pre>
+npx cookieguard-ci@0.5.0 explain CG001</code></pre>
                 <div class="more"><a href="https://github.com/aiscihub/cookieguard-ai/blob/main/docs/CI_GUIDE.md" target="_blank" rel="noopener">CI guide →</a></div>
             </div>
         </div>

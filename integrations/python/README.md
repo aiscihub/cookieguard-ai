@@ -67,23 +67,23 @@ result.assert_policy()                          # raises CookiePolicyError on FA
 success. `CookieGuardAudit` is also an async context manager; `close()` stops
 collection without a result. One instance audits one workflow.
 
-This source no longer includes package analytics. Previously published 0.4.0
-packages are unchanged; set `DO_NOT_TRACK=1` when using them. See the
-[0.4.0 privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).
+Version 0.5.0 contains no package analytics. See the
+[privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.5.0/PRIVACY.md)
+for historical releases and third-party telemetry settings.
 See [privacy boundaries](docs/limits-and-privacy.md) for Browser Use and model provider settings.
 
 Needs Python 3.11+, Node.js 24+, and Chrome or Chromium: **[Install](docs/install.md)**.
 
-Install version 0.4.0 from [PyPI](https://pypi.org/project/cookieguard/):
+Install version 0.5.0 from [PyPI](https://pypi.org/project/cookieguard/):
 
 ```bash
-pip install cookieguard==0.4.0
+pip install cookieguard==0.5.0
 ```
 
 Code that uses `cookieguard-browser-use` or `import cookieguard_browser_use` keeps working:
 that package now installs `cookieguard` and re-exports it.
 
-Version: `0.4.0`. Historical environment validation covers browser-use
+Version: `0.5.0`. Historical environment validation covers browser-use
 0.13.14 on Linux (Python 3.11–3.13) and macOS (Python 3.12); current release checks
 are recorded in [VALIDATION.md](VALIDATION.md).
 See [tested environments](docs/limits-and-privacy.md#tested-environments-and-dependencies).

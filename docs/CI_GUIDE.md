@@ -60,10 +60,10 @@ from this repository, using the same security engine. Published npm packages:
 [`cookieguard-ci`](https://www.npmjs.com/package/cookieguard-ci),
 [`@aiscihub/cookieguard-core`](https://www.npmjs.com/package/@aiscihub/cookieguard-core),
 and [`@aiscihub/cookieguard-playwright`](https://www.npmjs.com/package/@aiscihub/cookieguard-playwright).
-The latest published version is `0.4.0` under the default `latest` dist-tag
+The current release version is `0.5.0`, with package analytics removed
 (0.1.0 was the public beta), maintained by
 [`aiscihub`](https://www.npmjs.com/~aiscihub), together with the MCP package. See
-the [0.4.0 publication record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md). The pinned historical Action
+the [previous 0.4.0 publication record](https://github.com/aiscihub/cookieguard-ai/blob/989c3c33f97f9fe731672a34fae75002b11979b1/docs/RELEASE_0.4.0.md). The pinned historical Action
 example is unchanged.
 
 Verified on GitHub-hosted Linux with Chromium in the
@@ -92,7 +92,7 @@ Requirements: **Node 24 or newer** and npm. Against your running local test
 application, using its authentication-cookie name:
 
 ```bash
-npx cookieguard-ci@0.4.0 scan http://localhost:3000 --auth-cookie session_id
+npx cookieguard-ci@0.5.0 scan http://localhost:3000 --auth-cookie session_id
 ```
 
 The version pin keeps CI reproducible. The CLI itself needs no browser,
@@ -174,7 +174,7 @@ printed. No public website is visited by the demo or tests.
 In an existing Playwright project using Node 24 or newer:
 
 ```bash
-npm install --save-dev @aiscihub/cookieguard-playwright@0.4.0
+npm install --save-dev @aiscihub/cookieguard-playwright@0.5.0
 ```
 
 To run this repository's demo tests from a full contributor installation:

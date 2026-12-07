@@ -5,7 +5,7 @@ const REPO = 'https://github.com/aiscihub/cookieguard-ai';
 const RAW = 'https://raw.githubusercontent.com/aiscihub/cookieguard-ai/main';
 // Versions that are actually published. Mark an operation "unreleased" while it
 // exists only on the main branch; it then needs a source checkout.
-const PUBLISHED = Object.freeze({ cli: '0.4.0', core: '0.4.0', playwright: '0.4.0', mcp: '0.4.0', python: '0.4.0' });
+const PUBLISHED = Object.freeze({ cli: '0.5.0', core: '0.5.0', playwright: '0.5.0', mcp: '0.5.0', python: '0.5.0' });
 
 /** The stable, versioned description of what CookieGuard can do. Static data only. */
 export function capabilities() {
@@ -32,11 +32,11 @@ export function capabilities() {
         tested: ['Linux, Python 3.11-3.13, Chromium 156', 'macOS, Python 3.12, Chrome 156'],
         documentation: `${REPO}/tree/main/integrations/python` },
       { id: 'playwright', kind: 'npm-package', registry: 'npm', package: '@aiscihub/cookieguard-playwright', version: PUBLISHED.playwright,
-        install: 'npm install --save-dev @aiscihub/cookieguard-playwright@0.4.0', entryPoint: 'startCookieAudit',
+        install: 'npm install --save-dev @aiscihub/cookieguard-playwright@0.5.0', entryPoint: 'startCookieAudit',
         requires: ['Node.js 24+', '@playwright/test'], tested: ['Linux (CI) and macOS arm64 (local), Node.js 24, Chromium'],
         documentation: `${REPO}/blob/main/docs/CI_GUIDE.md#quick-start-playwright` },
       { id: 'cli', kind: 'npm-package', registry: 'npm', package: 'cookieguard-ci', version: PUBLISHED.cli,
-        install: 'npx --yes cookieguard-ci@0.4.0 scan http://127.0.0.1:3000/ --auth-cookie session_id --format json',
+        install: 'npx --yes cookieguard-ci@0.5.0 scan http://127.0.0.1:3000/ --auth-cookie session_id --format json',
         entryPoint: 'cookieguard-ci', requires: ['Node.js 24+'], tested: ['Linux (CI) and macOS arm64 (local), Node.js 24'],
         documentation: `${REPO}/blob/main/docs/CI_GUIDE.md#quick-start-cli` },
       { id: 'github-action', kind: 'github-action', package: 'aiscihub/cookieguard-ai/action', version: 'ci-v0.1.0',
@@ -45,7 +45,7 @@ export function capabilities() {
         tested: ['ubuntu-latest'], documentation: `${REPO}/blob/main/docs/CI_GUIDE.md#quick-start-github-actions` },
       { id: 'mcp', kind: 'mcp-server', registry: 'npm', package: '@aiscihub/cookieguard-mcp', version: PUBLISHED.mcp,
         mcpRegistryName: 'io.github.aiscihub/cookieguard', transport: 'stdio',
-        install: 'npx --yes @aiscihub/cookieguard-mcp@0.4.0 --config /absolute/path/cookieguard.json',
+        install: 'npx --yes @aiscihub/cookieguard-mcp@0.5.0 --config /absolute/path/cookieguard.json',
         entryPoint: 'cookieguard-mcp', requires: ['Node.js 24+', 'A startup JSON configuration with allowedOrigins'],
         tested: ['Official MCP SDK client on Linux (Node.js 24) and macOS (Node.js 26)'],
         documentation: `${REPO}/tree/main/packages/mcp` },
@@ -120,7 +120,7 @@ export function capabilities() {
     },
     privacy: [
       'Cookie values are never written to results, reports, logs, or MCP responses.',
-      'The engine runs locally; no account or remote service is required for analysis. Current source contains no package analytics.',
+      'The engine runs locally; no account or remote service is required for analysis. Version 0.5.0 contains no package analytics.',
       `Previously published 0.4.0 artifacts predate this change. DO_NOT_TRACK=1 disables their reporting; see ${REPO}/blob/cookieguard-v0.4.0/PRIVACY.md.`,
       'HTTP scans send no cookies or authorization headers and discard response bodies.',
       'CookieGuard never asks for or stores credentials. It replays session tokens only when a session probe is configured, only to that probe URL on an allowed origin, and only from the local process.',

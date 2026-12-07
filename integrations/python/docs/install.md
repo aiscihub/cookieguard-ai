@@ -14,21 +14,21 @@
 
 ## From PyPI
 
-Version 0.4.0 is being prepared for [PyPI](https://pypi.org/project/cookieguard/).
+Version 0.5.0 removes package analytics.
 After publication, install it with:
 
 ```bash
 pip install cookieguard
 # Or pin this release:
-pip install cookieguard==0.4.0
+pip install cookieguard==0.5.0
 ```
 
 Code that uses `cookieguard-browser-use` or `import cookieguard_browser_use` keeps working:
 that package now installs `cookieguard` and re-exports it.
 
-This source no longer includes package analytics. Previously published 0.4.0
-packages are unchanged; set `DO_NOT_TRACK=1` when using them. See the
-[0.4.0 privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).
+Version 0.5.0 contains no package analytics. See the
+[privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.5.0/PRIVACY.md)
+for historical releases and third-party telemetry settings.
 
 Node.js 24+ and Chrome or Chromium are still required; pip does not install them.
 See [tested environments and dependencies](limits-and-privacy.md#tested-environments-and-dependencies).
@@ -44,7 +44,7 @@ node integrations/python/scripts/vendor_engine.mjs --published  # copies the pub
 pip install ./integrations/python
 ```
 
-The `--published` vendor step downloads the pinned npm engine 0.3.0 and records
+The `--published` vendor step downloads the pinned npm engine 0.5.0 and records
 SHA-256 hashes that are checked before Node starts. It does not replace that engine
 with the newer workspace packages. The separate `--registry` verification mode
 compares workspace packages with the pinned published engine.

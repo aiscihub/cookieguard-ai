@@ -4,7 +4,7 @@
   "tool": {
     "id": "cookieguard",
     "name": "CookieGuard",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "license": "MIT",
     "repository": "https://github.com/aiscihub/cookieguard-ai",
     "documentation": "https://github.com/aiscihub/cookieguard-ai#readme",
@@ -27,7 +27,7 @@
       "kind": "python-package",
       "registry": "pypi",
       "package": "cookieguard",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "install": "pip install cookieguard",
       "entryPoint": "cookieguard.CookieGuardAudit",
       "requires": [
@@ -47,8 +47,8 @@
       "kind": "npm-package",
       "registry": "npm",
       "package": "@aiscihub/cookieguard-playwright",
-      "version": "0.4.0",
-      "install": "npm install --save-dev @aiscihub/cookieguard-playwright@0.4.0",
+      "version": "0.5.0",
+      "install": "npm install --save-dev @aiscihub/cookieguard-playwright@0.5.0",
       "entryPoint": "startCookieAudit",
       "requires": [
         "Node.js 24+",
@@ -64,8 +64,8 @@
       "kind": "npm-package",
       "registry": "npm",
       "package": "cookieguard-ci",
-      "version": "0.4.0",
-      "install": "npx --yes cookieguard-ci@0.4.0 scan http://127.0.0.1:3000/ --auth-cookie session_id --format json",
+      "version": "0.5.0",
+      "install": "npx --yes cookieguard-ci@0.5.0 scan http://127.0.0.1:3000/ --auth-cookie session_id --format json",
       "entryPoint": "cookieguard-ci",
       "requires": [
         "Node.js 24+"
@@ -95,10 +95,10 @@
       "kind": "mcp-server",
       "registry": "npm",
       "package": "@aiscihub/cookieguard-mcp",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "mcpRegistryName": "io.github.aiscihub/cookieguard",
       "transport": "stdio",
-      "install": "npx --yes @aiscihub/cookieguard-mcp@0.4.0 --config /absolute/path/cookieguard.json",
+      "install": "npx --yes @aiscihub/cookieguard-mcp@0.5.0 --config /absolute/path/cookieguard.json",
       "entryPoint": "cookieguard-mcp",
       "requires": [
         "Node.js 24+",
@@ -518,7 +518,7 @@
   },
   "privacy": [
     "Cookie values are never written to results, reports, logs, or MCP responses.",
-    "The engine runs locally; no account or remote service is required for analysis. Current source contains no package analytics.",
+    "The engine runs locally; no account or remote service is required for analysis. Version 0.5.0 contains no package analytics.",
     "Previously published 0.4.0 artifacts predate this change. DO_NOT_TRACK=1 disables their reporting; see https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md.",
     "HTTP scans send no cookies or authorization headers and discard response bodies.",
     "CookieGuard never asks for or stores credentials. It replays session tokens only when a session probe is configured, only to that probe URL on an allowed origin, and only from the local process.",
