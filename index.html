@@ -49,14 +49,67 @@
 <main id="main-content" tabindex="-1">
 
 <section class="hero"><div class="container">
-  <span class="badge"><span class="dot" aria-hidden="true"></span> v0.3.0 · Open source · MIT</span>
+  <span class="badge"><span class="dot" aria-hidden="true"></span> Open source · MIT</span>
   <h1>A safer sign-in. <em>For people and their agents.</em></h1>
   <p class="lede">Deterministic cookie security, on your device. CookieGuard finds the cookie that keeps you signed in, proves it, and checks that it is protected. The AI guesses; fixed rules decide.</p>
   <div class="term">
     <div class="cmd"><span class="dollar">$</span><code id="cmd">pip install cookieguard</code></div>
     <button id="copy" type="button" aria-label="Copy install command"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span aria-live="polite">Copy</span></button>
   </div>
-  <p class="alt">Not a developer? <a href="extension.html#download">Get the Chrome extension →</a></p>
+  <p class="alt"><a href="#demos">Watch the demos ↓</a> <span aria-hidden="true">·</span> <a href="extension.html#download">Get the Chrome extension →</a></p>
+</div></section>
+
+<section class="demos" id="demos" aria-labelledby="demos-heading"><div class="container">
+  <div class="demo-intro">
+    <span class="section-kicker">Recorded demonstrations</span>
+    <h2 id="demos-heading">Same login. Different security verdict.</h2>
+    <p>Watch two real local workflows. The login succeeds in both cases; CookieGuard checks the session cookie and tells you whether the configured policy passed.</p>
+  </div>
+  <div class="demo-grid">
+    <figure class="card demo-card">
+      <div class="demo-meta"><span class="label">Browser Use · AI agents</span><span>30 seconds · silent</span></div>
+      <h3 id="agent-demo-title">An agent signs in. The policy decides.</h3>
+      <div class="demo-player">
+        <a class="demo-launch" href="integrations/python/docs/cookieguard-browser-use-demo.mp4" aria-label="Play the Browser Use demonstration">
+          <img src="resource/site/demo-browser-use.jpg" width="960" height="540" alt="" loading="lazy">
+          <span class="demo-play"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg>Play demo</span>
+        </a>
+        <video hidden controls playsinline preload="none" width="1600" height="900" poster="resource/site/demo-browser-use.jpg" aria-labelledby="agent-demo-title">
+          <source src="integrations/python/docs/cookieguard-browser-use-demo.mp4" type="video/mp4">
+          <a href="integrations/python/docs/cookieguard-browser-use-demo.mp4">Watch the Browser Use recording (MP4)</a>.
+        </video>
+      </div>
+      <figcaption>
+        <p>In the recorded Claude-driven Browser Use run, both logins succeed. The first cookie is missing HttpOnly (CG001); the corrected cookie passes.</p>
+        <div class="demo-verdicts"><span class="demo-status failed">FAIL · exit 1</span><span class="demo-status passed">PASS · exit 0</span></div>
+        <a class="demo-link" href="https://github.com/aiscihub/cookieguard-ai/blob/main/integrations/python/docs/demo-and-tests.md">Recording, evidence &amp; reproduction →</a>
+      </figcaption>
+    </figure>
+    <figure class="card demo-card">
+      <div class="demo-meta"><span class="label">Playwright · CI</span><span>25 seconds · silent</span></div>
+      <h3 id="ci-demo-title">The login test passes only with a protected cookie.</h3>
+      <div class="demo-player">
+        <a class="demo-launch" href="examples/browser-demo/cookieguard-ci-demo-25s.mp4" aria-label="Play the Playwright demonstration">
+          <img src="resource/site/demo-ci.jpg" width="960" height="540" alt="" loading="lazy">
+          <span class="demo-play"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg>Play demo</span>
+        </a>
+        <video hidden controls playsinline preload="none" width="1920" height="1080" poster="resource/site/demo-ci.jpg" aria-labelledby="ci-demo-title">
+          <source src="examples/browser-demo/cookieguard-ci-demo-25s.mp4" type="video/mp4">
+          <a href="examples/browser-demo/cookieguard-ci-demo-25s.mp4">Watch the Playwright recording (MP4)</a>.
+        </video>
+      </div>
+      <figcaption>
+        <p>The same Chromium login and assertion run twice. Only the HttpOnly attribute changes. The confirmed missing flag fails CI; adding it makes the test pass.</p>
+        <div class="demo-verdicts"><span class="demo-status failed">FAIL · exit 1</span><span class="demo-status passed">PASS · exit 0</span></div>
+        <a class="demo-link" href="https://github.com/aiscihub/cookieguard-ai/tree/main/examples/browser-demo">Run the Playwright demo →</a>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="demo-run">
+    <div><h3>Try the Browser Use demo</h3><p>No model API key is required for the scripted local example.</p><pre><code>python -m cookieguard.browser_use.demo</code></pre><a class="demo-link" href="https://github.com/aiscihub/cookieguard-ai/blob/main/integrations/python/docs/install.md">Installation guide →</a></div>
+    <div><h3>Try the MCP demo</h3><p>From a repository clone, run the local client/server example.</p><pre><code>npm ci &amp;&amp; npm run demo:mcp</code></pre><a class="demo-link" href="https://github.com/aiscihub/cookieguard-ai/tree/main/packages/mcp">MCP guide →</a></div>
+  </div>
+  <p class="demo-extra">Girls Who Code Challenge 2026 winner · <a href="https://www.youtube.com/watch?v=_PhzLN31C04" target="_blank" rel="noopener">Original extension demo ↗</a></p>
 </div></section>
 
 <section class="uses" id="uses"><div class="container">
@@ -71,7 +124,7 @@
     <a class="card use" href="agents.html#get-started">
       <div class="top"><span class="tile gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span><div><div class="who">For developers</div><h3>Dev tools</h3></div></div>
 <pre class="code"><span class="c"># in CI, against your own app</span>
-$ npx cookieguard-ci@0.2.0 scan \
+$ npx cookieguard-ci@0.4.0 scan \
     http://localhost:3000 \
     --auth-cookie session_id
 
@@ -85,14 +138,14 @@ $ npx cookieguard-ci@0.2.0 scan \
     </a>
     <a class="card use" href="agents.html">
       <div class="top"><span class="tile gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01M9 16h6"/></svg></span><div><div class="who">For AI agents</div><h3>Browser agents</h3></div></div>
-      <div class="media"><img src="integrations/python/docs/cookieguard-browser-use-demo.gif" alt="A Browser Use agent signs in to a demo app; CookieGuard observes the session cookie and fails the insecure login with CG001 Missing HttpOnly, exit 1" loading="lazy"></div>
+      <div class="media"><img src="resource/site/demo-browser-use.jpg" width="960" height="540" alt="Still from the Browser Use recording: the login succeeds but CookieGuard returns FAIL CG001" loading="lazy"></div>
       <p>The agent signs in; CookieGuard checks the session cookie before the first private action. PASS, the agent continues; FAIL, it stops with the fix. Browser Use, local or cloud.</p>
       <span class="go">See the agent gate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </div>
 </div></section>
 
-<section class="one-engine"><div class="container">
+<section class="one-engine" id="how-it-works"><div class="container">
   <div class="engine-grid">
     <div>
       <span class="label">One engine</span>
@@ -106,6 +159,44 @@ $ npx cookieguard-ci@0.2.0 scan \
       </div>
     </div>
     <figure><div class="diagram" tabindex="0" role="region" aria-label="Architecture diagram"><img src="resource/site/architecture.svg" width="1200" height="440" alt="How CookieGuard works: the situation, the AI layer, the decision layer, the verdict" loading="lazy"></div><figcaption class="diagram-hint"><span class="diagram-scroll-hint">Scroll horizontally to see the full diagram. </span><a href="resource/site/architecture.svg" target="_blank" rel="noopener">View full-size architecture</a></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="workflow" id="workflow" aria-labelledby="workflow-heading"><div class="container">
+  <div class="workflow-intro">
+    <span class="section-kicker">Inside the engine</span>
+    <h2 id="workflow-heading">Explore the workflow and policy.</h2>
+    <p>Open the original animated diagrams for a closer look at how the Browser Use adapter observes cookies and how a configured policy determines the verdict.</p>
+  </div>
+  <div class="visual-gallery">
+    <details class="visual-detail" open>
+      <summary>Browser agent workflow</summary>
+      <figure>
+        <picture class="theme-picture theme-picture--light">
+          <source media="(max-width: 600px)" srcset="integrations/python/docs/how-it-works-light-mobile.svg" width="380" height="560">
+          <img src="integrations/python/docs/how-it-works-light.svg" width="760" height="340" loading="lazy" alt="A Browser Use agent drives Chromium while a separate local CookieGuard observer collects evidence. The local engine returns a policy verdict to the developer's test.">
+        </picture>
+        <picture class="theme-picture theme-picture--dark">
+          <source media="(max-width: 600px)" srcset="integrations/python/docs/how-it-works-dark-mobile.svg" width="380" height="560">
+          <img src="integrations/python/docs/how-it-works-dark.svg" width="760" height="340" loading="lazy" alt="A Browser Use agent drives Chromium while a separate local CookieGuard observer collects evidence. The local engine returns a policy verdict to the developer's test.">
+        </picture>
+        <figcaption>The observer runs alongside the agent. The local engine decides; your code enforces the result. <a href="https://github.com/aiscihub/cookieguard-ai/blob/main/integrations/python/docs/how-it-works.md">How it works →</a></figcaption>
+      </figure>
+    </details>
+    <details class="visual-detail">
+      <summary>Cookie-attribute policy and severity levels</summary>
+      <figure>
+        <picture class="theme-picture theme-picture--light">
+          <source media="(max-width: 600px)" srcset="integrations/python/docs/policy-light-mobile.svg" width="380" height="1129">
+          <img src="integrations/python/docs/policy-light.svg" width="760" height="640" loading="lazy" alt="Original cookie-attribute policy diagram, showing confirmed failures, review findings, severity thresholds, and verdicts.">
+        </picture>
+        <picture class="theme-picture theme-picture--dark">
+          <source media="(max-width: 600px)" srcset="integrations/python/docs/policy-dark-mobile.svg" width="380" height="1129">
+          <img src="integrations/python/docs/policy-dark.svg" width="760" height="640" loading="lazy" alt="Original cookie-attribute policy diagram, showing confirmed failures, review findings, severity thresholds, and verdicts.">
+        </picture>
+        <figcaption>This diagram illustrates the original cookie-attribute checks. See the <a href="https://github.com/aiscihub/cookieguard-ai/blob/main/docs/CI_GUIDE.md#supported-checks">current rule reference</a> for all 12 checks, including optional session and storage checks.</figcaption>
+      </figure>
+    </details>
   </div>
 </div></section>
 
@@ -126,7 +217,7 @@ $ npx cookieguard-ci@0.2.0 scan \
 </main>
 
 <footer><div class="container">
-  <div class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> 100% Local · Zero telemetry · Open source</div>
+  <div class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Local policy checks · Open source · MIT</div>
   <div class="fine">CookieGuard AI is released under the MIT license.</div>
   <div class="links"><a href="extension.html">Extension</a><a href="agents.html">Browser agents</a><a href="database.html">Database</a><a href="report.html">Research</a><a href="https://github.com/aiscihub/cookieguard-ai" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/aiscihub/cookieguard-ai/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></div>
   <div class="theme-row">
@@ -173,6 +264,20 @@ $ npx cookieguard-ci@0.2.0 scan \
       button.classList.remove('done');
       status.textContent = 'Copy';
     }, 2000);
+  });
+
+  document.querySelectorAll('.demo-player').forEach(function (player) {
+    var trigger = player.querySelector('.demo-launch');
+    var video = player.querySelector('video');
+    if (!video.canPlayType('video/mp4')) return;
+    trigger.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      trigger.hidden = true;
+      video.hidden = false;
+      video.focus({ preventScroll: true });
+      video.play().catch(function () { /* Native controls remain available. */ });
+    });
   });
 })();
 </script>
