@@ -1,11 +1,11 @@
 # @aiscihub/cookieguard-playwright
 
-Passive cookie auditing for an existing Playwright BrowserContext. Version 0.4.0
-uses `@aiscihub/cookieguard-core` 0.4.0 and adds default-on invocation reporting.
+Passive cookie auditing for an existing Playwright BrowserContext. Version 0.5.0
+uses `@aiscihub/cookieguard-core` 0.5.0 and removes package analytics.
 Install it in an existing Playwright project:
 
 ```bash
-npm install --save-dev @aiscihub/cookieguard-playwright@0.4.0
+npm install --save-dev @aiscihub/cookieguard-playwright@0.5.0
 ```
 
 ## Fail-closed login gate (0.3.0)

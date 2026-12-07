@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased — repository maintenance
+## CookieGuard 0.5.0 — telemetry-free release
+
+Prepared as a coordinated release of the four npm packages and both Python
+distributions. The Python package vendors the matching 0.5.0 engine.
 
 - Remove package analytics, their configuration, dedicated tests, and reporting
   helper APIs. Previously valid `usageMetrics` and `usage_metrics` inputs remain

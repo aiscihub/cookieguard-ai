@@ -8,17 +8,17 @@ This package installs `cookieguard` and keeps existing code working:
 `from cookieguard import CookieGuardAudit`, and `python -m cookieguard_browser_use.demo`
 still runs the demo.
 
-Version 0.4.0 depends on exactly `cookieguard==0.4.0`. Existing 0.3.0
+Version 0.5.0 depends on exactly `cookieguard==0.5.0`. Existing
 installations remain unchanged until upgraded.
 
-This source no longer includes package analytics. Previously published 0.4.0
-packages are unchanged; set `DO_NOT_TRACK=1` when using them. See the
-[0.4.0 privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).
+Version 0.5.0 contains no package analytics. See the
+[privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.5.0/PRIVACY.md)
+for historical releases and third-party telemetry settings.
 
 For new projects:
 
 ```bash
-pip install cookieguard==0.4.0
+pip install cookieguard==0.5.0
 ```
 
 ```python

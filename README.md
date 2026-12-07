@@ -5,7 +5,9 @@ and Chrome. CookieGuard evaluates observed cookie security attributes and return
 findings without including cookie values in audit reports.
 
 [![PyPI](https://img.shields.io/pypi/v/cookieguard?style=flat-square)](https://pypi.org/project/cookieguard/)
+[![PyPI downloads](https://img.shields.io/pepy/dt/cookieguard-browser-use?style=flat-square&color=3775A9&label=Browser%20Use%20downloads)](https://pepy.tech/projects/cookieguard-browser-use)
 [![npm](https://img.shields.io/npm/v/cookieguard-ci?style=flat-square&label=CLI)](https://www.npmjs.com/package/cookieguard-ci)
+[![npm downloads](https://img.shields.io/npm/dt/cookieguard-ci?style=flat-square&color=cb3837&label=npm%20downloads)](https://www.npmjs.com/package/cookieguard-ci)
 [![CI](https://img.shields.io/github/actions/workflow/status/aiscihub/cookieguard-ai/cookieguard-ci.yml?branch=main&style=flat-square)](https://github.com/aiscihub/cookieguard-ai/actions/workflows/cookieguard-ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -18,13 +20,12 @@ Browser Use also requires **Python 3.11+** and Chrome or Chromium.
 
 Use only applications you own or are authorized to test. Replace `http://127.0.0.1:3000`
 and `session_id` with your application's exact origin and authentication-cookie name.
-For the published 0.4.0 packages, set `DO_NOT_TRACK=1` before running the tools;
-see [Privacy](PRIVACY.md).
+Version 0.5.0 removes package analytics. See [Privacy](PRIVACY.md).
 
 ### Browser Use (Python)
 
 ```bash
-pip install cookieguard==0.4.0
+pip install cookieguard==0.5.0
 ```
 
 Wrap the login in your existing async workflow. Use the same started browser `session`
@@ -50,7 +51,7 @@ async with CookieGuardAudit(
 Install the adapter in your existing Playwright test project:
 
 ```bash
-npm install --save-dev @aiscihub/cookieguard-playwright@0.4.0
+npm install --save-dev @aiscihub/cookieguard-playwright@0.5.0
 ```
 
 Start collection before your login steps and enforce the result afterward:
@@ -77,7 +78,7 @@ try {
 Check an endpoint on your own running test application that returns `Set-Cookie` headers:
 
 ```bash
-npx cookieguard-ci@0.4.0 scan http://127.0.0.1:3000 --auth-cookie session_id
+npx cookieguard-ci@0.5.0 scan http://127.0.0.1:3000 --auth-cookie session_id
 ```
 
 The CLI does not perform a browser login. Use Playwright or Browser Use when authentication
@@ -89,7 +90,7 @@ requires a browser workflow. See the [CI guide](docs/CI_GUIDE.md) for GitHub Act
 2. Configure your MCP client to launch the local stdio server with:
 
 ```bash
-npx --yes @aiscihub/cookieguard-mcp@0.4.0 --config /absolute/path/cookieguard.json
+npx --yes @aiscihub/cookieguard-mcp@0.5.0 --config /absolute/path/cookieguard.json
 ```
 
 [Client setup and available tools](packages/mcp/README.md).

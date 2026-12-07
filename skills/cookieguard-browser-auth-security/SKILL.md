@@ -6,7 +6,7 @@ compatibility: Needs Node.js 24+. Browser Use also needs Python 3.11-3.13, brows
 metadata:
   title: CookieGuard AI — Browser Agent Authentication Security Audit
   project: https://github.com/aiscihub/cookieguard-ai
-  packages: cookieguard 0.4.0 (PyPI); cookieguard-ci, @aiscihub/cookieguard-playwright, @aiscihub/cookieguard-mcp 0.4.0 (npm)
+  packages: cookieguard 0.5.0 (PyPI); cookieguard-ci, @aiscihub/cookieguard-playwright, @aiscihub/cookieguard-mcp 0.5.0 (npm)
 ---
 
 # CookieGuard AI — Browser Agent Authentication Security Audit
@@ -78,17 +78,15 @@ development dependency: Python packages in a virtualenv, npm packages with `--sa
 Do not install globally or change unrelated dependencies.
 
 ```bash
-python3.12 -m venv .venv && .venv/bin/pip install cookieguard==0.4.0
-npm install --save-dev @aiscihub/cookieguard-playwright@0.4.0
-npx --yes cookieguard-ci@0.4.0 --version
+python3.12 -m venv .venv && .venv/bin/pip install cookieguard==0.5.0
+npm install --save-dev @aiscihub/cookieguard-playwright@0.5.0
+npx --yes cookieguard-ci@0.5.0 --version
 ```
 
-These commands target the published 0.4.0 release.
+These commands target the 0.5.0 release.
 Version requirements and verification: [installation](references/installation.md).
-Current source contains no package analytics. These published 0.4.0 packages
-predate the removal. Disclose their historical reporting before installing or
-upgrading, and set `DO_NOT_TRACK=1` to disable it. See the
-[release privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).
+Version 0.5.0 contains no package analytics. See the
+[privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/main/PRIVACY.md).
 
 ### C. Run the audit
 
@@ -137,7 +135,7 @@ try {
 **CLI** (the running app must set the cookie on a GET):
 
 ```bash
-npx --yes cookieguard-ci@0.4.0 scan http://127.0.0.1:3000/ --auth-cookie session_id --format json
+npx --yes cookieguard-ci@0.5.0 scan http://127.0.0.1:3000/ --auth-cookie session_id --format json
 ```
 
 ### D. Interpret the result
@@ -185,8 +183,8 @@ Use this structure; [findings](references/findings.md) has the full template and
 ## Troubleshooting
 
 - `node` missing or older than 24: install Node.js 24+; the engine runs as a local Node process.
-- `pip` cannot find `cookieguard` 0.4.0 or `browser-use`: the interpreter is older
+- `pip` cannot find `cookieguard` 0.5.0 or `browser-use`: the interpreter is older
   than 3.11; create the virtualenv with `python3.11`, `python3.12`, or `python3.13`.
 - `TARGET` error: remove query strings and credentials from the URL; allow nonlocal origins explicitly.
 - Browser Use closes the browser before `finish()`: set `keep_alive=True`.
-- Any rule, issue, or error code: `npx --yes cookieguard-ci@0.4.0 explain ID`.
+- Any rule, issue, or error code: `npx --yes cookieguard-ci@0.5.0 explain ID`.

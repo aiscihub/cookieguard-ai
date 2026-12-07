@@ -1,14 +1,13 @@
 # cookieguard-ci
 
-Bounded local HTTP cookie-policy scanner. Node 24+, ESM. Version 0.4.0 adds
-default-on invocation reporting. Version 0.3.0 added `gate`. Use it against your
+Bounded local HTTP cookie-policy scanner. Node 24+, ESM. Version 0.5.0 removes package analytics. Version 0.3.0 added `gate`. Use it against your
 running local test application:
 
 ```bash
-npx cookieguard-ci@0.4.0 scan http://localhost:3000 --auth-cookie session_id
-npx cookieguard-ci@0.4.0 capabilities --json   # machine-readable description
-npx cookieguard-ci@0.4.0 explain CG001          # what a rule means and how to fix it
-npx cookieguard-ci@0.4.0 --help
+npx cookieguard-ci@0.5.0 scan http://localhost:3000 --auth-cookie session_id
+npx cookieguard-ci@0.5.0 capabilities --json   # machine-readable description
+npx cookieguard-ci@0.5.0 explain CG001          # what a rule means and how to fix it
+npx cookieguard-ci@0.5.0 --help
 ```
 
 To try the controlled demo, clone
@@ -28,7 +27,7 @@ After a Playwright run that used `cookieGuardFixtures()` from
 policy on its own command line, not from the test runner's exit code:
 
 ```bash
-npx cookieguard-ci@0.4.0 gate --evidence cookieguard-evidence --require "sign in and out" \
+npx cookieguard-ci@0.5.0 gate --evidence cookieguard-evidence --require "sign in and out" \
   --auth-cookie sid --fail-on medium --require-logout --run-id "$COOKIEGUARD_RUN_ID"
 ```
 

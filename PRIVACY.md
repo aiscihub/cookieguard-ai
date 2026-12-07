@@ -24,7 +24,7 @@ seven days, and upload can be disabled.
 
 ## Package analytics and published releases
 
-This source no longer includes package analytics. Previously published 0.4.0
+Version 0.5.0 and current source include no package analytics. Previously published 0.4.0
 packages are unchanged; set `DO_NOT_TRACK=1` when using them. See the
 [0.4.0 privacy policy](https://github.com/aiscihub/cookieguard-ai/blob/cookieguard-v0.4.0/PRIVACY.md).
 This change does not disable telemetry in third-party browser or model providers.

@@ -6,7 +6,7 @@ DIST_DIR must contain the cookieguard and cookieguard-browser-use wheels at the 
 pyproject.toml. Earlier releases come from PyPI. Each scenario uses a fresh virtualenv outside the repository and
 checks that `pip check` passes, that `cookieguard_browser_use` and `cookieguard` expose the
 same objects, that no 0.1 implementation files survive under `cookieguard_browser_use/`,
-and that the vendored engine verifies.
+that retired reporting modules do not survive an upgrade, and that the vendored engine verifies.
 """
 
 from __future__ import annotations
@@ -22,10 +22,14 @@ from pathlib import Path
 VERSION = tomllib.loads((Path(__file__).resolve().parents[1] / 'pyproject.toml').read_text())['project']['version']
 
 PROBE = r'''
-import importlib.metadata as m, pathlib, cookieguard, cookieguard.browser_use as bu, cookieguard_browser_use as compat
+import importlib.metadata as m, importlib.util, pathlib, cookieguard, cookieguard.browser_use as bu, cookieguard_browser_use as compat
 from cookieguard._engine import verify_engine_files
 verify_engine_files()
 assert compat.CookieGuardAudit is bu.CookieGuardAudit is cookieguard.CookieGuardAudit
+assert importlib.util.find_spec("cookieguard._usage") is None
+assert importlib.util.find_spec("cookieguard._usage_config") is None
+assert not hasattr(cookieguard, "flush_usage_metrics")
+assert not hasattr(compat, "flush_usage_metrics")
 from cookieguard_browser_use.demo import app, scripted
 from cookieguard.browser_use.demo import app as new_app, scripted as new_scripted
 assert app is new_app and scripted is new_scripted
@@ -36,6 +40,8 @@ print(m.version('cookieguard'), m.version('cookieguard-browser-use'))
 
 SCENARIOS = {
 	f'fresh install of cookieguard-browser-use {VERSION}': [[f'cookieguard-browser-use=={VERSION}']],
+	'upgrade from cookieguard and cookieguard-browser-use 0.4.0': [['cookieguard==0.4.0', 'cookieguard-browser-use==0.4.0'],
+		['-U', f'cookieguard=={VERSION}', f'cookieguard-browser-use=={VERSION}']],
 	'upgrade from cookieguard and cookieguard-browser-use 0.3.0': [['cookieguard==0.3.0', 'cookieguard-browser-use==0.3.0'],
 		['-U', f'cookieguard=={VERSION}', f'cookieguard-browser-use=={VERSION}']],
 	'upgrade from cookieguard and cookieguard-browser-use 0.2.0': [['cookieguard==0.2.0', 'cookieguard-browser-use==0.2.0'],
@@ -75,11 +81,12 @@ def main() -> int:
 				require(run(python, '-m', 'pip', 'install', '-q', '--find-links', str(dist), *step, cwd=home), f'{name}: pip install {" ".join(step)}')
 			require(run(python, '-m', 'pip', 'check', cwd=home), f'{name}: pip check')
 			versions = require(run(python, '-I', '-c', PROBE, cwd=home), f'{name}: import probe').split()
+			assert versions == [VERSION, VERSION], versions
 			help_text = require(run(python, '-m', 'cookieguard_browser_use.demo', '--help', cwd=home), f'{name}: legacy demo entry point')
 			if 'usage' not in help_text.lower():
 				raise SystemExit(f'{name}: legacy demo entry point printed no usage.')
 			print(f'ok  {name}: cookieguard {versions[0]}, cookieguard-browser-use {versions[1]}; same objects, '
-				'no stale 0.1 files, engine verified, pip check clean, legacy entry point works')
+				'no stale 0.1 or reporting files, engine verified, pip check clean, legacy entry point works')
 	return 0
 
 
