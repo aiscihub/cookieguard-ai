@@ -1,13 +1,19 @@
 # Changelog
 
-## CookieGuard 0.5.0 — telemetry-free release
+## CookieGuard 0.5.0 — 2026-12-06
 
-Prepared as a coordinated release of the four npm packages and both Python
-distributions. The Python package vendors the matching 0.5.0 engine.
+[Published on npm and PyPI](https://github.com/aiscihub/cookieguard-ai/releases/tag/cookieguard-v0.5.0)
+from tag `cookieguard-v0.5.0` at commit `bd04bef3a`. All four npm packages
+and both Python distributions move to 0.5.0. The Python package vendors the
+matching published engine. The MCP Registry lists 0.5.0 as active and latest.
+Hosted CI, fresh registry installs, and upgrade checks passed; the release
+includes the exact tested packages and SHA-256 checksums.
 
 - Remove package analytics, their configuration, dedicated tests, and reporting
   helper APIs. Previously valid `usageMetrics` and `usage_metrics` inputs remain
-  accepted but ignored. Published releases are unchanged.
+  accepted but ignored. Previously published versions are unchanged.
+- Simplify the adoption README, restore download counters, and move the
+  demonstrations to the project homepage.
 - Consolidate the active documentation. Historical beta validation, original
   project notes, release verification, and the usage-metrics proposal remain
   available in the [archived documentation](https://github.com/aiscihub/cookieguard-ai/tree/989c3c33f97f9fe731672a34fae75002b11979b1/docs).
