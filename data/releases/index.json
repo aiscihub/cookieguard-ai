@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "createdAt": "2026-12-07T12:15:24.738743+00:00",
+      "dryRun": false,
+      "id": "2026-12-07",
+      "kind": "weekly",
+      "month": "2026-12-07",
+      "path": "data/releases/2026-12-07/",
+      "rows": 9054,
+      "sites": 329,
+      "title": "Weekly observations \u2014 2026-12-07"
+    },
+    {
       "createdAt": "2026-11-30T16:56:16.427830+00:00",
       "dryRun": false,
       "id": "2026-11-30",
