@@ -282,7 +282,8 @@ def publish():
     for kind, files in plans:
         branch = 'refresh/' + kind + '/' + month
         auto = kind == 'data' and dataset_policy(gate, first)['auto'] and protected_auto_merge(repo)
-        head = create_branch(branch, files, dispatch_only=auto and len(month) == 10)
+        dispatch_only = auto and len(month) == 10
+        head = create_branch(branch, files, dispatch_only=dispatch_only)
         body = RUN / (kind + '-pr.md')
         body.write_text(pr_body(kind, first, gate, (RUN / 'REPORT.md').read_text()))
         command = ['pr', 'create', '--repo', repo, '--base', 'main', '--head', branch,
@@ -295,7 +296,8 @@ def publish():
             command.extend(['--label', 'auto-merge'])
         url = gh(*command)
         # Run the full release gate on the published branch, including dispatch-only commits.
-        gh('workflow', 'run', 'cookieguard-ci.yml', '--repo', repo, '--ref', branch)
+        gh('workflow', 'run', 'cookieguard-ci.yml', '--repo', repo, '--ref', branch,
+           '-f', 'report_pr=' + (url.rsplit('/', 1)[-1] if dispatch_only else ''))
         if auto:
             # Keep the branch-only trailer out of the squash commit on main.
             gh('pr', 'merge', url, '--auto', '--squash', '--match-head-commit', head, '--repo', repo,

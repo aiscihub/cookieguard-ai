@@ -131,7 +131,8 @@ class FixTests(unittest.TestCase):
                     commands = [call.args for call in remote.call_args_list]
                     message = next(c.kwargs['data'] for c in git.call_args_list if c.args[0] == 'commit-tree')
                     self.assertEqual(message.endswith(b'\n\n\nskip-checks: true\n'), healthy and not first)
-                    dispatch = ('workflow', 'run', 'cookieguard-ci.yml', '--repo', 'fixture/repo', '--ref', 'refresh/data/' + month)
+                    dispatch = ('workflow', 'run', 'cookieguard-ci.yml', '--repo', 'fixture/repo', '--ref', 'refresh/data/' + month,
+                                '-f', 'report_pr=' + ('1' if healthy and not first else ''))
                     self.assertEqual(commands.count(dispatch), 1)
                     if healthy and not first:
                         self.assertEqual(commands[-1], ('pr', 'merge', 'https://github.com/fixture/repo/pull/1',

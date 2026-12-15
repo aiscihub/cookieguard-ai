@@ -350,14 +350,19 @@ The publisher dispatches the full `cookieguard-ci.yml` workflow on each new bran
 GitHub [holds PR runs created with the built-in token for approval](https://docs.github.com/en/actions/concepts/security/github_token).
 On weekly data commits eligible for auto-merge, a
 [`skip-checks: true` trailer](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs)
-prevents a duplicate PR run. The explicit dispatch must still satisfy the four required checks
-on the same commit. The squash commit on `main` omits the trailer.
+prevents a duplicate PR run. The squash commit on `main` omits the trailer.
+
+GitHub [excludes dispatched workflow jobs from PR checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks#checks-from-some-workflow-jobs-are-not-evaluated).
+The publisher passes the PR number as `report_pr`. An isolated job verifies the open PR,
+branch, commit and all four completed release jobs through the GitHub API. It reports
+each result as a commit status linked to the original job. Only a successful job can
+produce a successful status. Missing, duplicate or mismatched jobs stop reporting.
 
 If the dispatched CI fails or times out, `retry-refresh-ci.yml` reruns only the failed jobs
 once. It checks that the bot's data PR is still open against `main`, labeled `auto-merge`,
 queued by the bot, and at the same commit. It never approves a workflow or reruns the
 crawl. A second failure leaves the PR open for investigation. To recover a missing dispatch,
-run `cookieguard-ci.yml` on the existing data branch.
+run `cookieguard-ci.yml` on the existing data branch with `report_pr` set to its PR number.
 
 Tokens stay in the Actions environment, never command arguments or outputs.
 The publisher verifies every audited file again before remote writes. No workflow publishes
