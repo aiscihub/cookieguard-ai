@@ -248,7 +248,7 @@ Before visiting sites, the workflow creates a durable reservation containing onl
 `refresh/reservations/YYYY-MM-DD` for the real run, using the UTC Monday date.
 One pilot and one real run are allowed per week. Historical monthly reservations remain valid. Both kinds of prior reservation join the exclusion set before sampling, even if a run
 failed or its dataset PR remains unmerged. The real run therefore excludes the pilot's domains
-without the pilot blocking the real reservation. Actions reruns remain prohibited. Do not
+without the pilot blocking the real reservation. The refresh workflow accepts only its first attempt. Do not
 delete reservations or rerun a crawl to recover a failed run. The local checkpoints did not
 create any remote reservation branches.
 
@@ -260,6 +260,11 @@ Publication is blocked if more than 25% of reserved sites are excluded (four of 
 shards are allowed; five are blocked). Health uses only included attempts. Excluded payloads
 are removed from the downloaded working artifact tree before the audit and upload; the entire
 reserved frame remains in the cumulative exclusion state.
+
+In a real Actions run, a privacy rejection produces a warning once the crawler has
+recorded the failure and removed the shard's payload. The shard still counts toward
+the 25% limit. Cleanup errors, unexpected scanner errors and other job failures still
+fail the job. No failed site is retried.
 
 Browser context failures become per-site `browser-error` attempts. A disconnected browser is
 relaunched for the next batch, without retrying any site or resetting the in-memory privacy
@@ -341,9 +346,20 @@ begins: "Health gate failed: a person must review this release." Later healthy d
 request GitHub native auto-merge only after verifying all four existing CI checks are required
 from GitHub Actions with an up-to-date branch. Missing protections leave the PR open.
 
-`GITHUB_TOKEN`-created PRs do not trigger ordinary PR workflows; the publisher explicitly
-dispatches `cookieguard-ci.yml` on each new branch. Its only existing-workflow change is adding
-`workflow_dispatch`. Tokens stay in the Actions environment, never command arguments or outputs.
+The publisher dispatches the full `cookieguard-ci.yml` workflow on each new branch.
+GitHub [holds PR runs created with the built-in token for approval](https://docs.github.com/en/actions/concepts/security/github_token).
+On weekly data commits eligible for auto-merge, a
+[`skip-checks: true` trailer](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs)
+prevents a duplicate PR run. The explicit dispatch must still satisfy the four required checks
+on the same commit. The squash commit on `main` omits the trailer.
+
+If the dispatched CI fails or times out, `retry-refresh-ci.yml` reruns only the failed jobs
+once. It checks that the bot's data PR is still open against `main`, labeled `auto-merge`,
+queued by the bot, and at the same commit. It never approves a workflow or reruns the
+crawl. A second failure leaves the PR open for investigation. To recover a missing dispatch,
+run `cookieguard-ci.yml` on the existing data branch.
+
+Tokens stay in the Actions environment, never command arguments or outputs.
 The publisher verifies every audited file again before remote writes. No workflow publishes
 npm/PyPI packages or makes Part B's default-model decision.
 

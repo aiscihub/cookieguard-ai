@@ -151,7 +151,7 @@ const skippedAttempt = site => ({ ...site, status: 'visited-not-recorded', visit
 // Storage and browser adapters let failure paths run entirely in memory in tests.
 export async function crawlShard({ frame, shard, frameSha256, engineSha256, storage,
   launch = () => chromium.launch({ headless: true }), visit = oneSite, guard = new PrivacyGuard(),
-  progress = record => console.log(JSON.stringify(record)), resume = null }) {
+  progress = record => console.log(JSON.stringify(record)), resume = null, onPrivacyExclusion }) {
   const total = frame.shards, allSites = frame.frame.filter(site => site.shard === shard);
   const prefix = resume?.proof.visitedPrefix || 0, sites = allSites.slice(prefix);
   // Reserve outside cleanup: an existing shard must never be overwritten or revisited.
@@ -188,6 +188,7 @@ export async function crawlShard({ frame, shard, frameSha256, engineSha256, stor
       const rejected = settled.filter(entry => entry.status === 'rejected');
       if (rejected.length) {
         if (rejected.some(entry => entry.reason instanceof PrivacyRejection)) reasonCode = 'privacy-rejected';
+        if (rejected.every(entry => entry.reason instanceof PrivacyRejection)) throw new PrivacyRejection();
         throw new Error('batch-failed');
       }
       for (const { value: entry } of settled) {
@@ -233,7 +234,7 @@ export async function crawlShard({ frame, shard, frameSha256, engineSha256, stor
     storage.json('receipt.json', receipt);
     storage.json('upload-ready.json', { passed: true });
     return receipt;
-  } catch {
+  } catch (error) {
     try {
       // Persist the failed disposition before cleanup. Cancellation during cleanup must
       // not let the artifact stager restore a checkpoint the privacy guard rejected.
@@ -245,7 +246,12 @@ export async function crawlShard({ frame, shard, frameSha256, engineSha256, stor
         storage.remove(name + '.tmp');
       }
       storage.json('upload-ready.json', { passed: true });
-    } catch { /* No raw I/O exception; artifact staging exports only the ledger and failure receipt. */ }
+    } catch { throw new Error('shard-failed-closed'); }
+    // Only a confirmed privacy rejection with completed cleanup is an expected exclusion.
+    // The failed receipt still prevents sealing any rows and counts against coverage.
+    if (reasonCode === 'privacy-rejected' && error instanceof PrivacyRejection && onPrivacyExclusion) {
+      return onPrivacyExclusion(shard);
+    }
     throw new Error('shard-failed-closed');
   } finally { await browser?.close().catch(() => {}); }
 }
@@ -272,6 +278,8 @@ export async function main() {
   };
   return crawlShard({ frame, shard, frameSha256, resume,
     engineSha256: sha(readFileSync(resolve(ROOT, 'packages/core/vendor/engine.cjs'))), storage,
+    onPrivacyExclusion: process.env.GITHUB_ACTIONS === 'true' && frame.dryRun === false ? id =>
+      console.warn(`::warning::Shard ${id} excluded by the privacy check. No rows retained. Coverage will be checked before publication.`) : undefined,
     launch: () => chromium.launch({ headless: true, ...(a.browser ? { executablePath: a.browser } : {}) }) });
 }
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) main().catch(die);
