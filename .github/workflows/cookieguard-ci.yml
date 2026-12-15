@@ -1,7 +1,11 @@
 name: CookieGuard CI public beta release gate
 on:
-  # Refresh PRs use GITHUB_TOKEN; ci.py explicitly dispatches this required CI.
   workflow_dispatch:
+    inputs:
+      report_pr:
+        description: Open PR on this branch to receive the actual job results as commit statuses
+        type: string
+        required: false
   push:
   pull_request:
     branches: [main]
@@ -178,3 +182,52 @@ jobs:
           .venv/bin/python -m build --outdir "$RUNNER_TEMP/python-dist" .
           .venv/bin/python -m build --outdir "$RUNNER_TEMP/python-dist" compat/cookieguard-browser-use
           .venv/bin/python scripts/verify_upgrade.py "$RUNNER_TEMP/python-dist"
+  report-dispatch:
+    name: Report dispatched CI results to the PR
+    needs: [toolkit, browser-use]
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' && inputs.report_pr != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      pull-requests: read
+      statuses: write
+    steps:
+      # GitHub omits workflow_dispatch check runs from PR rules. Report each
+      # observed job result on its own SHA, with a link to the original job.
+      # This job never checks out code or consumes artifacts from the branch.
+      - name: Verify the PR and all four completed jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT_PR: ${{ inputs.report_pr }}
+        shell: python
+        run: |
+          import json, os, re, subprocess
+
+          repo, sha = os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_SHA']
+          run_id, number = os.environ['GITHUB_RUN_ID'], os.environ['REPORT_PR']
+          def api(path, *args):
+              return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/{path}', *args]))
+
+          if not re.fullmatch(r'[1-9][0-9]*', number):
+              raise SystemExit('Invalid PR number.')
+          pr = api(f'pulls/{number}')
+          if (pr['state'] != 'open' or pr['base']['ref'] != 'main' or pr['head']['repo']['full_name'] != repo
+                  or pr['head']['ref'] != os.environ['GITHUB_REF_NAME'] or pr['head']['sha'] != sha):
+              raise SystemExit('The PR no longer matches this CI run.')
+
+          expected = ['Linux / Node 24 / Chromium / packaged consumers'] + [
+              f'Linux / Python {version} / Browser Use / Chromium' for version in ['3.11', '3.12', '3.13']]
+          jobs = api(f'actions/runs/{run_id}/jobs?filter=latest&per_page=100')['jobs']
+          checks = [job for job in jobs if job['name'] in expected]
+          if (sorted(job['name'] for job in checks) != sorted(expected) or
+                  any(job['head_sha'] != sha or str(job['run_id']) != run_id or job['status'] != 'completed'
+                      for job in checks)):
+              raise SystemExit('Incomplete or mismatched CI jobs.')
+          for job in checks:
+              state = 'success' if job['conclusion'] == 'success' else 'failure'
+              api(f'statuses/{sha}', '--method', 'POST', '-f', 'context=' + job['name'],
+                  '-f', 'state=' + state, '-f', 'target_url=' + job['html_url'],
+                  '-f', 'description=Dispatched CI job result: ' + str(job['conclusion']))
+          if any(job['conclusion'] != 'success' for job in checks):
+              raise SystemExit('One or more required jobs did not pass.')

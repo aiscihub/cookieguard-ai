@@ -100,8 +100,42 @@ test('privacy rejection stops after a settled batch and never starts the next on
   assert.equal(JSON.parse(f.files.get('receipt.json')).reasonCode, 'privacy-rejected');
 });
 
+test('Actions can report a cleaned privacy exclusion without sealing any payload or retrying a site', async () => {
+  const f = fixture(12), calls = [], exclusions = [];
+  await crawlShard({ ...f.options, onPrivacyExclusion: id => exclusions.push(id), visit: async (_, site) => {
+    calls.push(site.rank);
+    if (site.rank === 5) throw new PrivacyRejection();
+    return { ...site, rows: [] };
+  } });
+  assert.deepEqual(calls, [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual(exclusions, [1]);
+  assert.deepEqual([...f.files.keys()].sort(), ['receipt.json', 'started.json', 'upload-ready.json', 'visited.json']);
+  const sealed = artifactFiles(f.files, 'success', f.frame, f.options.frameSha256, 1);
+  assert.deepEqual([...sealed.keys()].sort(), ['receipt.json', 'started.json', 'visited.json']);
+  const receipt = JSON.parse(sealed.get('receipt.json'));
+  assert.equal(receipt.reasonCode, 'privacy-rejected');
+  assert.equal(receipt.status, 'failed-closed');
+  assert.equal(receipt.privacy.passed, false);
+  assert.equal(JSON.parse(sealed.get('visited.json')).siteIds.length, 8);
+});
+
+test('mixed failures and unexpected scanner errors still fail the Actions job', async () => {
+  for (const mixed of [true, false]) {
+    const f = fixture(), exclusions = [];
+    await assert.rejects(crawlShard({ ...f.options, onPrivacyExclusion: id => exclusions.push(id),
+      guard: { check() { throw new Error('scanner-failure'); } },
+      visit: async (_, site) => {
+        if (mixed && site.rank === 1) throw new PrivacyRejection();
+        if (mixed && site.rank === 2) throw new Error('browser-failure');
+        return { ...site, rows: [] };
+      } }), /shard-failed-closed/);
+    assert.deepEqual(exclusions, []);
+  }
+});
+
 test('cleanup failure leaves no upload marker and does not expose exception text', async () => {
   const f = fixture();
+  f.options.onPrivacyExclusion = () => assert.fail('failed cleanup must fail the job');
   f.options.guard = { check() { throw new PrivacyRejection(); } };
   f.options.visit = async (_, item) => ({ ...item, rows: [] });
   f.storage.remove = () => { throw new Error('private-io-sentinel'); };

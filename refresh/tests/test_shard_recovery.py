@@ -470,5 +470,103 @@ class WorkflowTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0 if succeed_on <= 3 else 1)
                 self.assertEqual(result.stdout.strip(), str(min(succeed_on, 3)))
 
+    def test_retry_only_follows_the_first_failed_bot_dispatch(self):
+        self.workflow = yaml.load((ROOT / '.github/workflows/retry-refresh-ci.yml').read_text(), Loader=yaml.BaseLoader)
+        ci_name = yaml.load((ROOT / '.github/workflows/cookieguard-ci.yml').read_text(), Loader=yaml.BaseLoader)['name']
+        self.assertEqual(self.workflow['on'], {'workflow_run': {
+            'workflows': [ci_name], 'branches': ['refresh/data/*'], 'types': ['completed']}})
+        self.assertEqual(self.workflow['permissions'], {'actions': 'write', 'pull-requests': 'read'})
+        context = {'github.run_attempt': 1, 'github.repository': 'fixture/repo',
+                   'github.event.workflow_run.head_repository.full_name': 'fixture/repo',
+                   'github.event.workflow_run.actor.login': 'github-actions[bot]',
+                   'github.event.workflow_run.event': 'workflow_dispatch',
+                   'github.event.workflow_run.run_attempt': 1, 'github.event.workflow_run.conclusion': 'failure'}
+        self.assertTrue(self.job_runs('retry', context, {}))
+        for field, value in [('run_attempt', 2), ('event', 'pull_request'), ('actor.login', 'maintainer'),
+                             ('head_repository.full_name', 'fork/repo'), ('conclusion', 'action_required'),
+                             ('conclusion', 'cancelled'), ('conclusion', 'success')]:
+            with self.subTest(field=field, value=value):
+                self.assertFalse(self.job_runs('retry', {**context, 'github.event.workflow_run.' + field: value}, {}))
+        self.assertFalse(self.job_runs('retry', {**context, 'github.run_attempt': 2}, {}))
+
+    def test_dispatch_reports_only_observed_results_for_the_exact_pr_commit(self):
+        workflow = yaml.load((ROOT / '.github/workflows/cookieguard-ci.yml').read_text(), Loader=yaml.BaseLoader)
+        report = workflow['jobs']['report-dispatch']
+        self.assertEqual(report['needs'], ['toolkit', 'browser-use'])
+        self.assertEqual(report['permissions'], {'actions': 'read', 'pull-requests': 'read', 'statuses': 'write'})
+        self.assertEqual(len(report['steps']), 1)
+        browser = workflow['jobs']['browser-use']
+        names = [workflow['jobs']['toolkit']['name']] + [
+            browser['name'].replace('${{ matrix.python }}', v) for v in browser['strategy']['matrix']['python']]
+        head = {'repo': {'full_name': 'fixture/repo'}, 'ref': 'refresh/data/2026-12-14', 'sha': 'a' * 40}
+        pr = {'state': 'open', 'base': {'ref': 'main'}, 'head': head}
+        jobs = [{'name': name, 'status': 'completed', 'conclusion': 'success', 'head_sha': head['sha'],
+                 'run_id': 123, 'html_url': 'https://example.invalid/jobs/' + str(i)} for i, name in enumerate(names, 1)]
+        env = {'GITHUB_REPOSITORY': 'fixture/repo', 'GITHUB_SHA': head['sha'], 'GITHUB_REF_NAME': head['ref'],
+               'GITHUB_RUN_ID': '123', 'REPORT_PR': '77'}
+        def execute(current, results, fails=False):
+            statuses = []
+            def gh(args):
+                self.assertEqual(args[:2], ['gh', 'api'])
+                if args[2] == 'repos/fixture/repo/pulls/77':
+                    return json.dumps(current)
+                if args[2] == 'repos/fixture/repo/actions/runs/123/jobs?filter=latest&per_page=100':
+                    return json.dumps({'jobs': results})
+                self.assertEqual(args[2:5], ['repos/fixture/repo/statuses/' + head['sha'], '--method', 'POST'])
+                statuses.append(dict(arg.split('=', 1) for arg in args[6::2]))
+                return '{}'
+            with patch.dict(os.environ, env, clear=True), patch('subprocess.check_output', side_effect=gh):
+                with self.assertRaises(SystemExit) if fails else contextlib.nullcontext():
+                    exec(report['steps'][0]['run'], {})
+            return statuses
+        posted = execute(pr, jobs)
+        self.assertEqual([(s['context'], s['target_url'], s['state']) for s in posted],
+                         [(j['name'], j['html_url'], 'success') for j in jobs])
+        for outcome in ['failure', 'skipped', 'timed_out', 'neutral']:
+            posted = execute(pr, [{**jobs[0], 'conclusion': outcome}, *jobs[1:]], fails=True)
+            self.assertEqual([s['state'] for s in posted], ['failure', 'success', 'success', 'success'])
+        for change in [{'state': 'closed'}, {'base': {'ref': 'other'}}, {'head': {**head, 'sha': 'b' * 40}},
+                       {'head': {**head, 'repo': {'full_name': 'fork/repo'}}}, {'head': {**head, 'ref': 'other'}}]:
+            self.assertEqual(execute({**pr, **change}, jobs, fails=True), [])
+        for results in [jobs[:-1], jobs + [jobs[0]], *[[{**jobs[0], **change}, *jobs[1:]] for change in
+                        [{'run_id': 456}, {'head_sha': 'b' * 40}, {'status': 'in_progress'}]]]:
+            self.assertEqual(execute(pr, results, fails=True), [])
+
+    def test_retry_script_rechecks_the_run_and_current_pr_before_rerunning_failed_jobs(self):
+        workflow = yaml.load((ROOT / '.github/workflows/retry-refresh-ci.yml').read_text(), Loader=yaml.BaseLoader)
+        steps = workflow['jobs']['retry']['steps']
+        self.assertEqual(len(steps), 1)
+        branch = 'refresh/data/2026-12-14'
+        run = {'path': '.github/workflows/cookieguard-ci.yml', 'head_branch': branch, 'head_sha': 'a' * 40,
+               'status': 'completed', 'conclusion': 'failure', 'run_attempt': 1}
+        bot = {'login': 'github-actions[bot]'}
+        pr = {'draft': False, 'user': bot, 'auto_merge': {'enabled_by': bot}, 'labels': [{'name': 'auto-merge'}],
+              'head': {'repo': {'full_name': 'fixture/repo'}, 'ref': branch, 'sha': run['head_sha']}}
+        # Execute the workflow shell with a closed set of in-memory GitHub responses.
+        fake = """
+        gh() {
+          case "$*" in
+            "api repos/fixture/repo/actions/runs/123") echo "$RUN_JSON" ;;
+            "api --method GET repos/fixture/repo/pulls -f state=open -f base=main -f head=fixture:refresh/data/2026-12-14") echo "$PRS_JSON" ;;
+            "api --method POST repos/fixture/repo/actions/runs/123/rerun-failed-jobs") echo RETRY ;;
+            *) exit 99 ;;
+          esac
+        }
+        """
+        def retries(current, prs):
+            env = {'PATH': os.environ['PATH'], 'GITHUB_REPOSITORY': 'fixture/repo', 'GITHUB_REPOSITORY_OWNER': 'fixture',
+                   'RUN_ID': '123', 'RUN_JSON': json.dumps(current), 'PRS_JSON': json.dumps(prs)}
+            result = subprocess.run(['bash'], input=fake + steps[0]['run'], env=env, check=True, capture_output=True, text=True)
+            return result.stdout.splitlines().count('RETRY')
+        self.assertEqual(retries(run, [pr]), 1)
+        self.assertEqual(retries({**run, 'conclusion': 'timed_out'}, [pr]), 1)
+        for change in [{'run_attempt': 2}, {'status': 'in_progress'}, {'conclusion': 'success'},
+                       {'path': '.github/workflows/monthly-refresh.yml'}, {'head_branch': 'refresh/model/2026-12-14'}]:
+            self.assertEqual(retries({**run, **change}, [pr]), 0)
+        self.assertEqual(retries(run, []), 0)
+        for change in [{'draft': True}, {'auto_merge': None}, {'labels': []}, {'user': {'login': 'someone'}},
+                       {'head': {**pr['head'], 'sha': 'b' * 40}}, {'head': {**pr['head'], 'repo': {'full_name': 'fork/repo'}}}]:
+            self.assertEqual(retries(run, [{**pr, **change}]), 0)
+
 if __name__ == '__main__':
     unittest.main()

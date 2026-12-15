@@ -1,0 +1,56 @@
+name: Retry weekly data PR checks
+
+on:
+  workflow_run:
+    workflows: [CookieGuard CI public beta release gate]
+    branches: ['refresh/data/*']
+    types: [completed]
+
+permissions:
+  actions: write
+  pull-requests: read
+
+jobs:
+  retry:
+    if: >-
+      github.run_attempt == 1 && github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.event == 'workflow_dispatch' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.actor.login == 'github-actions[bot]' &&
+      (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # Use only GitHub metadata. Never check out or execute code from the data PR.
+      - name: Retry failed jobs once while the same data commit is queued for auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          run=$(gh api "$repo/actions/runs/$RUN_ID")
+          # A maintainer may already have retried the run since this event was queued.
+          if ! jq -e '
+            .path == ".github/workflows/cookieguard-ci.yml" and
+            .run_attempt == 1 and .status == "completed" and
+            (.conclusion == "failure" or .conclusion == "timed_out") and
+            (.head_branch | test("^refresh/data/[0-9]{4}-[0-9]{2}-[0-9]{2}$"))
+          ' <<<"$run" >/dev/null; then
+            echo "No failed first attempt to retry."
+            exit 0
+          fi
+          branch=$(jq -r .head_branch <<<"$run")
+          head=$(jq -r .head_sha <<<"$run")
+          prs=$(gh api --method GET "$repo/pulls" -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$branch")
+          if ! jq -e --arg repo "$GITHUB_REPOSITORY" --arg branch "$branch" --arg head "$head" '
+            length == 1 and (.[0] |
+              .draft == false and .user.login == "github-actions[bot]" and
+              .head.repo.full_name == $repo and .head.ref == $branch and .head.sha == $head and
+              .auto_merge.enabled_by.login == "github-actions[bot]" and
+              any(.labels[]; .name == "auto-merge"))
+          ' <<<"$prs" >/dev/null; then
+            echo "The data PR is no longer queued at this commit."
+            exit 0
+          fi
+          gh api --method POST "$repo/actions/runs/$RUN_ID/rerun-failed-jobs"

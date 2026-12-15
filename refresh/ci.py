@@ -39,7 +39,7 @@ def git(*args, **kwargs):
 def gh(*args, **kwargs):
     return quiet(['gh', *args], **kwargs)
 
-def create_branch(branch, files):
+def create_branch(branch, files, *, dispatch_only=False):
     """Create a branch from origin/main using a private index; never switch this checkout."""
     action_only()
     if not re.fullmatch(r'refresh/(?:reservations/\d{4}-\d{2}(?:-\d{2})?(?:-pilot)?|(?:data|model)/\d{4}-\d{2}(?:-\d{2})?|resumes/[1-9]\d{0,19})', branch):
@@ -55,7 +55,12 @@ def create_branch(branch, files):
         git('read-tree', base, env=env)
         git('add', '--', *files, env=env)
         tree = git('write-tree', env=env)
-        commit = git('commit-tree', tree, '-p', base, env=env, data=('Dataset refresh: ' + branch + '\n').encode())
+        # Bot-created PRs otherwise queue a second, approval-only pull_request run.
+        # This trailer leaves workflow_dispatch and its four required checks intact.
+        message = 'Dataset refresh: ' + branch + '\n'
+        if dispatch_only:
+            message += '\n\nskip-checks: true\n'
+        commit = git('commit-tree', tree, '-p', base, env=env, data=message.encode())
         # GH_TOKEN is supplied by Actions only. Never embed it in arguments or remote URLs.
         # Empty expected ref forbids overwriting any existing branch, including reruns.
         git('-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential',
@@ -276,7 +281,9 @@ def publish():
     receipts = []
     for kind, files in plans:
         branch = 'refresh/' + kind + '/' + month
-        head = create_branch(branch, files)
+        auto = kind == 'data' and dataset_policy(gate, first)['auto'] and protected_auto_merge(repo)
+        dispatch_only = auto and len(month) == 10
+        head = create_branch(branch, files, dispatch_only=dispatch_only)
         body = RUN / (kind + '-pr.md')
         body.write_text(pr_body(kind, first, gate, (RUN / 'REPORT.md').read_text()))
         command = ['pr', 'create', '--repo', repo, '--base', 'main', '--head', branch,
@@ -288,11 +295,13 @@ def publish():
             gh('label', 'create', 'auto-merge', '--repo', repo, '--color', '0e8a16', '--force')
             command.extend(['--label', 'auto-merge'])
         url = gh(*command)
-        # GITHUB_TOKEN-created PRs do not trigger pull_request CI. Explicit dispatch does.
-        gh('workflow', 'run', 'cookieguard-ci.yml', '--repo', repo, '--ref', branch)
-        auto = kind == 'data' and dataset_policy(gate, first)['auto'] and protected_auto_merge(repo)
+        # Run the full release gate on the published branch, including dispatch-only commits.
+        gh('workflow', 'run', 'cookieguard-ci.yml', '--repo', repo, '--ref', branch,
+           '-f', 'report_pr=' + (url.rsplit('/', 1)[-1] if dispatch_only else ''))
         if auto:
-            gh('pr', 'merge', url, '--auto', '--squash', '--match-head-commit', head, '--repo', repo)
+            # Keep the branch-only trailer out of the squash commit on main.
+            gh('pr', 'merge', url, '--auto', '--squash', '--match-head-commit', head, '--repo', repo,
+               '--body', 'Publish the audited cookie dataset for ' + month + '.')
         receipts.append({'kind': kind, 'url': url, 'draft': first, 'autoMergeRequested': bool(auto)})
     write_json(RUN / 'publication.json', {'pullRequests': receipts, 'humanModelApprovalRequired': True})
 

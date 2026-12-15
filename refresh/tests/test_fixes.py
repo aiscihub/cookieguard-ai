@@ -109,7 +109,7 @@ class FixTests(unittest.TestCase):
         for healthy in [False, True]:
             for first in [False, True]:
                 with self.subTest(healthy=healthy, first=first), tempfile.TemporaryDirectory() as directory:
-                    root = Path(directory); run = root / 'refresh/.work/run'; month = '2026-11'
+                    root = Path(directory); run = root / 'refresh/.work/run'; month = '2026-12-14'
                     write_json(run / 'frame.json', {'month': month, 'dryRun': False})
                     write_json(run / 'workflow.json', {'dryRun': False, 'firstRealRun': first, 'sourceCommit': 'a' * 40})
                     write_json(run / 'privacy-audit.json', {'passed': True, 'files': []})
@@ -124,10 +124,20 @@ class FixTests(unittest.TestCase):
                     def gh(*args):
                         return 'https://github.com/fixture/repo/pull/1' if args[:2] == ('pr', 'create') else ''
                     with patch('ci.ROOT', root), patch('ci.RUN', run), patch('ci.action_only', return_value='fixture/repo'), \
-                         patch('ci.git', return_value='a' * 40), patch('ci.create_branch', return_value='b' * 40), \
+                         patch('ci.git') as git, \
                          patch('ci.gh', side_effect=gh) as remote, patch('ci.protected_auto_merge', return_value=True) as protection:
+                        git.side_effect = lambda *args, **kwargs: 'a' * 40 if args == ('rev-parse', 'HEAD') else 'b' * 40
                         ci.publish()
                     commands = [call.args for call in remote.call_args_list]
+                    message = next(c.kwargs['data'] for c in git.call_args_list if c.args[0] == 'commit-tree')
+                    self.assertEqual(message.endswith(b'\n\n\nskip-checks: true\n'), healthy and not first)
+                    dispatch = ('workflow', 'run', 'cookieguard-ci.yml', '--repo', 'fixture/repo', '--ref', 'refresh/data/' + month,
+                                '-f', 'report_pr=' + ('1' if healthy and not first else ''))
+                    self.assertEqual(commands.count(dispatch), 1)
+                    if healthy and not first:
+                        self.assertEqual(commands[-1], ('pr', 'merge', 'https://github.com/fixture/repo/pull/1',
+                            '--auto', '--squash', '--match-head-commit', 'b' * 40, '--repo', 'fixture/repo',
+                            '--body', 'Publish the audited cookie dataset for ' + month + '.'))
                     create = next(args for args in commands if args[:2] == ('pr', 'create'))
                     self.assertEqual('--label' in create, healthy)
                     self.assertEqual('--draft' in create, first)
