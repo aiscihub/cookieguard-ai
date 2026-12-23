@@ -149,6 +149,22 @@ result.assert_policy()   <span class="c"># raises on FAIL or INCOMPLETE</span></
                 <div class="links"><a href="extension.html">Extension page →</a><a href="https://github.com/aiscihub/cookieguard-ai/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></div>
             </div>
         </div>
+        <div class="demo-frame" id="mcp-demo" style="margin-top:32px">
+            <video controls muted playsinline preload="metadata" width="1600" height="900"
+                   poster="resource/site/mcp-route-how-it-works.png" style="display:block;width:100%;height:auto"
+                   aria-label="MCP route demo. A diagram shows how Claude Code, its browser tool, the CookieGuard MCP server, the policy file and a local test app connect. Then an agent signs in to a fictional app twice: CookieGuard's cookieguard_audit tool call returns FAIL with CG001, CG002, CG003 and CG005 (exit 1) and the agent stops, then PASS (exit 0) on the fixed app and the agent continues.">
+                <source src="resource/site/demo-mcp-route.mp4" type="video/mp4">
+            </video>
+            <div class="demo-caption">
+                <b>MCP route, no browser extension.</b> Claude Code signs in with its browser tool, then calls
+                <code>cookieguard_audit</code> on the CookieGuard MCP server. The server sends its own request to the
+                local test app and checks the <code>Set-Cookie</code> flags; it never reads the browser's cookies.
+                Weak cookie: <span class="verdict fail">FAIL · CG001 CG002 CG003 CG005</span> (exit 1), and the agent stops.
+                Fixed cookie: <span class="verdict pass">PASS</span> (exit 0).
+                <b>Illustrated replay:</b> the CookieGuard tool calls and results come from a real MCP run; the agent's steps are scripted and the pages are drawn.
+                <a href="resource/site/mcp-route-how-it-works.png" target="_blank" rel="noopener">How it works diagram →</a>
+            </div>
+        </div>
     </div>
 </section>
 
