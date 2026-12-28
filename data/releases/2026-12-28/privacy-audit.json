@@ -1,0 +1,699 @@
+{
+  "files": [
+    {
+      "passed": true,
+      "path": "data/releases/2026-12-28/README.md",
+      "sha256": "72c5c76a2a56151826e931da8cff212246b39146c6ee12106d3fe789747b8ab0"
+    },
+    {
+      "passed": true,
+      "path": "data/releases/2026-12-28/REPORT.md",
+      "sha256": "66411e4b28f6a2a378291f65ab6c56eda2fa066379f6397e344ffcf91cd127b8"
+    },
+    {
+      "passed": true,
+      "path": "data/releases/2026-12-28/cookies.csv",
+      "sha256": "5f9f28fda553d0b4a9438c6f656d6aaeb4432fbe8837eb72ff4b2473f34971f2"
+    },
+    {
+      "passed": true,
+      "path": "data/releases/2026-12-28/cookies.jsonl",
+      "sha256": "0eb808fef8bbf98c1b8df0da3733636d4b963300e34a1baf35f538ec5b244bbc"
+    },
+    {
+      "passed": true,
+      "path": "data/releases/2026-12-28/manifest.json",
+      "sha256": "ec8d9a488e70f9f3c7f5648885e1af6d86168ce0bc3809d7a4ab0904706ac5a3"
+    },
+    {
+      "passed": true,
+      "path": "data/releases/2026-12-28/stats.json",
+      "sha256": "ac95e6089ac521f0acf72b61418fd93e26bd47804cb24b6e4e331a9d89721ef3"
+    },
+    {
+      "passed": true,
+      "path": "data/releases/index.json",
+      "sha256": "24666b37d05ff6d511046bbd6b941da3ef38473fbbc1183e4c36a61cb54b7e0d"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/inputs/training-pool-2021.attribution.json",
+      "sha256": "2e0a8d13e1db7fa56cb4916ee08ba2ea0b1f4a7b7ec607cb4b6b558345e9827a"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/inputs/training-pool-2021.jsonl.gz",
+      "sha256": "f90843ce3bd02287a6c89cba1d9cd2b840b1a16c15479294436055c7f09e3b6a"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/REPORT.md",
+      "sha256": "66411e4b28f6a2a378291f65ab6c56eda2fa066379f6397e344ffcf91cd127b8"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/baseline.json",
+      "sha256": "178de65040e16ad6f192ca3e9113d7697782b0bdf9fafca440244e220f84f274"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/browser-canary.json",
+      "sha256": "bcac44f806a0bdc4ade22417720a8ab5c92732dc81a3140a2cb0bf6041904c57"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/canaries.json",
+      "sha256": "d5be92b783c0fc8800a68d70f866027e39829e393c6435979736df53b13873a7"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/candidate/MODEL_CARD.md",
+      "sha256": "8c6b730480653df5e5aa8f20a673cb4e7326a52823890ab2650138f934c44f78"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/candidate/lookup.json",
+      "sha256": "630881e732925a887a4ae2609ce65c553ff9aa8e97815ceec7b84589496c752b"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/candidate/membership.json",
+      "sha256": "4960aa5034495fb4c8638f9633a3600668dc11526aae00fd8f2f9330d9333db2"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/candidate/meta.json",
+      "sha256": "9193649a7bd62b99db47d479d5925dbdbc9f71dac0b654f994e33d16780f38b5"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/candidate/model.onnx",
+      "sha256": "b3435f5293bfee20d487c5865848f9955c3f954c0fd4485dd344a4657fcdb96b"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/candidate/parity.json",
+      "sha256": "3937d991934d2d636d7e35e8137133741865ab2ccf2179fbcb37fb1e516d9687"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/evaluation.json",
+      "sha256": "ef2bd0f59da4739354e88253cca86a42a70a7747eb9d95562de6b0d0f201293a"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/exclusions.txt",
+      "sha256": "af8a7f297884ea7a3f9f5ae24105aa551461f4cfc462d0ad76feded70298f0c0"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/frame.json",
+      "sha256": "e1d1674276267e502d740c4055b8d2e2e3c264405956a94fc6ed401f83fe0b8b"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/gate.json",
+      "sha256": "2a5525d42d9c002cf423f463a869d377596b3f036f3db95136f9b00ccd9a0256"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/history-exclusions.txt",
+      "sha256": "af8a7f297884ea7a3f9f5ae24105aa551461f4cfc462d0ad76feded70298f0c0"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/merge.json",
+      "sha256": "a1fcb5d9cf6151a79df63f9282e101dd1709a0d535100afc6105af15772dc475"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/ranking.csv",
+      "sha256": "4fb9f1ee58c843cd7bcaff3190796af5a734377388242e1b2e26e696776c0bc3"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/rules.json",
+      "sha256": "274b7b08cfb99480a3fd245eca74a5bb84f7feb898af52677ea25a9bdb21d4ba"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-1.json",
+      "sha256": "9e3f6398284e9334d926d99da77e064c339718148d164820862ffa353f6b0fab"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-10.json",
+      "sha256": "c509eda345913c64b3f45dddc8c25c678a26dd0d6e34d581180096385a36e1d7"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-11.json",
+      "sha256": "1895255e9eb79f77d0f68922f2bc3045a7549787c3d53fb84803f8f3016b7bc5"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-12.json",
+      "sha256": "90755c40886755afd27d9b3efb694803853960709e934ebceed9fd1318447b46"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-13.json",
+      "sha256": "b8461f978e0032b4b8d1bcbafd49e79e5109aed14dc659bbf97783fc735d6507"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-14.json",
+      "sha256": "1f2bc03898b84beea1b40cf66aa92908363eb80ffa22f044374a94f01b3a7b4f"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-15.json",
+      "sha256": "fdbcdab7eb3223bfc3d9b888425050fa7d1fd1cdce4b8d9d811a0e7fdc22e114"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-16.json",
+      "sha256": "18db456af1afaded475d251d315a927b00a6079a063fb8c7345bc07637f0e110"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-2.json",
+      "sha256": "85e7ff7216be2ae277e75f67c45c0a00cbd9ca0d900bff1bfb03a205885a5737"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-3.json",
+      "sha256": "33a275f21a18013ad26408200f0d54d0ca1049949fd177af6bfb25ec6c2ec67e"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-4.json",
+      "sha256": "877e16722a1df93dc0fee55331cbf5fb9973c2551ef96764b21bc82882575880"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-5.json",
+      "sha256": "717dd8753393136536e8cadef90dc24ab9b46238c9e24168d668df78313af576"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-6.json",
+      "sha256": "8933c528ee4375ba64b080944392347b8bb80d2dd78aed8b3e9b624db39aa0c9"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-7.json",
+      "sha256": "127724f30a9a0b39a3c0500e755adc3814265cb8dd028dfa7223475616e87efe"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-8.json",
+      "sha256": "3770a2b8b2f53621d34c5048b642801a2b63a7ee01d346d3b2271ed544a4ce79"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shard-9.json",
+      "sha256": "184558ed9370fa69ead46e9b6dc1be4e432c4aa21f0f4663b3c6bd9f6dcd819b"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-1/attempts.json",
+      "sha256": "c327deeefc2ca8a193696b3423739f870baac9966cc5da2b67b35ef8b3a3d009"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-1/cookies.jsonl",
+      "sha256": "2707d41d2c20bc30a63f2ea4bcd92b532a9731a3ccca7ecc3e382c493d11288b"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-1/receipt.json",
+      "sha256": "0a2a89ea1f336992dcb8afdfcfeb827bf6d17fa006aac894a82a3281e3984bec"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-1/started.json",
+      "sha256": "550b2b3c9a2f712e7cdc6928d3901f0ed03dcee7cfb326fdb163d31a781b35d8"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-1/visited.json",
+      "sha256": "3d901ca870da5ff487e375df6c2b112bc080169f534db60b3f217629b7a1f4ff"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-10/attempts.json",
+      "sha256": "c3d45909ecd4f81e54e8f321122c50de78e34bb04178a84444563d91f62c66f2"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-10/cookies.jsonl",
+      "sha256": "36b5a0eeb71dce34069ab49db795ebfa0f25e7b63fdec15dc78a8befbc098839"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-10/receipt.json",
+      "sha256": "2f6268deb308ae19ca38e5160fbd2ae50d35ef4e336a42959cdf0696b85929f3"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-10/started.json",
+      "sha256": "7c06a63fc72110743aa3c35d7fe255a4802088ef17139cf93b5f3323c98bec25"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-10/visited.json",
+      "sha256": "48d33ab0b5426f31a9f1a8290b3dc8338a869f7c1187f29dbf57e66001e22c1b"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-11/attempts.json",
+      "sha256": "6a7ce917dc85785c9fef67dd477b665db010ae8a1aea5e341d6cc1408f383b3b"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-11/cookies.jsonl",
+      "sha256": "6e4e265bf50d7ab104c210036dea5b410b347cd657b144e4a261706aeb74a453"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-11/receipt.json",
+      "sha256": "5552bdb795e2882cbba93e19dae8adfd0b217057e82592ba4dc9bfa1e9018c03"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-11/started.json",
+      "sha256": "bc7d9eb71b76481cf04b48727dad822b312c2258469c7c120d086201cd024a98"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-11/visited.json",
+      "sha256": "837bd535e038ee33b3ac7ebf38e9269f0e81d1430c85692655f01cb2f7365c91"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-12/attempts.json",
+      "sha256": "41a8a92058b8c29c11fc5fc5cb123956fd489b7241ba2ea2982040c9881164d2"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-12/cookies.jsonl",
+      "sha256": "82797324c5c08d0d7b267bec754a014efe0cfdc24f399081f5321ca1562c5ec9"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-12/receipt.json",
+      "sha256": "7b27bf8be55ec057a1821c55609c54e545098fb1bfe7f373f48c135e341725d8"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-12/started.json",
+      "sha256": "aa1a45c7309de70a9303b0b883fc7afd714bd3711213406d1e74603a0ac13dee"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-12/visited.json",
+      "sha256": "317a56bb861b1145a11c18695135c12aa6855816fc680339faaecf688dbe0359"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-13/attempts.json",
+      "sha256": "426be36ded31d142c28c257cd2b6b11bf240b41c7849eac7d8d755569480a492"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-13/cookies.jsonl",
+      "sha256": "ce2ced9dcfcc0248462fcb88376ff54528d903d44339dedccae0c6efe5ae89ec"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-13/receipt.json",
+      "sha256": "490a5827557726c9b9da4ffd2c1cb6b6a66abdd71ab9eb5c2fe1f67916fdfb15"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-13/started.json",
+      "sha256": "78be7617513d3ce67701e2561a7d1780157b58f3823c4e65bed388cce5553654"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-13/visited.json",
+      "sha256": "20608a8872263615bce777120e745246a51532f65a0ae77be392183f54164e66"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-14/attempts.json",
+      "sha256": "cba0e2e3aea726ea3ac5c8ea1c46fcb90efe335c49a2130fc2b8f7dc630aa421"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-14/cookies.jsonl",
+      "sha256": "4b798daebb7c6bac4a34e61f02cd9ff7e67bad401568b95a19eee99a5cde1a6e"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-14/receipt.json",
+      "sha256": "8074388df44f07fc95d1e91796fac28f095a7742f1dca6536af4df14046ce5d4"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-14/started.json",
+      "sha256": "0907d46563666fa163d890446f26570be19b453fc22d06f70ec523db5d157d7b"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-14/visited.json",
+      "sha256": "a91d5755e8fdc07f0dc6b8c822dd7b8aeb33b2f12055899626a6c1a7a310365e"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-15/attempts.json",
+      "sha256": "6ff44ce521b277869daa5b0f41a37008f02fcadf8990be32d7bf26d4c5a51a59"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-15/cookies.jsonl",
+      "sha256": "78f4932eb9a1e91e15a86015d2ceae859dbdd8844d98a64ec20b63a2857bb3c7"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-15/receipt.json",
+      "sha256": "c39a1fff2679430b8120c155e00e07a0be2a1ea88792bfbfa09814936b7f7127"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-15/started.json",
+      "sha256": "56919ee2d126bfdc11969a326a12027dc3efca9fda59031494fafebf068d578a"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-15/visited.json",
+      "sha256": "ddaae14b502be58b1ac8c3e2c95124e7ed2370debb4ef4532ec29b7abba039a9"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-16/attempts.json",
+      "sha256": "1bce1b341cdb613c47a08e74b9d031a0eff3ae3bedc0512b4c66e66953693612"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-16/cookies.jsonl",
+      "sha256": "20d5a8b4bca7dce9baf565693aa12a924b4c733f50da3d1f6ff3fd11261e256f"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-16/receipt.json",
+      "sha256": "08e754e60d04b3fc4fb1f0ad4cc1192d1ae12dc0318e834c0df34a7a3a191fc9"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-16/started.json",
+      "sha256": "22cc280a27384c2ed63e2d10452ac9ca2e67cc1dcbd2a72d2424d627b9888b7b"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-16/visited.json",
+      "sha256": "20d699e9bbd495cb38eddaf9ac534d343e5d5eddd2a25f2befa89f304e8179dd"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-2/attempts.json",
+      "sha256": "10fa2a47c72200247fbf8d1cd5e701f879d5d58b3622e8d70f8316f7dd68673d"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-2/cookies.jsonl",
+      "sha256": "32d27029b5787f75fd2443cc8d85b2f79d5d9c0f9b92f149ef75e386b6ec380e"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-2/receipt.json",
+      "sha256": "9654ae929710a1d518be366a93fe2746c3492fef9edc7dd82a2fb9318f30bb4d"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-2/started.json",
+      "sha256": "555dc8c543e910611b54a683f28824914677a8b43e442ee90af517e72445488c"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-2/visited.json",
+      "sha256": "c3d812f4d3be4645ca05ff78a16f72328d1f366db6df790e1712978373d42a31"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-3/attempts.json",
+      "sha256": "7063266b50223f2abc7221cbeb3f04e8cc597892029af8b2f09bac34a2acbc25"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-3/cookies.jsonl",
+      "sha256": "4bc4ecd305af6a5b05892c70b9e8ab1be48b90f001def39a9f3a293a278fe81f"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-3/receipt.json",
+      "sha256": "dcb23d31e7739a17cebb7e9e616e9b71b9f8de259b17e35d9970257e8a8e92e5"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-3/started.json",
+      "sha256": "1bfc8af35a148d07e7108f718a6017c9fd857c8928de464c18ffc6b6297f5272"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-3/visited.json",
+      "sha256": "f9b8736f508c6cd1debc1381b5be847ec99cb6132cc57b409fa08cba997ef878"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-4/attempts.json",
+      "sha256": "ee3185f2c663c0f8f9075c3490a0184263aefb17d054f6d7322d15489d370bb4"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-4/cookies.jsonl",
+      "sha256": "73a45353f87430c545356d961b094514415ca922ef7ebedc8a759d87589becfa"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-4/receipt.json",
+      "sha256": "db32b9a560144b722a3c99791bd513b5ad9c9425232f867ff9c8fcf748a09d93"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-4/started.json",
+      "sha256": "97c6dcb7b2d8f22d9f87a9731e322285b962a4eaeecbac445e6c180db5a9c68c"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-4/visited.json",
+      "sha256": "cf3e3e0db825607539079a4afdb3d939876682caff28cdfbb43f39db2ee5581d"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-5/attempts.json",
+      "sha256": "6ad38d4a2341026a741218a2a51b5dfc0c717390049dc72a2ecda6b794784cb4"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-5/cookies.jsonl",
+      "sha256": "cdc2d7cb410526779ca55653d33c00df07296867201440352e6b373af1ede48a"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-5/receipt.json",
+      "sha256": "63e6823f594f206d02677312abbe06586a4068b45acd6f5da8de9200acdfd7e4"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-5/started.json",
+      "sha256": "cf9699478f562301b007c38e9e326c5459bd5c5f5f54a495128877babb7e0bb0"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-5/visited.json",
+      "sha256": "ea604aabb498e970e541240920582a9099a5780d38fdf00a43490a8c3bd0ebd6"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-6/attempts.json",
+      "sha256": "3454b209e9f98c7ef5b3326589dbc92303b90a938463ecf85a25da5038ac95fc"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-6/cookies.jsonl",
+      "sha256": "1fc79879e4c65e4b08828fc6c5d96a3bb2dc03fb755ebda3813dc81acd350e16"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-6/receipt.json",
+      "sha256": "8847bc9f87c77ff0829bdc8acd48b411fffca508481ebadd22ff0da329ab1f74"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-6/started.json",
+      "sha256": "05e6a56407182f669c738cdff5253e7b8f3ed5bcf1a3eaa7a31c1417370afd44"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-6/visited.json",
+      "sha256": "6cf0cd2e88330598c63c876e823be9609f009c80408b15db4a6e0663cba82aab"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-7/attempts.json",
+      "sha256": "38448f3bcb38927b16d5c9b4e167519b9d17c1d5942f5a387f216bcabaf73cfb"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-7/cookies.jsonl",
+      "sha256": "b5593122fd2c91b0fd4123c7cdcc0b21ef29fde7ff078e79bfa1c031db78a8f6"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-7/receipt.json",
+      "sha256": "2abff828116af4e14679e0b96f6c91799c91af0ee69746d3d2ca15f60fb9326f"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-7/started.json",
+      "sha256": "4f8a73cd6c71690a7f21640da2fbcc13946123e006d95633486c08da21d25950"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-7/visited.json",
+      "sha256": "269e726014a259394d49db21919dcd67795f1c4afe685aa748e341a8a923c844"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-8/attempts.json",
+      "sha256": "839a644ce2f4028bbfba12693a188c1307f2a43ed4e90045a5a8348cd9da1ab2"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-8/cookies.jsonl",
+      "sha256": "e16f27e8caed78da72a8c37a1ad7345c2d981d142aec2b9349db578683195226"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-8/receipt.json",
+      "sha256": "049a9b4928db0633f6b0ccc97d2c50f3cc1096a1cedab5ecb7c4d373fb55b3fb"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-8/started.json",
+      "sha256": "2457c6a9075483da58d146e93ca749309feaf8467e4df95afa615bfdd387ef29"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/shards/shard-8/visited.json",
+      "sha256": "be701520897b9325b8eb71d03bacbbf48c1e7d09ea14c6bb188ad1fe5ccc1e3e"
+    },
+    {
+      "passed": true,
+      "path": "refresh/.work/run/workflow.json",
+      "sha256": "64ae82f17b5fa0a7458840a968db889901bca890bd4d9a85aaf0e131f57ad4a3"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/OCD-LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/feature_names.json",
+      "sha256": "9ad5daaa04eebd738d3ad75e1eb2ca72c4aafa9466ca45e9468a0b451d6b142d"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/ocd-source.json",
+      "sha256": "80b17ecff2713381f70f701e31f87dee0be8b528c869362e5bced2346a943de0"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/ocd.csv",
+      "sha256": "ed4836ea285719d77c7340582be68d355f7358edded50e6b96bb3139fc0eb8c0"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/provenance.json",
+      "sha256": "257842e0504b6ba924d8bf4826796a8415927956b566fb1d43249375d89a049f"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/seed.json",
+      "sha256": "1aa5171514df2296ce30f235d7f1fae6525d6e90bad9921375532a7bbfe5a626"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/study-c2.meta.json",
+      "sha256": "d4b6249ef5cde11ba55db852233cb5e5c5e07ab4ac02e5d507ea3e8246b03d8a"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/study-c2.onnx",
+      "sha256": "a4f3905c7f4ccbd061846e5e3e1c20a51a172daa37f31a8af16e7233e6be2a93"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/study-lookup.json",
+      "sha256": "fee080df3aa7b03cda7c5fb4dd967fba2f597a96e64f3848a37c2ea0d62fb9ab"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/study-membership.json",
+      "sha256": "c94786337ab0db407056f8a4f217742b0a166198eee120b827fed51dc84fe49f"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/training-pool-2021.attribution.json",
+      "sha256": "2e0a8d13e1db7fa56cb4916ee08ba2ea0b1f4a7b7ec607cb4b6b558345e9827a"
+    },
+    {
+      "passed": true,
+      "path": "refresh/reference/v1-membership.json",
+      "sha256": "25a255a53fbe74c1e8cf3ff73bea12b3409b97adbd04e00d3bc3dc48d1a5afd8"
+    },
+    {
+      "passed": true,
+      "path": "refresh/state/crawled_domains.txt",
+      "sha256": "36771498fb32c621959fecfbe2cc83131c800ca1b6c3040056066900916529de"
+    },
+    {
+      "passed": true,
+      "path": "refresh/training-source.json",
+      "sha256": "402723538359d84b43f83335047907e365023348977c87b53d1b0b2a683c1869"
+    }
+  ],
+  "grep": [
+    {
+      "check": "Forbidden contents/credential fields",
+      "exitCode": 1,
+      "matchingFiles": 0,
+      "passed": true
+    },
+    {
+      "check": "Forbidden contents/credential fields in decompressed training asset",
+      "exitCode": 1,
+      "matchingFiles": 0,
+      "passed": true
+    },
+    {
+      "check": "Credential and JWT signatures",
+      "exitCode": 1,
+      "matchingFiles": 0,
+      "passed": true
+    },
+    {
+      "check": "Credential and JWT signatures in decompressed training asset",
+      "exitCode": 1,
+      "matchingFiles": 0,
+      "passed": true
+    }
+  ],
+  "limitations": "Signature grep cannot prove absence of arbitrary unknown strings. Live shard cross-scans and fixed output schemas provide the cookie-content checks.",
+  "passed": true,
+  "scope": "all run/release deliverables, reference assets, exclusion state, release indexes, decompressed training asset and attribution",
+  "shardReceiptsPassed": true
+}
